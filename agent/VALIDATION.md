@@ -67,3 +67,15 @@ c84b467 的 Full Supabase rebuild CI 已成功。Offline regression tests CI 為
 下一步由麻啾主對話讀 MAIN_CALLER_ACCEPTANCE.md，以唯一 nonce 觸發同一 probe 命令、回傳實際工具與回條證據，再查回 fixture 計數。這不需要夏萊找資料或貼認證。主對話通道驗證仍 pending；正式綁定、登入器、資料及部署均未啟用。私人技能安裝拒絕是獨立待處理項，不能繞過。正式身分、首批權限、主機與正式啟用留待本人決定，具體順序及回退見 PRODUCTION_RUNBOOK.md。
 
 建議接續技能：handoff-cloud、supabase；必要時 diagnosing-bugs。保留草稿 PR #10，不合併。
+
+## 專用正式唯讀 checkpoint（2026-12-08 04:59 UTC）
+
+本人核准訊息 Sentinel_2eb07ccbef94819180e54b3c8e51eedd 已讀回；主對話提供已通過的唯一測試 nonce majiu-main-1796703780733-557655。正式角色只有 admin/staff，staff 仍可寫貨件及照片，且沒有專用身份。因此未借用既有帳號、未給服務金鑰。
+
+新增同一 client 的 dedicated-readonly 模式、原機 DPAPI session/固定命令、關閉的 activation 範例，以及 private SELECT 授權／profile 隔離 guard／回退包。它們尚未在正式套用或登入。完整離線172通過，focused20通過；正式連線0。測試庫已成功安裝空的權限架構，沒有啟用身分；security前後同一既有告警、無新增。本機驗證與雲端真Auth仍分開。
+
+雲端交易權限probe觸發Supabase destructive SQL確認卡後中止，未重送。回查臨時Auth0、授權列0、原貨件1/照片1/備註已還原；因此雲端負向權限驗收未完成。正式新表不存在、唯讀policies0、專用Auth候選0、原admin不變。工具中斷不是可以重送未知寫入的理由。
+
+下一步先完成專用Auth使用者建立和原機安全登入；Supabase連接器沒有Auth新增操作，若Dashboard已登入可用原授權處理，若需本人登入才交接那一步。全部必要檔案與逐項接通驗收見 readonly/README.md；不把staff當唯讀、不重裝私人技能、不動正式業務資料。回退以精確UUID關閉private enabled及撤銷專用sessions，原員工不受影響。
+
+主對話後續澄清：SQL確認卡必須停止；只讀批准不涵蓋新增正式權限結構。已停止且不重送，當前不建立正式帳號、不套用正式access.sql。最窄提案為1 private表、2 private函式、2身分guard trigger、6 SELECT政策；附在profiles的guard僅作用於新授權列UUID，原員工權限經本機驗證未改。完整SQL卡記錄在readonly/blocked-cloud-probe.md。只有該結構獲確認後才接續帳號與安全登入。

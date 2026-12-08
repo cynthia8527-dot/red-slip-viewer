@@ -1,0 +1,8 @@
+{
+  "enabled": false,
+  "identity_mode": "dedicated-readonly",
+  "project_id": "icqdmzndjmxffnlciijs",
+  "expected_user_id": null,
+  "allowed_actions": ["read", "photo.read"],
+  "authorization_reference": "Sentinel_2eb07ccbef94819180e54b3c8e51eedd"
+}

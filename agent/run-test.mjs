@@ -16,7 +16,7 @@ try {
   try {
     const client=createTestEntry({projectId:TEST_PROJECT,publishableKey:session.publishableKey,accessToken:session.accessToken});
     // Persist an immutable operation before sending a mutation; recovery never invents a new key.
-    if(op.action!=='read') {
+    if(!['read','photo.read'].includes(op.action)) {
       const identity=op.request_id||createHash('sha256').update(JSON.stringify(op)).digest('hex');
       if(!/^[a-z0-9-]+$/i.test(identity))throw new Error('Invalid request identity');
       const archive=resolve(import.meta.dirname,'../tests/tmp/agent-operations',identity+'.json');

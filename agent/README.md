@@ -57,3 +57,6 @@ npm run agent:test -- agent/examples/read-shipments.json
 原安全 Windows 電腦可用 `pwsh -NoProfile -File agent/invoke-test.ps1 -OperationFile <operation.json>`；它驗證 entry.manifest.json，直接引用同層原專案的加密測試認證，不搬檔案。也可用 TEST_CLOUD_CREDENTIAL_FILE 指定原認證檔路徑；檔案的 projectId 必須自行符合測試專案，不能被環境變數覆蓋。
 
 [麻啾主對話驗收](MAIN_CALLER_ACCEPTANCE.md) 與 [正式啟用／回退準備](PRODUCTION_RUNBOOK.md) 分開記錄。正式建構器只有預設關閉的草稿與離線測試，現有命令仍僅測試模式。
+
+
+專用帳號正式唯讀已核准，接通尚未完成；入口仍預設關閉。真正的伺服器 SELECT-only 權限、一次原機安全登入及驗收／回退步驟見 [readonly/README.md](readonly/README.md)。它沿用此業務實作，沒有新增公開服務或重裝被拒的私人技能。

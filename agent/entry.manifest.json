@@ -4,9 +4,9 @@
   "credential_reference_only": true,
   "text_normalization": "utf8-no-bom-lf",
   "sha256": {
-    "agent/test-client.mjs": "33bbbe1d06cca91dac4c8b2473bba30687f97eb3496344a1af874d267e061111",
+    "agent/test-client.mjs": "e564b4b0d0be065e26bf3384fe47b355d39c034b91b33d32d8f52186dd05a605",
     "agent/test-session.mjs": "c5042f5bd9fb256ace16c7b12a2304bd038a7c04d3b1d4469dc55babdf7e04bd",
-    "agent/run-test.mjs": "0cce8ba3765d35d1a5ca1752eb3f71c7ae7fb8cd910c031f48c42f28086a9905",
+    "agent/run-test.mjs": "8a40bd7eefa2c7e1870060a279a8a702eb4ed27dd72a59f43337860a2328b855",
     "agent/invoke-test.ps1": "8a993fe1ea21cc049c341a2a1c833a176ecf3d21b928ad7c039ee77ac5e0bc06",
     "agent/probe-caller.ps1": "7c59aa21c62659e3bcfbc1aac83a5b99f24433734570365e504b6ee41068d42e"
   }

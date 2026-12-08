@@ -30,6 +30,7 @@ const operationFields = {
   'product.update':['action','id','expected_updated_at','request_id','data'],
   'price.replace':['action','id','expected_updated_at','request_id','data'],
   'shipment.update':['action','id','expected_updated_at','request_id','data'],
+  'photo.read':['action','kind','id','photo_id'],
   'photo.upload':['action','kind','id','request_id','image_base64','content_type','previous_storage_path'],
 };
 // Validate before loading authentication or persisting a pending operation.
@@ -86,6 +87,7 @@ function assertClientConfig({projectId,publishableKey},binding) {
     if(claims.ref!==binding.project||claims.role!=='anon')throw new Error('Selected-project anon or publishable key required');
   }
 }
+export function assertMainConfig(options) { assertClientConfig(options,mainBinding); }
 export function assertTestConfig(options) {
   if(options.projectId!==TEST_PROJECT)throw new Error('Only factory-board-test is allowed; no request sent');
   assertClientConfig(options,testBinding);
@@ -106,9 +108,11 @@ export function createMainEntry(options) {
      typeof activation.authorization_reference!=='string'||!activation.authorization_reference.trim())throw new Error('Incomplete production activation; no request sent');
   assertClientConfig(options,mainBinding);
   if(decode(options.accessToken||'').sub!==activation.expected_user_id)throw new Error('Production actor differs from the approved account; no request sent');
-  return createBoundEntry(mainBinding,options,new Set(activation.allowed_actions));
+  const readonly=activation.identity_mode==='dedicated-readonly';
+  if(readonly&&activation.allowed_actions.some(a=>!['read','photo.read'].includes(a)))throw new Error('Dedicated readonly entry cannot enable writes');
+  return createBoundEntry(mainBinding,options,new Set(activation.allowed_actions),readonly);
 }
-function createBoundEntry(binding,{publishableKey,accessToken,fetchImpl=fetch},allowedActions=null) {
+function createBoundEntry(binding,{publishableKey,accessToken,fetchImpl=fetch},allowedActions=null,readonlyIdentity=false) {
   const baseUrl=binding.url,storageBucket=binding.bucket;
   const claims=decode(accessToken||'');
   if(claims.iss!==`${baseUrl}/auth/v1`||claims.role!=='authenticated'||!claims.sub)throw new Error('Selected-project user access token required');
@@ -124,6 +128,10 @@ function createBoundEntry(binding,{publishableKey,accessToken,fetchImpl=fetch},a
     const user = await request('/auth/v1/user');
     if (user?.id !== claims.sub) throw new Error('Verified user does not match token');
     const rows = await request('/rest/v1/profiles?' + queryString({select:'user_id,role,active',user_id:`eq.${user.id}`}));
+    if(readonlyIdentity){
+      if(write||!Array.isArray(rows)||rows.length!==0)throw new Error('Dedicated readonly identity must have no employee profile');
+      return; // Reads remain subject to the server SELECT policies; no RLS bypass.
+    }
     if (rows?.length !== 1 || !rows[0].active || !['admin','staff'].includes(rows[0].role)) throw new Error('Active factory user required');
     if (write && rows[0].role !== 'admin') throw new Error('Admin required for this entry');
   }
@@ -171,121 +179,14 @@ function createBoundEntry(binding,{publishableKey,accessToken,fetchImpl=fetch},a
     if (!Object.keys(data).length) throw new Error('No changes supplied');
     const expected = required(op.expected_updated_at, 'expected_updated_at');
     const rows = await request(`/rest/v1/${table}?` + queryString({id:`eq.${uuid(op.id)}`,updated_at:`eq.${expected}`}), {method:'PATCH',headers:{Prefer:'return=representation'},body:{...data,updated_at:new Date().toISOString()}});
-    if (rows?.length !== 1) throw new Error('Record changed or update was not confirmed; re-read before editing');
-    return {record:rows[0]};
-  }
-  async function replacePrice(op) {
-    const old = await get('vendor_prices',op.id);
-    const supplied=only(op.data,priceTermFields);
-    // A price-only change retains the other existing price terms unless explicitly supplied.
-    const preserved=Object.fromEntries(['minimum_charge','unit','process_name','note'].map(k=>[k,old[k]]));
-    if(preserved.minimum_charge!=null)preserved.minimum_charge=Number(preserved.minimum_charge);
-    const d = priceData({...preserved,...supplied});
-    const expected = required(op.expected_updated_at,'expected_updated_at');
-    if (old.updated_at !== expected) {
-      const previousDay = new Date(new Date(`${d.effective_date}T00:00:00Z`).getTime()-86400000).toISOString().slice(0,10);
-      if (old.end_date === previousDay) {
-        const rows = await request('/rest/v1/vendor_prices?' + queryString({select:'*',product_id:`eq.${old.product_id}`,vendor_name:`eq.${old.vendor_name}`,effective_date:`eq.${d.effective_date}`}));
-        const matches = rows.filter(x => x.vendor_id === old.vendor_id && sameFields(x,d));
-        if (matches.length === 1) return {record:matches[0],replayed:true,reconciled:true};
-      }
-      throw new Error('Price changed; re-read its history before retrying');
-    }
-    const args = Object.fromEntries(Object.entries(d).map(([key,value])=>[`p_${key}`,value]));
-    return {record:await request('/rest/v1/rpc/replace_vendor_price',{method:'POST',body:{p_current_price_id:old.id,...args}}),replayed:false};
-  }
-  async function photo(op) {
-    const kind = op.kind;
-    if (!['product','shipment'].includes(kind)) throw new Error('Photo kind must be product or shipment');
-    const id = uuid(op.id), operation = uuid(op.request_id,'request_id');
-    const bytes = Buffer.from(required(op.image_base64,'image_base64'),'base64');
-    if (bytes.length < 12 || bytes.length > 10*1024*1024) throw new Error('Photo size must be 12 bytes–10 MiB');
-    const formats = {
-      'image/png':{extension:'png',valid:bytes.subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10]))},
-      'image/jpeg':{extension:'jpg',valid:bytes[0]===255&&bytes[1]===216&&bytes[2]===255},
-      'image/webp':{extension:'webp',valid:bytes.toString('ascii',0,4)==='RIFF'&&bytes.toString('ascii',8,12)==='WEBP'},
-    };
-    const format = formats[op.content_type];
-    if (!format?.valid) throw new Error('Photo must match PNG, JPEG or WebP content_type');
-    const sha = createHash('sha256').update(bytes).digest('hex');
-    const path = `${kind==='product'?'products':'shipments'}/${id}/agent-${operation}-${sha}.${format.extension}`;
-    const target = await get(kind==='product'?'products':'shipments',id);
-    if(kind==='shipment'&&target.voided_at)throw new Error('Cannot attach a photo to a voided shipment');
-    if (kind === 'product') {
-      if (!Object.hasOwn(op,'previous_storage_path')) throw new Error('Read the product first and supply previous_storage_path (null for no photo)');
-      if ((target.reference_photo_path||null)!==(op.previous_storage_path||null) && target.reference_photo_path!==path) throw new Error('Product photo changed; re-read before uploading');
-    }
-    const encoded = path.split('/').map(encodeURIComponent).join('/');
-    try {
-      const existing = await request(`/storage/v1/object/authenticated/${storageBucket}/${encoded}`, {binary:true});
-      if (createHash('sha256').update(existing).digest('hex') !== sha) throw new Error('Existing object differs; refusing overwrite');
-    } catch (error) {
-      // Only the precise missing-object error permits a new upload.
-      if (!([400,404].includes(error.status) && (error.data?.error==='not_found' || error.data?.error==='Object not found' || error.data?.message==='Object not found'))) throw error;
-      await request(`/storage/v1/object/${storageBucket}/${encoded}`,{method:'POST',body:bytes,binary:true,headers:{'Content-Type':op.content_type,'x-upsert':'false'}});
-    }
-    const body = kind==='product'?{id,storage_path:path,previous_storage_path:op.previous_storage_path}:{action:'attach_photo',id,storage_path:path};
-    const result = await request(`/functions/v1/${kind==='product'?'product-photos':'shipments'}`,{method:'POST',body});
-    return {storage_path:path,sha256:sha,...result};
-  }
-  return Object.freeze({
-    async execute(op) {
-      validateOperationEnvelope(op);
-      if(allowedActions&&!allowedActions.has(op.action))throw new Error('Action is disabled for this entry');
-      await actor(op.action!=='read');
-      switch(op.action) {
-        case 'read': {
-          if (!entities.has(op.entity)) throw new Error('Unsupported entity');
-          if (op.id) return {record:await get(op.entity,op.id)};
-          const limit = op.limit??100;
-          if (!Number.isInteger(limit)||limit<1||limit>200) throw new Error('limit must be 1–200');
-          const params = {select:'*',order:'id.asc',limit:String(limit)};
-          if (op.cursor) params.id=`gt.${uuid(op.cursor,'cursor')}`;
-          const records = await request(`/rest/v1/${op.entity}?`+queryString(params));
-          if (!Array.isArray(records)) throw new Error('Invalid read response');
-          return {records,next_cursor:records.length===limit?records.at(-1).id:null};
-        }
-        case 'vendor.create': {
-          const data=only(op.data,operationDataFields[op.action]); data.short_name=required(data.short_name,'short_name');
-          return insertOnce('vendors',op.request_id,data);
-        }
-        case 'vendor.update': return update('vendors',op,vendorFields);
-        case 'product.update': return update('products',op,['name','material','standard_process','process_notes','is_active']);
-        case 'product.create': {
-          const d=only(op.data,operationDataFields[op.action]);
-          const vendor=await get('vendors',d.vendor_id);
-          if(vendor.is_active===false||vendor.is_hidden) throw new Error('Active visible vendor required');
-          money(d.unit_price,'unit_price'); if(d.minimum_charge!=null)money(d.minimum_charge,'minimum_charge');
-          const args={p_request_id:uuid(op.request_id,'request_id'),p_name:required(d.name,'name'),p_material:d.material||null,p_standard_process:d.standard_process||null,p_process_notes:d.process_notes||null,p_vendor_id:vendor.id,p_vendor_name:vendor.short_name,p_unit_price:d.unit_price,p_minimum_charge:d.minimum_charge??null,p_unit:d.unit||'kg',p_vendor_process:d.vendor_process||null,p_price_note:d.price_note||null,p_effective_date:date(d.effective_date)};
-          return request('/rest/v1/rpc/create_product_with_initial_price_idempotent',{method:'POST',body:args});
-        }
-        case 'price.create': {
-          const d=only(op.data,operationDataFields[op.action]);
-          const n=await names(d); const {vendor_id,product_id,...values}=d;
-          const price=priceData(values),requestId=uuid(op.request_id,'request_id');
-          const existing=await request('/rest/v1/vendor_prices?'+queryString({select:'*',vendor_id:`eq.${vendor_id}`,product_id:`eq.${product_id}`}));
-          if(existing.some(p=>p.id!==requestId&&(!p.end_date||p.end_date>=price.effective_date)))throw new Error('Existing price period overlaps; use price.replace to retain history');
-          return insertOnce('vendor_prices',requestId,{...price,vendor_id,product_id,vendor_name:n.vendor_name});
-        }
-        case 'price.replace': return replacePrice(op);
-        case 'shipment.create': {
-          const d=only(op.data,operationDataFields[op.action]);
-          const n=await names(d);
-          if(d.status==='已出貨')await shippingPrice({...d,...n});
-          return request('/functions/v1/shipments',{method:'POST',headers:{'Idempotency-Key':uuid(op.request_id,'request_id')},body:{...d,...n}});
-        }
-        case 'shipment.update': {
-          const d=only(op.data,operationDataFields[op.action]);
-          const current=await get('shipments',op.id);
-          if(current.updated_at!==required(op.expected_updated_at,'expected_updated_at'))throw new Error('Shipment changed; re-read before editing');
-          if(current.status==='已出貨'&&['vendor_id','product_id','weight_kg'].some(k=>Object.hasOwn(d,k)))throw new Error('Shipped price/weight changes require separate history review');
-          const n=(d.vendor_id||d.product_id)?await names({...current,...d}):{};
-          if(d.status==='已出貨'&&current.status!=='已出貨')await shippingPrice({...current,...d,...n});
-          return request('/functions/v1/shipments',{method:'PATCH',body:{id:uuid(op.id),...d,...n}});
-        }
-        case 'photo.upload': return photo(op);
-        default: throw new Error('Unsupported action');
-      }
-    },
-  });
+    if (rows?.length !== 1) throw new Error('Record changed or update was not co…2925 tokens truncated…nd-preview-browser.test.mjs', 'tests/vendor-visibility.test.mjs', 'tests/vendor-visibility-db.test.mjs', 'tests/price-import-preview.test.mjs', 'tests/vendor-import.test.mjs', 'tests/taipei-period.test.mjs', 'tests/weekend-browser.test.mjs', 'tests/longevity/money.test.mjs', 'tests/longevity/high-risk.test.mjs', 'tests/longevity/guards.test.mjs', 'tests/release/structure.test.mjs', 'tests/recovery/integrity.test.mjs', 'tests/volume/edge-pagination.test.mjs', 'tests/volume/pagination.test.mjs', 'tests/upgrade.test.mjs', 'tests/rebuild.test.mjs', 'tests/storage-probe.test.mjs', 'tests/config.test.mjs', 'tests/cloud-config.test.mjs', 'tests/migration-inventory.test.mjs', 'tests/postgres-migration.test.mjs', 'tests/edge-function.test.mjs', 'tests/product-photo-edge.test.mjs', 'tests/product-photo-pending.test.mjs', 'tests/shipment-photo-pending.test.mjs', 'tests/pricing.test.mjs', 'tests/data.test.mjs', 'tests/smoke.test.mjs', 'tests/browser.test.mjs', 'tests/ui-acceptance.test.mjs'],
+  { cwd: root, encoding: 'utf8', env: { ...process.env, TEST_MODE: 'offline' } });
+process.stdout.write(result.stdout || '');
+process.stderr.write(result.stderr || '');
+const count = name => Number(result.stdout?.match(new RegExp(`^# ${name} (\\d+)$`, 'm'))?.[1] ?? NaN);
+const total = count('tests'), passed = count('pass'), failed = count('fail'), skipped = count('skipped');
+if (result.status !== 0 || !Number.isFinite(total) || total === 0 || failed !== 0 || skipped !== 0 || passed !== total) {
+  console.error(`TEST RUN FAIL: passed=${passed}, failed=${failed}, skipped=${skipped}, total=${total}, exit=${result.status}`);
+  process.exit(1);
 }
+console.log(`TEST RUN PASS: passed=${passed}, failed=${failed}, skipped=${skipped}; main Supabase connections=0 (offline suite).`);
