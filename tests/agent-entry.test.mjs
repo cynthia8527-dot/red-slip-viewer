@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
 import { readFile, mkdir } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { resolve, extname, sep } from 'node:path';
 import { chromium } from 'playwright-core';
@@ -166,7 +167,9 @@ test('agent writes use real candidate SQL/Edge, recover lost replies, and appear
     try{res.setHeader('Content-Type',['.js','.mjs'].includes(extname(file))?'text/javascript':'text/html');res.end(await readFile(file))}catch{res.writeHead(404).end()}
    });
    await new Promise(r=>server.listen(0,'127.0.0.1',r));const port=server.address().port;
-   browser=await chromium.launch({executablePath:process.env.TEST_BROWSER_PATH||chromium.executablePath(),headless:true,args:['--no-sandbox']});
+   const executable=[process.env.TEST_BROWSER_PATH,'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe','C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe','/usr/bin/chromium','/usr/bin/google-chrome','/usr/bin/google-chrome-stable',chromium.executablePath()].filter(Boolean).find(existsSync);
+   assert.ok(executable,'Chromium is required; set TEST_BROWSER_PATH. Never skip this check.');
+   browser=await chromium.launch({executablePath:executable,headless:true,args:['--no-sandbox']});
    const context=await browser.newContext();const blocked=[];
    await context.route('**/*',async route=>{
     const u=new URL(route.request().url());
