@@ -83,3 +83,9 @@ c84b467 的 Full Supabase rebuild CI 已成功。Offline regression tests CI 為
 ## 已核准並加入正式唯讀結構（2026-12-08 05:31 UTC）
 
 依本人新批准 Sentinel_41c4e221008c8191b4924aa6f8cfac51，正式已成功套用 6dd9893 的 add_dedicated_factory_readonly_access。前後原政策、員工身分、原授權函式指紋及全部 Edge 版本相同；新增只有六條 SELECT policies，私有表對 authenticated 不可讀寫。授權列／enabled=0，專用 Auth 尚未建立，未讀寫正式業務。來源 6dd9893 的兩組 CI 均已成功（offline 重跑通過原網頁回應逾時）。Chrome 原機 app 操作確認逾時，未取得 UI 控制、未進管理頁、未輸入認證。精確接續一步與所有證據見 readonly/STATUS.md、evidence/production-readonly-structure-20261208.json。不得重送舊 SQL 卡、不重裝私人技能、不可把結構成功當正式接通成功。
+
+## 接續直接寫入目標（原機離線）
+
+最新委派要求唯讀不是結案：不開原網頁可直接修改廠商、價格、進出貨並上傳照片；正式業務不作測試。本輪原公司環境 attach strict_match 回 offline，後續清單仍 offline，沒有發 Chrome 卡或登入。test 只讀核對保留商品 reference_photo_path=null、商品物件0、原貨件照1、原備註完整；deployed product-photos v4 已有首次掛圖／同路徑 replay，不需為這個補驗部署。
+
+新增固定商品照 operation、同一入口的可續跑探針及 WRITE_ACCEPTANCE.md，未執行上傳；探針 node --check 通過，雲端非 Windows 執行在入口前拒絕，沒有要求送出。原 1×1 PNG SHA 不變。尚缺原機真 Auth 上傳／原 calculator 商品頁／物件計數，及同組合成資料的廠商修改、改價歷史、出貨快照真站核對。已通過的進貨與貨件照片不重做；私人技能與舊 SQL 卡不重試。正式寫入仍預設關閉，所需精確動作與 server scope gate 差異見 WRITE_ACCEPTANCE.md。

@@ -60,3 +60,6 @@ npm run agent:test -- agent/examples/read-shipments.json
 
 
 專用帳號正式唯讀已核准，接通尚未完成；入口仍預設關閉。真正的伺服器 SELECT-only 權限、一次原機安全登入及驗收／回退步驟見 [readonly/README.md](readonly/README.md)。它沿用此業務實作，沒有新增公開服務或重裝被拒的私人技能。
+
+
+本人已重申最終目標是麻啾直接讀寫廠商、價格、進出貨與照片，唯讀只是第一道驗收；同一測試入口補驗及正式動作範圍見 [WRITE_ACCEPTANCE.md](WRITE_ACCEPTANCE.md)。原公司機離線時保留待辦，不搬測試登入到雲端，不把離線模擬說成真實站驗收。
