@@ -54,3 +54,16 @@ c84b467 的 Full Supabase rebuild CI 已成功。Offline regression tests CI 為
 完整離線回歸 169 Passed / 0 Failed / 0 Skipped；正式綁定的測試全部攔截，主正式資料連線為零。最後入口邊界測試另以 tests/agent-entry.test.mjs 執行 17 項通過。原機固定命令、私人技能與麻啾主對話呼叫是不同驗收層級，結果以 PR 說明與 MAIN_CALLER_ACCEPTANCE.md 為準；不得只憑 caller 標籤標示主對話通過。
 
 正式啟用及回退成品見 PRODUCTION_RUNBOOK.md。現在仍僅允許已授權測試；正式帳號、逐項操作範圍、執行主機及正式啟用須由本人決定。
+
+## 呼叫入口準備（2026-12-08 04:19 UTC checkpoint）
+
+業務來源固定在 555c99be9c33466c06eb10eaf5a0c3daa0d5fbb0。該版 Offline regression tests（47984903069）與 Full Supabase rebuild（47984903061）均 success；完整離線回歸 169 項通過。後續只更動文件及下列去認證證據，最後 PR checks 另核對。
+
+- 工程固定命令真實寫入、還原備註及原照片 replay 成功，證據 caller-engineering-smoke-20261208.json。
+- 獨立任務以固定命令讀取同貨件及照片成功，證據 caller-independent-read-20261208.json；這不等於主對話呼叫。沙箱實際使用者不能解密原使用者 DPAPI，使用經核准的原使用者執行通道及外層 UTF-8 後成功；未搬移認證或寫入資料。
+- 管理端僅對保留測試 fixture 查計數，仍 1 筆貨件、1 張照片關聯、1 個原物件，原備註已還原。
+- 私人 factory-records 技能保存被平台安全檢查拒絕，未給具體理由；已停止該安裝並確認遠端無新增該技能，不能報已安裝。既有專案入口本身仍可用。
+
+下一步由麻啾主對話讀 MAIN_CALLER_ACCEPTANCE.md，以唯一 nonce 觸發同一 probe 命令、回傳實際工具與回條證據，再查回 fixture 計數。這不需要夏萊找資料或貼認證。主對話通道驗證仍 pending；正式綁定、登入器、資料及部署均未啟用。私人技能安裝拒絕是獨立待處理項，不能繞過。正式身分、首批權限、主機與正式啟用留待本人決定，具體順序及回退見 PRODUCTION_RUNBOOK.md。
+
+建議接續技能：handoff-cloud、supabase；必要時 diagnosing-bugs。保留草稿 PR #10，不合併。

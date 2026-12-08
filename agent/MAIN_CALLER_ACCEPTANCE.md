@@ -1,6 +1,6 @@
 # 麻啾主對話呼叫驗收
 
-目前狀態：**待麻啾主對話實際觸發**。固定命令已在原 Windows 電腦由工程任務驗證讀取、寫入、回讀、還原及照片重送通過（2026-12-08 04:10 UTC）；這仍不是主對話驗收。既有工程驗收已完成，但不能把它或腳本中的 caller 字串當成主對話的呼叫證據。
+目前狀態：**待麻啾主對話實際觸發**。固定命令已在原 Windows 電腦由工程任務驗證讀取、寫入、回讀、還原及照片重送通過（2026-12-08 04:10 UTC）；這仍不是主對話驗收。另一個獨立任務已用同一固定入口只讀回查貨件與照片成功；它也不是主對話驗收。不能把工程、獨立讀取或腳本中的 caller 字串當成主對話的呼叫證據。
 
 沿用同一份 agent/run-test.mjs、Auth、RPC、Edge 與測試資料。不新增服務、公開 URL、後台專案或認證副本。
 
@@ -16,9 +16,16 @@
 
 ## 主對話驗收命令
 
-從麻啾主對話載入私人「工廠後台操作」流程，attach 上述原機（strict_match=true），核對此候選的已保存版本，再由該對話的電腦工具執行：
+從麻啾主對話讀取本文件，attach 上述原機（strict_match=true），核對此候選的已保存版本，再由該對話的電腦工具執行。私人「工廠後台操作」技能目前未安裝：平台保存時回覆「Skill was not saved because it did not pass the safety check.」，未提供具體理由，已停止該安裝；不得宣稱載入已安裝技能或繞過檢查。既有專案固定入口仍可獨立驗收。
+
+原 Windows 認證綁定真正的原使用者。先用 `whoami` 核對執行身分，不以 `$env:USERNAME` 判斷；受限執行器可能顯示 USERNAME=SYNNEX，但 whoami 為 codexsandboxoffline，後者無法解密原使用者 DPAPI。這時在既有電腦工具以 `sandbox_permissions=require_escalated` 要求按原使用者執行同一命令，說明只引用既有加密測試登入、不讀回認證。自動審核拒絕則停止，不換帳號、不搬檔或降低保護。此執行要求不等於新授權或正式啟用。
+
+固定驗收命令：
 
 ```powershell
+[Console]::InputEncoding=[Text.UTF8Encoding]::new($false)
+[Console]::OutputEncoding=[Text.UTF8Encoding]::new($false)
+$OutputEncoding=[Text.UTF8Encoding]::new($false)
 $nonce='majiu-main-'+[guid]::NewGuid().ToString()
 pwsh -NoProfile -File '.\agent\probe-caller.ps1' -CallerNonce $nonce
 ```
