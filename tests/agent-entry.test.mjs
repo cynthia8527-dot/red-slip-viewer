@@ -1,14 +1,17 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
-import { readFile, mkdir } from 'node:fs/promises';
+import { readFile, mkdir, mkdtemp, writeFile, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { fileURLToPath } from 'node:url';
+import { spawnSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { resolve, extname, sep } from 'node:path';
 import { chromium } from 'playwright-core';
 import { rebuild } from './rebuild/replay.mjs';
 import { platform, userId } from './longevity/local-platform.mjs';
-import { createTestEntry, TEST_PROJECT, TEST_URL, TEST_BUCKET } from '../agent/test-client.mjs';
+import { createTestEntry, createMainEntry, validateOperationEnvelope, MAIN_PROJECT, MAIN_URL, MAIN_BUCKET, TEST_PROJECT, TEST_URL, TEST_BUCKET } from '../agent/test-client.mjs';
 import { openTestSession } from '../agent/test-session.mjs';
 const token='offline.'+Buffer.from(JSON.stringify({iss:TEST_URL+'/auth/v1',sub:userId,role:'authenticated'})).toString('base64url')+'.offline';
 const key='sb_publishable_offline';
@@ -32,6 +35,86 @@ test('session loader refuses production before login or any request',async()=>{
   globalThis.fetch=async()=>{calls++;throw new Error('unexpected network')};
   await assert.rejects(openTestSession(),/Only factory-board-test/);assert.equal(calls,0);
  }finally{names.forEach((k,i)=>{if(before[i]===undefined)delete process.env[k];else process.env[k]=before[i]});globalThis.fetch=original}
+});
+
+test('operation shape rejects credential fields and unsupported actions before authentication',async()=>{
+ let calls=0;
+ const client=createTestEntry({projectId:TEST_PROJECT,publishableKey:key,accessToken:token,fetchImpl:async()=>{calls++;throw new Error('unexpected network')}});
+ await assert.rejects(client.execute({action:'read',entity:'shipments',password:'synthetic-only'}),/Unsupported field/);
+ await assert.rejects(client.execute({action:'vendor.create',request_id:randomUUID(),data:{short_name:'Synthetic',password:'synthetic-only'}}),/Unsupported field/);
+ await assert.rejects(client.execute({action:'execute_sql',query:'select 1'}),/Unsupported action/);
+ assert.equal(calls,0);
+ assert.doesNotThrow(()=>validateOperationEnvelope({action:'read',entity:'shipments',limit:1}));
+});
+
+test('external credential references stay bound to the test project and redact malformed input',async()=>{
+ const temp=await mkdtemp(resolve(tmpdir(),'factory-entry-reference-'));
+ const file=resolve(temp,'credentials.local.json');
+ const env={TEST_CLOUD_PROJECT_ID:TEST_PROJECT,TEST_CLOUD_PUBLISHABLE_KEY:key,TEST_CLOUD_ACCESS_TOKEN:token};
+ const original=globalThis.fetch;let calls=0;
+ try{
+  globalThis.fetch=async()=>{calls++;throw new Error('unexpected network')};
+  await writeFile(file,JSON.stringify({projectId:TEST_PROJECT,publishableKey:key}));
+  const session=await openTestSession({credentialFile:file,env});assert.equal(session.accessToken,token);await session.close();
+  await writeFile(file,JSON.stringify({projectId:'icqdmzndjmxffnlciijs',publishableKey:key}));
+  await assert.rejects(openTestSession({credentialFile:file,env}),/must identify factory-board-test/);
+  await writeFile(file,'SYNTHETIC_CREDENTIAL_MARKER');
+  await assert.rejects(openTestSession({credentialFile:file,env}),e=>/file is invalid/.test(e.message)&&!e.message.includes('SYNTHETIC_CREDENTIAL_MARKER'));
+  await assert.rejects(openTestSession({credentialFile:resolve(temp,'missing.json'),env}),/file is missing/);
+  assert.equal(calls,0);
+ }finally{globalThis.fetch=original;await rm(temp,{recursive:true,force:true})}
+});
+
+test('CLI refuses credential-shaped operations before login or operation archival',async()=>{
+ const temp=await mkdtemp(resolve(tmpdir(),'factory-entry-cli-'));
+ const file=resolve(temp,'operation.json'),id=randomUUID();
+ const archive=new URL('./tmp/agent-operations/'+id+'.json',import.meta.url);
+ try{
+  await writeFile(file,JSON.stringify({action:'vendor.create',request_id:id,data:{short_name:'Synthetic',password:'SYNTHETIC_CREDENTIAL_MARKER'}}));
+  assert.equal(existsSync(archive),false);
+  const result=spawnSync(process.execPath,[fileURLToPath(new URL('../agent/run-test.mjs',import.meta.url)),file],{encoding:'utf8',env:{...process.env,TEST_CLOUD_PROJECT_ID:'icqdmzndjmxffnlciijs'}});
+  assert.equal(result.status,1);assert.match(result.stderr,/Unsupported field: password/);
+  assert.ok(!result.stderr.includes('SYNTHETIC_CREDENTIAL_MARKER'));assert.equal(existsSync(archive),false);
+ }finally{await rm(temp,{recursive:true,force:true})}
+});
+
+test('prepared main binding stays disabled without complete actor-bound activation',()=>{
+ let calls=0;const fetchImpl=async()=>{calls++;throw new Error('unexpected network')};
+ const accessToken='offline.'+Buffer.from(JSON.stringify({iss:MAIN_URL+'/auth/v1',sub:userId,role:'authenticated'})).toString('base64url')+'.offline';
+ const options={projectId:MAIN_PROJECT,publishableKey:key,accessToken,fetchImpl};
+ assert.throws(()=>createMainEntry(options),/disabled/);
+ assert.throws(()=>createMainEntry({...options,activation:{enabled:false}}),/disabled/);
+ assert.throws(()=>createMainEntry({...options,activation:{enabled:true,project_id:MAIN_PROJECT,allowed_actions:['read']}}),/Incomplete/);
+ const activation={enabled:true,project_id:MAIN_PROJECT,expected_user_id:userId,allowed_actions:['read'],authorization_reference:'synthetic-offline-approval-only'};
+ assert.throws(()=>createMainEntry({...options,activation,projectId:TEST_PROJECT}),/does not match/);
+ assert.throws(()=>createMainEntry({...options,activation:{...activation,expected_user_id:randomUUID()}}),/actor differs/);
+ assert.throws(()=>createMainEntry({...options,activation:{...activation,allowed_actions:['execute_sql']}}),/Incomplete/);
+ assert.equal(calls,0);
+});
+
+test('prepared main binding mock uses only fixed main targets and enforces action scope',async()=>{
+ const id=randomUUID(),photoRequest=randomUUID(),calls=[];
+ const accessToken='offline.'+Buffer.from(JSON.stringify({iss:MAIN_URL+'/auth/v1',sub:userId,role:'authenticated'})).toString('base64url')+'.offline';
+ const activation={enabled:true,project_id:MAIN_PROJECT,expected_user_id:userId,allowed_actions:['read','photo.upload'],authorization_reference:'synthetic-offline-approval-only'};
+ const fetchImpl=async(url,options)=>{
+  const u=new URL(url);assert.equal(u.origin,MAIN_URL);calls.push({path:u.pathname,method:options.method});
+  if(u.pathname==='/auth/v1/user')return json({id:userId});
+  if(u.pathname==='/rest/v1/profiles')return json([{user_id:userId,active:true,role:'admin'}]);
+  if(u.pathname==='/rest/v1/products')return json([{id,reference_photo_path:null}]);
+  if(u.pathname.startsWith('/storage/v1/object/authenticated/')){assert.ok(u.pathname.startsWith('/storage/v1/object/authenticated/'+MAIN_BUCKET+'/'));return json({message:'Object not found'},404);}
+  if(u.pathname.startsWith('/storage/v1/object/')){assert.ok(u.pathname.startsWith('/storage/v1/object/'+MAIN_BUCKET+'/'));return json({Key:'synthetic'});}
+  if(u.pathname==='/functions/v1/product-photos'){const body=JSON.parse(options.body);return json({product:{id,reference_photo_path:body.storage_path},replayed:false},201);}
+  throw new Error('Unexpected mock path');
+ };
+ const client=createMainEntry({projectId:MAIN_PROJECT,publishableKey:key,accessToken,activation,fetchImpl});
+ assert.equal((await client.execute({action:'read',entity:'products',id})).record.id,id);
+ const before=calls.length;
+ await assert.rejects(client.execute({action:'vendor.create',request_id:randomUUID(),data:{short_name:'Synthetic'}}),/Action is disabled/);
+ assert.equal(calls.length,before,'scope must be checked before authentication or writes');
+ const result=await client.execute({action:'photo.upload',kind:'product',id,request_id:photoRequest,image_base64:png.toString('base64'),content_type:'image/png',previous_storage_path:null});
+ assert.ok(result.storage_path.startsWith('products/'+id+'/'));
+ assert.ok(calls.some(c=>c.path.startsWith('/storage/v1/object/'+MAIN_BUCKET+'/')));
+ // All traffic above was intercepted by this explicit mock; no real main request occurred.
 });
 
 test('agent writes use real candidate SQL/Edge, recover lost replies, and appear in the unchanged staff board (offline)',{timeout:120000},async t=>{

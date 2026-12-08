@@ -1,7 +1,7 @@
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { dirname, resolve } from 'node:path';
-import { createTestEntry, TEST_PROJECT } from './test-client.mjs';
+import { createTestEntry, validateOperationEnvelope, TEST_PROJECT } from './test-client.mjs';
 import { openTestSession } from './test-session.mjs';
 
 // One durable JSON operation per invocation; never put passwords/tokens in it.
@@ -9,7 +9,9 @@ import { openTestSession } from './test-session.mjs';
 try {
   const file=process.argv[2];
   if(!file||process.argv.length!==3)throw new Error('Usage: node agent/run-test.mjs operation.json');
-  const op=JSON.parse(await readFile(file,'utf8'));
+  let op;
+  try{op=JSON.parse(await readFile(file,'utf8'));}catch(error){if(error instanceof SyntaxError)throw new Error('Operation JSON is invalid; no request sent');throw error;}
+  validateOperationEnvelope(op);
   const session=await openTestSession();
   try {
     const client=createTestEntry({projectId:TEST_PROJECT,publishableKey:session.publishableKey,accessToken:session.accessToken});

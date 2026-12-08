@@ -45,3 +45,12 @@ c84b467 的 Full Supabase rebuild CI 已成功。Offline regression tests CI 為
 原安全環境 ID：ccarenv_b64_Y2NhcmVudl82YWJjNzI1OTQ5Nzg4MTkxOWQ4ZDM5ZGQwY2YyOGJkZA。
 雲端開發環境 ID：ccarenv_b64_Y2NhcmVudl82YWNlMzIzYjExZjA4MTkxOWM1N2M4NTkwNmI0ZDlkZg。
 建議技能：handoff-cloud、supabase。CI 問題使用 diagnosing-bugs；不用再找或搬移原憑證。
+
+
+## 2026-12-08 正式使用準備（未啟用）
+
+新增原機認證路徑引用、固定指紋命令及輸入欄位白名單；不搬認證或建立公開入口。正式建構器與 action 範圍／帳號綁定只有預設關閉的草稿，未執行正式登入或業務 API。原正式函式與既有來源相同，唯讀快照及指紋存於 release-reference/20261208/。
+
+完整離線回歸 169 Passed / 0 Failed / 0 Skipped；正式綁定的測試全部攔截，主正式資料連線為零。最後入口邊界測試另以 tests/agent-entry.test.mjs 執行 17 項通過。原機固定命令、私人技能與麻啾主對話呼叫是不同驗收層級，結果以 PR 說明與 MAIN_CALLER_ACCEPTANCE.md 為準；不得只憑 caller 標籤標示主對話通過。
+
+正式啟用及回退成品見 PRODUCTION_RUNBOOK.md。現在仍僅允許已授權測試；正式帳號、逐項操作範圍、執行主機及正式啟用須由本人決定。

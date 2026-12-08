@@ -2,17 +2,20 @@ import { readFile } from 'node:fs/promises';
 import { execFileSync } from 'node:child_process';
 import { assertTestConfig, TEST_PROJECT, TEST_URL } from './test-client.mjs';
 
-export async function openTestSession() {
-  let local={};
-  try{local=JSON.parse(await readFile(new URL('../tests/cloud/credentials.local.json',import.meta.url),'utf8'));}
-  catch(error){if(error.code!=='ENOENT')throw error;}
-  const projectId=process.env.TEST_CLOUD_PROJECT_ID||local.projectId;
-  const publishableKey=process.env.TEST_CLOUD_PUBLISHABLE_KEY||local.publishableKey;
+export async function openTestSession({credentialFile,env=process.env}={}) {
+  const configuredFile=credentialFile||env.TEST_CLOUD_CREDENTIAL_FILE;
+  const source=configuredFile||new URL('../tests/cloud/credentials.local.json',import.meta.url);
+  let local={},fileFound=false;
+  try{const text=await readFile(source,'utf8');fileFound=true;try{local=JSON.parse(text);}catch{throw new Error('Test credentials file is invalid; no request sent');}}
+  catch(error){if(error.code!=='ENOENT')throw error;if(configuredFile)throw new Error('Configured test credentials file is missing; no request sent');}
+  if(fileFound&&(!local||typeof local!=='object'||Array.isArray(local)||local.projectId!==TEST_PROJECT))throw new Error('Credentials file must identify factory-board-test; no request sent');
+  const projectId=env.TEST_CLOUD_PROJECT_ID||local.projectId;
+  const publishableKey=env.TEST_CLOUD_PUBLISHABLE_KEY||local.publishableKey;
   assertTestConfig({projectId,publishableKey});
-  let accessToken=process.env.TEST_CLOUD_ACCESS_TOKEN,session=null,loggedIn=false;
+  let accessToken=env.TEST_CLOUD_ACCESS_TOKEN,session=null,loggedIn=false;
   if(!accessToken) {
-    const email=process.env.TEST_CLOUD_EMAIL||local.email;
-    let password=process.env.TEST_CLOUD_PASSWORD;
+    const email=env.TEST_CLOUD_EMAIL||local.email;
+    let password=env.TEST_CLOUD_PASSWORD;
     if(!password&&local.encryptedPassword&&process.platform==='win32') {
       const decrypt="$secret = ConvertTo-SecureString ([Console]::In.ReadToEnd()); [System.Net.NetworkCredential]::new('', $secret).Password";
       password=execFileSync('pwsh',['-NoProfile','-Command',decrypt],{input:local.encryptedPassword,encoding:'utf8',windowsHide:true}).trimEnd();

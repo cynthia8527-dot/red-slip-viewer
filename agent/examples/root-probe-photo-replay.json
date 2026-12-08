@@ -1,0 +1,8 @@
+{
+  "action": "photo.upload",
+  "kind": "shipment",
+  "id": "f620e2cc-2991-4d54-a32e-00aed66c547a",
+  "request_id": "b8eec419-e312-4579-a895-394a95d1ff4b",
+  "image_base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jRZkAAAAASUVORK5CYII=",
+  "content_type": "image/png"
+}

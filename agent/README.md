@@ -53,3 +53,7 @@ npm run agent:test -- agent/examples/read-shipments.json
 離線驗證：`npm run test:agent-entry`；可用 `TEST_BROWSER_PATH` 指定 Chromium。這個測試把新入口接到真實候選 SQL 與原 Edge handler，以 Auth/Storage/HTTP 測試替身隔離；再打開未修改的 `board/index.html`，確認員工模式看到該貨件和一張可載入的關聯圖片。它不是雲端登入驗收。
 
 2026-12-08 已在原安全 Windows 環境完成真實測試專案的一筆進貨與一張合成照片，並用原看板接真實 Auth／API／Storage 確認同一 ID 與圖片載入；沒有發布正式網站。回條與遮蔽帳號的畫面、仍未覆蓋的項目見 [VALIDATION.md](VALIDATION.md)。本輪合成資料暫留於獨立測試庫供核對。
+
+原安全 Windows 電腦可用 `pwsh -NoProfile -File agent/invoke-test.ps1 -OperationFile <operation.json>`；它驗證 entry.manifest.json，直接引用同層原專案的加密測試認證，不搬檔案。也可用 TEST_CLOUD_CREDENTIAL_FILE 指定原認證檔路徑；檔案的 projectId 必須自行符合測試專案，不能被環境變數覆蓋。
+
+[麻啾主對話驗收](MAIN_CALLER_ACCEPTANCE.md) 與 [正式啟用／回退準備](PRODUCTION_RUNBOOK.md) 分開記錄。正式建構器只有預設關閉的草稿與離線測試，現有命令仍僅測試模式。

@@ -3,10 +3,45 @@ import { createHash } from 'node:crypto';
 export const TEST_PROJECT = 'zfcsuxihpakrsohvcwlr';
 export const TEST_URL = `https://${TEST_PROJECT}.supabase.co`;
 export const TEST_BUCKET = 'factory-photos-test';
+export const MAIN_PROJECT = 'icqdmzndjmxffnlciijs';
+export const MAIN_URL = `https://${MAIN_PROJECT}.supabase.co`;
+export const MAIN_BUCKET = 'factory-photos';
+const testBinding=Object.freeze({project:TEST_PROJECT,url:TEST_URL,bucket:TEST_BUCKET});
+const mainBinding=Object.freeze({project:MAIN_PROJECT,url:MAIN_URL,bucket:MAIN_BUCKET});
 const uuidPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const entities = new Set(['vendors', 'products', 'vendor_prices', 'shipments', 'shipment_photos']);
 const vendorFields = ['code','short_name','invoice_title','billing_mode','tax_id','contact_name','phone','fax','email','address','billing_address','note','source_note','is_active','is_hidden'];
 const shipmentFields = ['vendor_id','product_id','material','process','boxes','weight_kg','weigh_at','location','status','due_date','urgent','note','batch_label','cannot_mix','intake_group_label','received_date'];
+const priceTermFields = ['unit_price','minimum_charge','unit','process_name','effective_date','note'];
+const operationDataFields = {
+  'vendor.create':vendorFields, 'vendor.update':vendorFields,
+  'product.create':['name','material','standard_process','process_notes','vendor_id','unit_price','minimum_charge','unit','vendor_process','price_note','effective_date'],
+  'product.update':['name','material','standard_process','process_notes','is_active'],
+  'price.create':['vendor_id','product_id',...priceTermFields], 'price.replace':priceTermFields,
+  'shipment.create':shipmentFields, 'shipment.update':shipmentFields,
+};
+const operationFields = {
+  read:['action','entity','id','limit','cursor'],
+  'vendor.create':['action','request_id','data'],
+  'product.create':['action','request_id','data'],
+  'price.create':['action','request_id','data'],
+  'shipment.create':['action','request_id','data'],
+  'vendor.update':['action','id','expected_updated_at','request_id','data'],
+  'product.update':['action','id','expected_updated_at','request_id','data'],
+  'price.replace':['action','id','expected_updated_at','request_id','data'],
+  'shipment.update':['action','id','expected_updated_at','request_id','data'],
+  'photo.upload':['action','kind','id','request_id','image_base64','content_type','previous_storage_path'],
+};
+// Validate before loading authentication or persisting a pending operation.
+// Credential-shaped or misspelled input must never become an operation archive.
+export function validateOperationEnvelope(op) {
+  if(!op||typeof op!=='object'||Array.isArray(op)||!Object.hasOwn(operationFields,op.action))throw new Error('Unsupported action');
+  only(op,operationFields[op.action]);
+  if(operationDataFields[op.action])only(op.data,operationDataFields[op.action]);
+  if(op.request_id!==undefined)uuid(op.request_id,'request_id');
+  if(op.action==='read'&&!entities.has(op.entity))throw new Error('Unsupported entity');
+  return op;
+}
 function uuid(value, label = 'id') {
   if (!uuidPattern.test(value || '')) throw new Error(`${label} must be a UUID`);
   return value.toLowerCase();
@@ -32,35 +67,55 @@ function sameFields(row, data) {
   return Object.entries(data).every(([k,v]) => row[k] === v || (typeof v === 'number' && row[k] != null && Number(row[k]) === v));
 }
 function priceData(input) {
-  const d = only(input, ['unit_price','minimum_charge','unit','process_name','effective_date','note']);
+  const d = only(input, priceTermFields);
   money(d.unit_price, 'unit_price');
   if (d.minimum_charge != null) money(d.minimum_charge, 'minimum_charge');
   return { unit_price: d.unit_price, minimum_charge: d.minimum_charge ?? null, unit: required(d.unit || 'kg', 'unit'), process_name: d.process_name?.trim() || null, effective_date: date(d.effective_date), note: d.note?.trim() || null };
 }
 function queryString(values) { return new URLSearchParams(values).toString(); }
 export class ApiError extends Error {
-  constructor(status, data) { super(`Test API HTTP ${status}: ${data?.message || data?.error || 'request failed'}`); this.status = status; this.data = data; }
+  constructor(status, data) { super(`Factory API HTTP ${status}: ${data?.message || data?.error || 'request failed'}`); this.status = status; this.data = data; }
 }
 
-// Deliberately no production URL, arbitrary table, SQL or service-role option.
-// fetchImpl is injectable only for offline tests; the CLI always uses native fetch.
-export function assertTestConfig({projectId,publishableKey}) {
-  if (projectId !== TEST_PROJECT) throw new Error('Only factory-board-test is allowed; no request sent');
-  if (!publishableKey || /^(sb_secret_|service_role)/i.test(publishableKey)) throw new Error('Publishable test key required');
-  if (!publishableKey.startsWith('sb_publishable_')) {
-    const claims = decode(publishableKey);
-    if (claims.ref !== TEST_PROJECT || claims.role !== 'anon') throw new Error('Only the test-project anon or publishable key is allowed');
+// Only these two named bindings exist; callers cannot supply an arbitrary URL or bucket.
+function assertClientConfig({projectId,publishableKey},binding) {
+  if(projectId!==binding.project)throw new Error('Selected factory project does not match; no request sent');
+  if(!publishableKey||/^(sb_secret_|service_role)/i.test(publishableKey))throw new Error('Publishable project key required');
+  if(!publishableKey.startsWith('sb_publishable_')){
+    const claims=decode(publishableKey);
+    if(claims.ref!==binding.project||claims.role!=='anon')throw new Error('Selected-project anon or publishable key required');
   }
 }
+export function assertTestConfig(options) {
+  if(options.projectId!==TEST_PROJECT)throw new Error('Only factory-board-test is allowed; no request sent');
+  assertClientConfig(options,testBinding);
+}
 function decode(token) { try { return JSON.parse(Buffer.from(token.split('.')[1], 'base64url')); } catch { return {}; } }
-export function createTestEntry({ projectId, publishableKey, accessToken, fetchImpl = fetch }) {
-  assertTestConfig({projectId,publishableKey});
-  const claims = decode(accessToken || '');
-  if (claims.iss !== `${TEST_URL}/auth/v1` || claims.role !== 'authenticated' || !claims.sub) throw new Error('Test-project user access token required');
+export function createTestEntry(options) {
+  assertTestConfig(options);
+  return createBoundEntry(testBinding,options);
+}
+// The activation document is a local fail-closed guard, NOT evidence of user authorization.
+// The operator must independently verify explicit owner approval before enabling it.
+// No production login/CLI is installed; this constructor is prepared and mock-tested only.
+export function createMainEntry(options) {
+  const activation=options.activation;
+  if(activation?.enabled!==true)throw new Error('Production entry is disabled; no request sent');
+  if(activation.project_id!==MAIN_PROJECT||!Array.isArray(activation.allowed_actions)||!activation.allowed_actions.length||
+     activation.allowed_actions.some(a=>!Object.hasOwn(operationFields,a))||!uuidPattern.test(activation.expected_user_id||'')||
+     typeof activation.authorization_reference!=='string'||!activation.authorization_reference.trim())throw new Error('Incomplete production activation; no request sent');
+  assertClientConfig(options,mainBinding);
+  if(decode(options.accessToken||'').sub!==activation.expected_user_id)throw new Error('Production actor differs from the approved account; no request sent');
+  return createBoundEntry(mainBinding,options,new Set(activation.allowed_actions));
+}
+function createBoundEntry(binding,{publishableKey,accessToken,fetchImpl=fetch},allowedActions=null) {
+  const baseUrl=binding.url,storageBucket=binding.bucket;
+  const claims=decode(accessToken||'');
+  if(claims.iss!==`${baseUrl}/auth/v1`||claims.role!=='authenticated'||!claims.sub)throw new Error('Selected-project user access token required');
 
   async function request(path, { method = 'GET', body, headers = {}, binary = false } = {}) {
     // Every destination is constructed here; redirects cannot send credentials elsewhere.
-    const response = await fetchImpl(TEST_URL + path, { method, redirect: 'error', signal: AbortSignal.timeout(20000), headers: { apikey: publishableKey, Authorization: `Bearer ${accessToken}`, ...(body && !binary ? {'Content-Type':'application/json'} : {}), ...headers }, ...(body ? { body: binary ? body : JSON.stringify(body) } : {}) });
+    const response = await fetchImpl(baseUrl + path, { method, redirect: 'error', signal: AbortSignal.timeout(20000), headers: { apikey: publishableKey, Authorization: `Bearer ${accessToken}`, ...(body && !binary ? {'Content-Type':'application/json'} : {}), ...headers }, ...(body ? { body: binary ? body : JSON.stringify(body) } : {}) });
     const data = binary && method === 'GET' && response.ok ? new Uint8Array(await response.arrayBuffer()) : await response.json().catch(() => null);
     if (!response.ok) throw new ApiError(response.status, data);
     return data;
@@ -121,7 +176,7 @@ export function createTestEntry({ projectId, publishableKey, accessToken, fetchI
   }
   async function replacePrice(op) {
     const old = await get('vendor_prices',op.id);
-    const supplied=only(op.data,['unit_price','minimum_charge','unit','process_name','effective_date','note']);
+    const supplied=only(op.data,priceTermFields);
     // A price-only change retains the other existing price terms unless explicitly supplied.
     const preserved=Object.fromEntries(['minimum_charge','unit','process_name','note'].map(k=>[k,old[k]]));
     if(preserved.minimum_charge!=null)preserved.minimum_charge=Number(preserved.minimum_charge);
@@ -162,12 +217,12 @@ export function createTestEntry({ projectId, publishableKey, accessToken, fetchI
     }
     const encoded = path.split('/').map(encodeURIComponent).join('/');
     try {
-      const existing = await request(`/storage/v1/object/authenticated/${TEST_BUCKET}/${encoded}`, {binary:true});
+      const existing = await request(`/storage/v1/object/authenticated/${storageBucket}/${encoded}`, {binary:true});
       if (createHash('sha256').update(existing).digest('hex') !== sha) throw new Error('Existing object differs; refusing overwrite');
     } catch (error) {
       // Only the precise missing-object error permits a new upload.
       if (!([400,404].includes(error.status) && (error.data?.error==='not_found' || error.data?.error==='Object not found' || error.data?.message==='Object not found'))) throw error;
-      await request(`/storage/v1/object/${TEST_BUCKET}/${encoded}`,{method:'POST',body:bytes,binary:true,headers:{'Content-Type':op.content_type,'x-upsert':'false'}});
+      await request(`/storage/v1/object/${storageBucket}/${encoded}`,{method:'POST',body:bytes,binary:true,headers:{'Content-Type':op.content_type,'x-upsert':'false'}});
     }
     const body = kind==='product'?{id,storage_path:path,previous_storage_path:op.previous_storage_path}:{action:'attach_photo',id,storage_path:path};
     const result = await request(`/functions/v1/${kind==='product'?'product-photos':'shipments'}`,{method:'POST',body});
@@ -175,7 +230,8 @@ export function createTestEntry({ projectId, publishableKey, accessToken, fetchI
   }
   return Object.freeze({
     async execute(op) {
-      if (!op || typeof op!=='object') throw new Error('Operation object required');
+      validateOperationEnvelope(op);
+      if(allowedActions&&!allowedActions.has(op.action))throw new Error('Action is disabled for this entry');
       await actor(op.action!=='read');
       switch(op.action) {
         case 'read': {
@@ -190,13 +246,13 @@ export function createTestEntry({ projectId, publishableKey, accessToken, fetchI
           return {records,next_cursor:records.length===limit?records.at(-1).id:null};
         }
         case 'vendor.create': {
-          const data=only(op.data,vendorFields); data.short_name=required(data.short_name,'short_name');
+          const data=only(op.data,operationDataFields[op.action]); data.short_name=required(data.short_name,'short_name');
           return insertOnce('vendors',op.request_id,data);
         }
         case 'vendor.update': return update('vendors',op,vendorFields);
         case 'product.update': return update('products',op,['name','material','standard_process','process_notes','is_active']);
         case 'product.create': {
-          const d=only(op.data,['name','material','standard_process','process_notes','vendor_id','unit_price','minimum_charge','unit','vendor_process','price_note','effective_date']);
+          const d=only(op.data,operationDataFields[op.action]);
           const vendor=await get('vendors',d.vendor_id);
           if(vendor.is_active===false||vendor.is_hidden) throw new Error('Active visible vendor required');
           money(d.unit_price,'unit_price'); if(d.minimum_charge!=null)money(d.minimum_charge,'minimum_charge');
@@ -204,7 +260,7 @@ export function createTestEntry({ projectId, publishableKey, accessToken, fetchI
           return request('/rest/v1/rpc/create_product_with_initial_price_idempotent',{method:'POST',body:args});
         }
         case 'price.create': {
-          const d=only(op.data,['vendor_id','product_id','unit_price','minimum_charge','unit','process_name','effective_date','note']);
+          const d=only(op.data,operationDataFields[op.action]);
           const n=await names(d); const {vendor_id,product_id,...values}=d;
           const price=priceData(values),requestId=uuid(op.request_id,'request_id');
           const existing=await request('/rest/v1/vendor_prices?'+queryString({select:'*',vendor_id:`eq.${vendor_id}`,product_id:`eq.${product_id}`}));
@@ -213,13 +269,13 @@ export function createTestEntry({ projectId, publishableKey, accessToken, fetchI
         }
         case 'price.replace': return replacePrice(op);
         case 'shipment.create': {
-          const d=only(op.data,shipmentFields);
+          const d=only(op.data,operationDataFields[op.action]);
           const n=await names(d);
           if(d.status==='已出貨')await shippingPrice({...d,...n});
           return request('/functions/v1/shipments',{method:'POST',headers:{'Idempotency-Key':uuid(op.request_id,'request_id')},body:{...d,...n}});
         }
         case 'shipment.update': {
-          const d=only(op.data,shipmentFields);
+          const d=only(op.data,operationDataFields[op.action]);
           const current=await get('shipments',op.id);
           if(current.updated_at!==required(op.expected_updated_at,'expected_updated_at'))throw new Error('Shipment changed; re-read before editing');
           if(current.status==='已出貨'&&['vendor_id','product_id','weight_kg'].some(k=>Object.hasOwn(d,k)))throw new Error('Shipped price/weight changes require separate history review');
