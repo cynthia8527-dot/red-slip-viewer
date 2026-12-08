@@ -79,3 +79,7 @@ c84b467 的 Full Supabase rebuild CI 已成功。Offline regression tests CI 為
 下一步先完成專用Auth使用者建立和原機安全登入；Supabase連接器沒有Auth新增操作，若Dashboard已登入可用原授權處理，若需本人登入才交接那一步。全部必要檔案與逐項接通驗收見 readonly/README.md；不把staff當唯讀、不重裝私人技能、不動正式業務資料。回退以精確UUID關閉private enabled及撤銷專用sessions，原員工不受影響。
 
 主對話後續澄清：SQL確認卡必須停止；只讀批准不涵蓋新增正式權限結構。已停止且不重送，當前不建立正式帳號、不套用正式access.sql。最窄提案為1 private表、2 private函式、2身分guard trigger、6 SELECT政策；附在profiles的guard僅作用於新授權列UUID，原員工權限經本機驗證未改。完整SQL卡記錄在readonly/blocked-cloud-probe.md。只有該結構獲確認後才接續帳號與安全登入。
+
+## 已核准並加入正式唯讀結構（2026-12-08 05:31 UTC）
+
+依本人新批准 Sentinel_41c4e221008c8191b4924aa6f8cfac51，正式已成功套用 6dd9893 的 add_dedicated_factory_readonly_access。前後原政策、員工身分、原授權函式指紋及全部 Edge 版本相同；新增只有六條 SELECT policies，私有表對 authenticated 不可讀寫。授權列／enabled=0，專用 Auth 尚未建立，未讀寫正式業務。來源 6dd9893 的兩組 CI 均已成功（offline 重跑通過原網頁回應逾時）。Chrome 原機 app 操作確認逾時，未取得 UI 控制、未進管理頁、未輸入認證。精確接續一步與所有證據見 readonly/STATUS.md、evidence/production-readonly-structure-20261208.json。不得重送舊 SQL 卡、不重裝私人技能、不可把結構成功當正式接通成功。
