@@ -19,6 +19,7 @@ export async function openTestSession() {
     }
     if(!/^codex-[a-z0-9-]+@example\.invalid$/i.test(email||'')||!password)throw new Error('Existing test account credentials or a test user access token required; no request sent');
     const response=await fetch(`${TEST_URL}/auth/v1/token?grant_type=password`,{method:'POST',redirect:'error',signal:AbortSignal.timeout(20000),headers:{apikey:publishableKey,'Content-Type':'application/json'},body:JSON.stringify({email,password})});
+    if(!String(response.headers.get('content-type')).includes('application/json'))throw new Error('Test login returned HTTP '+response.status+' with a non-JSON response');
     session=await response.json();
     if(!response.ok||!session.access_token||session.user?.email!==email)throw new Error(`Test login failed (HTTP ${response.status})`);
     accessToken=session.access_token;loggedIn=true;

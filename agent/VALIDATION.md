@@ -1,34 +1,47 @@
 # 2026-12-08 測試入口驗證與接續點
 
-需求依據：昨日保存 Sentinel_9bace119bd708191bad3a9f292475049；照片需求 Sentinel_2748010f0de08191951b09b5526137cb；今日開工 Sentinel_134c41a6056c8191b8718e6683c73904 與先核對 Sentinel_84a096ad81948191ae87a8d2412b1260。已直接讀回原訊息，範圍一致。
+需求已和原訊息核對：昨日保存 Sentinel_9bace119bd708191bad3a9f292475049、照片需求 Sentinel_2748010f0de08191951b09b5526137cb；今日開工 Sentinel_134c41a6056c8191b8718e6683c73904 與先核對 Sentinel_84a096ad81948191ae87a8d2412b1260。
 
-基線：`cynthia8527-dot/red-slip-viewer` main `df76042b79a0298950c64a1f39d88bf262b821a0`。候選分支 `feat/agent-test-entry-20261208`。變更限 agent/、入口測試、package scripts 和固定離線測試清單；未修改既有網頁、SQL 或 Edge 來源。
+基線 main：df76042b79a0298950c64a1f39d88bf262b821a0。候選分支 feat/agent-test-entry-20261208，草稿 PR #10。直接入口的真實驗收來源是 c84b46788234a8d8acec53f4c858a88cc905cfe3；之後只加登入錯誤診斷、既有測試的明確等待與驗證證據，未修改網頁、SQL 或 Edge 來源。
 
-## 已確認
+## 真實測試專案驗收：已通過
 
-- Supabase 管理工具列出 factory-board-test `zfcsuxihpakrsohvcwlr` 為 ACTIVE_HEALTHY，與正式 factory-board `icqdmzndjmxffnlciijs` 分離。
-- 測試專案實際列出的部署為 shipments **v10**、product-photos **v4**，verify_jwt 均 true。舊 README 的 v9/v3 敘述不是目前測試部署版本；本次沒有覆蓋部署。
-- 無正式寫入、無雲端測試寫入、無 migration、無帳號或權限變更、無 LINE 變更。
-- 入口固定測試專案和私有測試桶；所有請求禁止重新導向；登入前拒絕正式設定及服務角色金鑰，實際動作前驗證 Auth 使用者及 profile。
-- 本機 SQL/Edge 整合覆蓋廠商防重、商品及初始價格原子新增、改價留歷史與保留條件、貨件成功回應遺失重送、Storage 成功回應遺失、照片關聯成功回應遺失、商品照關聯、分頁、staff 限讀、舊版本資料修改拒絕、出貨價格模糊及不支援單位拒絕、進度修改及出貨金額快照。
-- 真實原看板 HTML 在 Chromium 143 中以員工模式讀同一份本機 SQL 資料：一筆貨件、一張貨件照；DOM 確認圖片實際載入 naturalWidth=1。Auth/Storage/HTTP 為明確的離線替身；不可宣稱雲端測試或真正員工帳號登入已通過。
+2026-12-08 03:32–03:35 UTC，在原 Windows 電腦以既有 DPAPI 保護的測試帳號原地登入；未回傳、複製或搬移密碼、金鑰、token 或認證檔。管理端單一查詢確認 test_guard 對應一筆預期識別、只有 factory-photos-test 私有桶、正式桶數為零。
 
-## 測試
+- 專案：factory-board-test / zfcsuxihpakrsohvcwlr。
+- 透過新入口建立一個合成廠商、商品／初始價格及一筆進貨，重送同一 request ID 回到同一貨件。
+- 真實 Storage 上傳一張 1×1 合成 PNG，再由原 shipments Edge 建立關聯；同一路徑重送回原關聯。
+- 管理端回查同一請求貨件數 = 1、照片關聯數 = 1、物件數 = 1。
+- 用未修改的 board/index.html、原 SDK、真實 Auth / REST / Edge / Storage，在本機測試設定下開啟原看板，搜尋本輪合成廠商，找到同一貨件 ID。編輯視窗有一張照片，DOM 確認完整載入且 naturalWidth = 1。
+- 這是原看板接真實測試後台；不是 mock，也不是發布新的測試網站。瀏覽器只允許本機、測試 Supabase 與原 SDK 網域，正式站請求為零；瀏覽器及本輪登入工作階段已關閉／登出。
+- 使用的是原管理測試帳號。沒有另外用真正員工帳號登入；商品照實測、所有管理操作的雲端覆蓋、併發交錯及正式部署不在本輪通過宣稱內。
 
-2026-12-08 約 03:15 UTC，最後候選來源的相關回歸 **53 Passed / 0 Failed / 0 Skipped**（含入口 12 項計數及既有相關測試；不是全套 npm test 或 CI 結果）。命令：
+貨件 ID：f620e2cc-2991-4d54-a32e-00aed66c547a；run ID：824367dc-0747-4fff-9812-7c79056e95e1。完整無認證回條：[cloud-acceptance-20261208.json](evidence/cloud-acceptance-20261208.json)。[原看板畫面](evidence/cloud-board-20261208.png) 已遮蔽登入帳號；最小合成 PNG 本身是白色，因此圖片載入另以 DOM 與 Storage／關聯回查佐證。
+
+本輪合成資料暫留於獨立測試庫供核對，精確 ID 在回條；如清理，只處理該回條所列本輪紀錄及圖片路徑，不清理其他測試或正式資料。若恢復中斷作業，先查回同一 ID，不要重新產生 request ID。
+
+## 已解決的環境卡點
+
+初始管理 SQL 逾時已恢復；測試專案目前為 Postgres 17.11.0.003。原安全環境是 DESKTOP-TA98K94（C:\Users\SYNNEX）；認證檔仍留在原 red-slip-viewer 專案。新候選副本是同層 red-slip-viewer-agent-test-20261208，原專案工作檔未修改。
+
+Auth 起初回 HTTP 526，未登入、未造成資料寫入；有限次唯讀健康檢查於 03:31:32 UTC 恢復 HTTP 200 後才續做。管理端隔離檢查已完成；一般帳號列桶中繼資料回空，因此使用該帳號既有允許的測試桶物件讀取權限做額外前檢，沒有擴權。入口現在對非 JSON 的登入回應明確回報 HTTP 狀態，避免 JSON parser 錯誤掩蓋服務問題。
+
+## 離線與 CI
+
+既有雲端電腦上，以下相關命令在入口來源 c84b467 對應內容為 53 Passed / 0 Failed / 0 Skipped；它是本機隔離結果，與上述真實驗收分開計數：
 
 ```sh
 TEST_BROWSER_PATH=/tmp/chromium node --test --test-concurrency=1 --test-reporter=tap tests/agent-entry.test.mjs tests/edge-function.test.mjs tests/product-photo-edge.test.mjs tests/product-photo-pending.test.mjs tests/shipment-photo-pending.test.mjs tests/config.test.mjs tests/pricing.test.mjs
 ```
 
-本機 node 24.22.3；既有 pnpm lockfile 安裝未變。系統 Chromium 是缺失的 symlink，Playwright 預設下載回 403，已在被忽略的 tests/tmp/browser-tool 安裝固定版本 @sparticuz/chromium 143.0.4 取得 /tmp/chromium；未更動專案依賴。截圖生成於被忽略的 tests/tmp/agent-entry-original-board.png，是本機證據，未承諾跨環境可讀。
+該測試使用真實候選 SQL、原 Edge handler 與原看板 HTML，但 Auth / Storage / HTTP 是明確測試替身。本機 Chromium 143 由被忽略的隔離工具目錄提供，未更動專案依賴。
 
-## 雲端仍未驗證／阻礙
+c84b467 的 Full Supabase rebuild CI 已成功。Offline regression tests CI 為 163 Passed / 1 Failed / 0 Skipped：失敗在既有 vendor-visibility 測試於儲存請求結果尚未記錄時讀 writes[1].body。單項原測試在原 Windows Chrome 連跑 12 次通過，未重現固定失敗；候選只加強等待真正 POST 回應與表單清空，不改斷言或網頁。修改後單項亦通過。Windows 整份該測試檔為 18 Passed / 1 Failed / 0 Skipped，失敗僅因原電腦未安裝 xlsx，不是該儲存情境；不更動原專案依賴。最後候選的完整 CI 結果以 PR checks 為準，不能把上述 focused 綠燈當成全套通過。
 
-- 對測試專案的兩次唯讀 SQL（test_guard／圖片桶）都回 `Connection terminated due to connection timeout`。管理查詢仍正常，不能因此假定資料庫內容或隔離標記已核實。
-- 本環境沒有既有 `tests/cloud/credentials.local.json`；歷史文件說明該帳號密碼由原 Windows 使用者 DPAPI 保護，未複製、重設或繞過。
-- 因此沒有以真實 Auth/REST/Storage/Edge 完成約定的一筆進貨＋一張照片，不能標示全部完成，也沒有以真正員工帳號驗證即時同步或執行整套原 npm test。
+## 接續範圍
 
-下一步：在既有安全測試憑證可用的電腦取同一候選版本，先用 agent/examples/read-shipments.json 驗證登入與讀取，核對測試桶／標記，再依 README 執行合成進貨與照片並用原看板確認。若前次寫入結果不確定，先按 request_id／精確路徑查回，重跑同一 operation，不另建 UUID。正式上線仍未授權於本階段。
+本階段約定的一筆真實進貨、一張照片與原看板確認已完成。正式 main、正式資料、正式網頁、帳號權限與 LINE 都未變動；未 merge、未部署正式後台，也未建立 ChatGPT 外掛。
 
-接續技能：handoff-cloud；Supabase 任務使用 supabase 技能。原環境 ID：ccarenv_b64_Y2NhcmVudl82YWNlMzIzYjExZjA4MTkxOWM1N2M4NTkwNmI0ZDlkZg。本機專案 /workspace/scratch/4e27dab0a341/factory-agent-entry-20261208；程式持久版本以候選分支提交為準。
+原安全環境 ID：ccarenv_b64_Y2NhcmVudl82YWJjNzI1OTQ5Nzg4MTkxOWQ4ZDM5ZGQwY2YyOGJkZA。
+雲端開發環境 ID：ccarenv_b64_Y2NhcmVudl82YWNlMzIzYjExZjA4MTkxOWM1N2M4NTkwNmI0ZDlkZg。
+建議技能：handoff-cloud、supabase。CI 問題使用 diagnosing-bugs；不用再找或搬移原憑證。

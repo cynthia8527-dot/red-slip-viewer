@@ -52,4 +52,4 @@ npm run agent:test -- agent/examples/read-shipments.json
 
 離線驗證：`npm run test:agent-entry`；可用 `TEST_BROWSER_PATH` 指定 Chromium。這個測試把新入口接到真實候選 SQL 與原 Edge handler，以 Auth/Storage/HTTP 測試替身隔離；再打開未修改的 `board/index.html`，確認員工模式看到該貨件和一張可載入的關聯圖片。它不是雲端登入驗收。
 
-雲端結案仍須：原安全憑證環境登入同一測試專案，用此入口建立一筆合成進貨、上傳一張合成照片並重送；在測試設定下開啟原看板，確認同一 ID 與一張照片，記錄結果並僅清除本次合成資料。不發布草稿到正式網站，不將測試 SQL 套到正式專案。具體狀態見 [VALIDATION.md](VALIDATION.md)。
+2026-12-08 已在原安全 Windows 環境完成真實測試專案的一筆進貨與一張合成照片，並用原看板接真實 Auth／API／Storage 確認同一 ID 與圖片載入；沒有發布正式網站。回條與遮蔽帳號的畫面、仍未覆蓋的項目見 [VALIDATION.md](VALIDATION.md)。本輪合成資料暫留於獨立測試庫供核對。
