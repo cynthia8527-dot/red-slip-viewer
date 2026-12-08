@@ -147,7 +147,9 @@ test('agent writes use real candidate SQL/Edge, recover lost replies, and appear
   });
   await t.test('shipping refuses ambiguous or unsupported pricing before mutation',async()=>{
    const base={action:'shipment.create',request_id:randomUUID(),data:{vendor_id:vendor,product_id:product,status:'已出貨',weight_kg:3}};
-   const extra=await client.execute({action:'price.create',request_id:randomUUID(),data:{vendor_id:vendor,product_id:product,unit_price:99,unit:'kg',effective_date:'2026-03-01'}});
+   await assert.rejects(client.execute({action:'price.create',request_id:randomUUID(),data:{vendor_id:vendor,product_id:product,unit_price:99,unit:'kg',effective_date:'2026-03-01'}}),/overlaps/);
+   // Reproduce pre-existing ambiguous legacy data without allowing the new entry to create it.
+   const extra={record:(await db.query("insert into public.vendor_prices(vendor_id,vendor_name,product_id,unit_price,unit,effective_date)values($1,'測試入口廠商',$2,99,'kg','2026-03-01')returning *",[vendor,product])).rows[0]};
    await assert.rejects(client.execute(base),/exactly one/);
    await db.query('delete from public.vendor_prices where id=$1',[extra.record.id]);
    await db.query("update public.vendor_prices set unit='件' where end_date is null");
@@ -192,6 +194,17 @@ test('agent writes use real candidate SQL/Edge, recover lost replies, and appear
    await page.locator('#eGallery').scrollIntoViewIfNeeded();
    await page.screenshot({path:new URL('./tmp/agent-entry-original-board.png',import.meta.url).pathname,fullPage:true});
    assert.deepEqual(errors,[]);assert.deepEqual(blocked,[]);
+  });
+  await t.test('shipment modifications and shipping retain original Edge snapshots',async()=>{
+   let current=(await client.execute({action:'read',entity:'shipments',id:shipment})).record;
+   const progressed=await client.execute({action:'shipment.update',id:shipment,expected_updated_at:current.updated_at,data:{status:'處理中',note:'入口修改進度'}});
+   assert.equal(progressed.shipment.status,'處理中');assert.equal(progressed.shipment.note,'入口修改進度');
+   await assert.rejects(client.execute({action:'shipment.update',id:shipment,expected_updated_at:current.updated_at,data:{status:'完成待出貨'}}),/changed/);
+   current=(await client.execute({action:'read',entity:'shipments',id:shipment})).record;
+   const shipped=await client.execute({action:'shipment.update',id:shipment,expected_updated_at:current.updated_at,data:{status:'已出貨'}});
+   assert.equal(Number(shipped.shipment.unit_price_snapshot),70);assert.equal(Number(shipped.shipment.calculated_amount_snapshot),210);
+   current=(await client.execute({action:'read',entity:'shipments',id:shipment})).record;
+   await assert.rejects(client.execute({action:'shipment.update',id:shipment,expected_updated_at:current.updated_at,data:{weight_kg:4}}),/history review/);
   });
   assert.ok(calls>30);
  }finally{await browser?.close();if(server)await new Promise(r=>server.close(r));await db.close()}

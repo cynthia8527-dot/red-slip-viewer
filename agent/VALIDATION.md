@@ -10,12 +10,12 @@
 - 測試專案實際列出的部署為 shipments **v10**、product-photos **v4**，verify_jwt 均 true。舊 README 的 v9/v3 敘述不是目前測試部署版本；本次沒有覆蓋部署。
 - 無正式寫入、無雲端測試寫入、無 migration、無帳號或權限變更、無 LINE 變更。
 - 入口固定測試專案和私有測試桶；所有請求禁止重新導向；登入前拒絕正式設定及服務角色金鑰，實際動作前驗證 Auth 使用者及 profile。
-- 本機 SQL/Edge 整合覆蓋廠商防重、商品及初始價格原子新增、改價留歷史與保留條件、貨件成功回應遺失重送、Storage 成功回應遺失、照片關聯成功回應遺失、商品照關聯、分頁、staff 限讀、舊版本資料修改拒絕、出貨價格模糊及不支援單位拒絕。
+- 本機 SQL/Edge 整合覆蓋廠商防重、商品及初始價格原子新增、改價留歷史與保留條件、貨件成功回應遺失重送、Storage 成功回應遺失、照片關聯成功回應遺失、商品照關聯、分頁、staff 限讀、舊版本資料修改拒絕、出貨價格模糊及不支援單位拒絕、進度修改及出貨金額快照。
 - 真實原看板 HTML 在 Chromium 143 中以員工模式讀同一份本機 SQL 資料：一筆貨件、一張貨件照；DOM 確認圖片實際載入 naturalWidth=1。Auth/Storage/HTTP 為明確的離線替身；不可宣稱雲端測試或真正員工帳號登入已通過。
 
 ## 測試
 
-2026-12-08 約 03:09 UTC，最後候選來源的相關回歸 **52 Passed / 0 Failed / 0 Skipped**（含入口 11 項計數及既有相關測試；不是全套 npm test 或 CI 結果）。命令：
+2026-12-08 約 03:15 UTC，最後候選來源的相關回歸 **53 Passed / 0 Failed / 0 Skipped**（含入口 12 項計數及既有相關測試；不是全套 npm test 或 CI 結果）。命令：
 
 ```sh
 TEST_BROWSER_PATH=/tmp/chromium node --test --test-concurrency=1 --test-reporter=tap tests/agent-entry.test.mjs tests/edge-function.test.mjs tests/product-photo-edge.test.mjs tests/product-photo-pending.test.mjs tests/shipment-photo-pending.test.mjs tests/config.test.mjs tests/pricing.test.mjs

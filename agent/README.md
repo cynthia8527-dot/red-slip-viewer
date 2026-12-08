@@ -25,7 +25,7 @@ npm run agent:test -- agent/examples/read-shipments.json
 | `vendor.update` | `id`、`expected_updated_at`、`data` | 沿用廠商欄位白名單，以更新時間做條件修改 |
 | `product.create` | `request_id`、`data.name`/`vendor_id`/`unit_price`/`effective_date` | 沿用原子商品＋初始價格的防重 RPC；可傳 material、standard_process、process_notes、minimum_charge、unit、vendor_process、price_note |
 | `product.update` | `id`、`expected_updated_at`、`data` | 僅 name、material、standard_process、process_notes、is_active |
-| `price.create` | `request_id`、`data.vendor_id`/`product_id`/`unit_price`/`effective_date` | 穩定 ID 新增；廠商名稱由 ID 回讀，不以同名猜測 |
+| `price.create` | `request_id`、`data.vendor_id`/`product_id`/`unit_price`/`effective_date` | 穩定 ID 新增；廠商名稱由 ID 回讀，既有價格期間重疊時拒絕並要求改走 price.replace |
 | `price.replace` | 價格 `id`、`expected_updated_at`、`data.unit_price`/`effective_date` | 呼叫 replace_vendor_price，保留舊價及期間；未指定的最低收費、單位、製程、備註沿用原值。失去成功回應後核對舊期間與唯一吻合的新列，不另插一筆 |
 | `shipment.create` | `request_id`、`data.vendor_id`/`product_id` | 原 Edge 建立貨件＋群組，重送沿用 Idempotency-Key；其餘欄位與看板相同 |
 | `shipment.update` | `id`、`expected_updated_at`、`data` | 先查目前資料，再走原 Edge PATCH。變更 vendor_id/product_id 時回讀名稱 |

@@ -102,7 +102,8 @@ export function createTestEntry({ projectId, publishableKey, accessToken, fetchI
     return {vendor_id:vendor.id,vendor_name:vendor.short_name,product_id:product.id,item_name:product.name};
   }
   async function shippingPrice(data) {
-    money(data.weight_kg,'shipping weight_kg');
+    const weight=typeof data.weight_kg==='string'&&/^\d+(?:\.\d+)?$/.test(data.weight_kg)?Number(data.weight_kg):data.weight_kg;
+    money(weight,'shipping weight_kg');
     const parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Taipei',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
     const day=['year','month','day'].map(k=>parts.find(p=>p.type===k).value).join('-');
     const rows=await request('/rest/v1/vendor_prices?'+queryString({select:'*',vendor_id:`eq.${uuid(data.vendor_id)}`,product_id:`eq.${uuid(data.product_id)}`}));
@@ -205,7 +206,10 @@ export function createTestEntry({ projectId, publishableKey, accessToken, fetchI
         case 'price.create': {
           const d=only(op.data,['vendor_id','product_id','unit_price','minimum_charge','unit','process_name','effective_date','note']);
           const n=await names(d); const {vendor_id,product_id,...values}=d;
-          return insertOnce('vendor_prices',op.request_id,{...priceData(values),vendor_id,product_id,vendor_name:n.vendor_name});
+          const price=priceData(values),requestId=uuid(op.request_id,'request_id');
+          const existing=await request('/rest/v1/vendor_prices?'+queryString({select:'*',vendor_id:`eq.${vendor_id}`,product_id:`eq.${product_id}`}));
+          if(existing.some(p=>p.id!==requestId&&(!p.end_date||p.end_date>=price.effective_date)))throw new Error('Existing price period overlaps; use price.replace to retain history');
+          return insertOnce('vendor_prices',requestId,{...price,vendor_id,product_id,vendor_name:n.vendor_name});
         }
         case 'price.replace': return replacePrice(op);
         case 'shipment.create': {
