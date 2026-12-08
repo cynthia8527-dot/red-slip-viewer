@@ -2,6 +2,9 @@ param(
   [Parameter(Mandatory=$true)][string]$OperationFile,
   [string]$CredentialFile = (Join-Path (Split-Path $PSScriptRoot -Parent) '..\red-slip-viewer\tests\cloud\credentials.local.json')
 )
+[Console]::InputEncoding=[Text.UTF8Encoding]::new($false)
+[Console]::OutputEncoding=[Text.UTF8Encoding]::new($false)
+$OutputEncoding=[Text.UTF8Encoding]::new($false)
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
 $root = Split-Path $PSScriptRoot -Parent

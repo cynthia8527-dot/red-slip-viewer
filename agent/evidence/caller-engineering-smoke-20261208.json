@@ -1,0 +1,12 @@
+{
+  "verification_context": "engineering task only; main-thread invocation still pending",
+  "project_id": "zfcsuxihpakrsohvcwlr",
+  "shipment_id": "f620e2cc-2991-4d54-a32e-00aed66c547a",
+  "caller_nonce": "engineering-smoke-292db32d-5f08-4e31-9c3e-40cd26ea47d4",
+  "note_write_confirmed": true,
+  "note_restored": true,
+  "photo_replay_confirmed": true,
+  "completed_at": "2026-12-08T04:10:41.4849719Z",
+  "main_thread_verified": false,
+  "credential_values_transferred": false
+}

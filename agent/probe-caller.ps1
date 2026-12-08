@@ -1,4 +1,7 @@
 param([Parameter(Mandatory=$true)][ValidatePattern('^[A-Za-z0-9-]{8,80}$')][string]$CallerNonce)
+[Console]::InputEncoding=[Text.UTF8Encoding]::new($false)
+[Console]::OutputEncoding=[Text.UTF8Encoding]::new($false)
+$OutputEncoding=[Text.UTF8Encoding]::new($false)
 $ErrorActionPreference='Stop'
 Set-StrictMode -Version Latest
 $root=Split-Path $PSScriptRoot -Parent
