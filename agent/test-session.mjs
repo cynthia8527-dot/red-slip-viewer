@@ -1,0 +1,32 @@
+import { readFile } from 'node:fs/promises';
+import { execFileSync } from 'node:child_process';
+import { assertTestConfig, TEST_PROJECT, TEST_URL } from './test-client.mjs';
+
+export async function openTestSession() {
+  let local={};
+  try{local=JSON.parse(await readFile(new URL('../tests/cloud/credentials.local.json',import.meta.url),'utf8'));}
+  catch(error){if(error.code!=='ENOENT')throw error;}
+  const projectId=process.env.TEST_CLOUD_PROJECT_ID||local.projectId;
+  const publishableKey=process.env.TEST_CLOUD_PUBLISHABLE_KEY||local.publishableKey;
+  assertTestConfig({projectId,publishableKey});
+  let accessToken=process.env.TEST_CLOUD_ACCESS_TOKEN,session=null,loggedIn=false;
+  if(!accessToken) {
+    const email=process.env.TEST_CLOUD_EMAIL||local.email;
+    let password=process.env.TEST_CLOUD_PASSWORD;
+    if(!password&&local.encryptedPassword&&process.platform==='win32') {
+      const decrypt="$secret = ConvertTo-SecureString ([Console]::In.ReadToEnd()); [System.Net.NetworkCredential]::new('', $secret).Password";
+      password=execFileSync('pwsh',['-NoProfile','-Command',decrypt],{input:local.encryptedPassword,encoding:'utf8',windowsHide:true}).trimEnd();
+    }
+    if(!/^codex-[a-z0-9-]+@example\.invalid$/i.test(email||'')||!password)throw new Error('Existing test account credentials or a test user access token required; no request sent');
+    const response=await fetch(`${TEST_URL}/auth/v1/token?grant_type=password`,{method:'POST',redirect:'error',signal:AbortSignal.timeout(20000),headers:{apikey:publishableKey,'Content-Type':'application/json'},body:JSON.stringify({email,password})});
+    session=await response.json();
+    if(!response.ok||!session.access_token||session.user?.email!==email)throw new Error(`Test login failed (HTTP ${response.status})`);
+    accessToken=session.access_token;loggedIn=true;
+  }
+  return {publishableKey,accessToken,session,async close(){
+    if(!loggedIn)return;
+    const response=await fetch(`${TEST_URL}/auth/v1/logout?scope=local`,{method:'POST',redirect:'error',signal:AbortSignal.timeout(20000),headers:{apikey:publishableKey,Authorization:`Bearer ${accessToken}`}});
+    if(!response.ok)throw new Error(`Test session logout not confirmed (HTTP ${response.status})`);
+    loggedIn=false;
+  }};
+}
