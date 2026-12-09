@@ -54,4 +54,4 @@ preflight.sql contains only reads for same-name objects, original policies/profi
 
 The reviewed server source fe071335 has passed full real platform CI in fresh, upgrade, volume and recovery modes, including both legacy retired-path denials. The receipt copied from actual job logs is ../evidence/scoped-write-platform-20261209.json. The later preparation of the disabled production invoker does not imply a production login. All hosted TEST acceptance from the earlier receipt remains historical evidence and was not recreated.
 
-Current candidate access.sql SHA256: `b1f305f835a7e26982e56b02a53a062a7797e56a48ddbcec577e70bff5339420`. The DDL file is transaction-wrapped; a same-name/schema/permission error rolls back the whole installation. No enrollment is in that file. Final head CI must pass before proposing this exact source for production.
+Current candidate access.sql SHA256: `5e6848e1584ced29e9e5af0db674a28b123d708a7880371e08df385b123766ac`. The DDL file is transaction-wrapped; a same-name/schema/permission error rolls back the whole installation. No enrollment is in that file. Final head CI must pass before proposing this exact source for production.

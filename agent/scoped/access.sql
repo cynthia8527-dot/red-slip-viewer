@@ -181,7 +181,7 @@ begin
    if act='price.replace' then merged:=old||d; else merged:=d; end if;
    if coalesce(merged->>'effective_date','') !~ '^[0-9]{4}-[0-9]{2}-[0-9]{2}$' then raise exception using errcode='22023',message='ISO effective date required'; end if;
    eff:=(merged->>'effective_date')::date;
-   if eff is null or (merged->>'unit_price') is null or (merged->>'unit_price')::numeric<0 or (merged->>'unit_price')::numeric::text in ('NaN','Infinity','-Infinity') or (merged->>'minimum_charge')::numeric::text in ('NaN','Infinity','-Infinity') or (merged->>'minimum_charge')::numeric<0 or coalesce(merged->>'unit','kg')='' then raise exception using errcode='22023',message='Valid price/date/unit required'; end if;
+   if eff is null or (merged->>'unit_price') is null or (merged->>'unit_price')::numeric<0 or (merged->>'unit_price')::numeric::text in ('NaN','Infinity','-Infinity') or (merged->>'minimum_charge')::numeric::text in ('NaN','Infinity','-Infinity') or (merged->>'minimum_charge')::numeric<0 or coalesce(btrim(merged->>'unit'),'kg')='' then raise exception using errcode='22023',message='Valid price/date/unit required'; end if;
    -- Serialize new/replaced periods per product, including competing dedicated identities.
    select * into pr from public.products where products.id=(merged->>'product_id')::uuid for update;
    if act='product.create' then
@@ -196,7 +196,7 @@ begin
    end if;
    if exists(select 1 from public.vendor_prices p where p.product_id=pr.id and p.vendor_id=v.id and (act<>'price.replace' or p.id<>id) and coalesce(p.end_date,'infinity'::date)>=eff) then raise exception using errcode='22023',message='Overlapping price period'; end if;
    insert into public.vendor_prices(id,vendor_id,vendor_name,product_id,unit_price,minimum_charge,unit,process_name,effective_date,end_date,note)
-   values(gen_random_uuid(),v.id,v.short_name,pr.id,(merged->>'unit_price')::numeric,(merged->>'minimum_charge')::numeric,coalesce(merged->>'unit','kg'),coalesce(merged->>'process_name',merged->>'vendor_process'),eff,case when act='price.replace' then (old->>'end_date')::date else null end,coalesce(merged->>'note',merged->>'price_note')) returning * into price;
+   values(gen_random_uuid(),v.id,v.short_name,pr.id,(merged->>'unit_price')::numeric,(merged->>'minimum_charge')::numeric,coalesce(btrim(merged->>'unit'),'kg'),coalesce(merged->>'process_name',merged->>'vendor_process'),eff,case when act='price.replace' then (old->>'end_date')::date else null end,coalesce(merged->>'note',merged->>'price_note')) returning * into price;
    result:=case when act='product.create' then jsonb_build_object('product',to_jsonb(pr),'price',to_jsonb(price)) else jsonb_build_object('record',to_jsonb(price)) end;
   else
    merged:='{"urgent":false,"cannot_mix":false}'::jsonb||coalesce(old,'{}')||d;

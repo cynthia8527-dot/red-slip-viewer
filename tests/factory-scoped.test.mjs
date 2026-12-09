@@ -30,6 +30,7 @@ test('dedicated scoped transactions enforce server grants, atomic CAS, rollback,
   await assert.rejects(call(op('product.update',{material:'stale'},{id:product.product.id,expected_updated_at:product.product.updated_at})),e=>e.code==='40001');
   const count=async t=>Number((await db.query('select count(*) n from public.'+t)).rows[0].n);
   const productsBefore=await count('products');await assert.rejects(call(op('product.create',{...pc.data,vendor_id:randomUUID()})));assert.equal(await count('products'),productsBefore,'product plus initial price rollback together');
+  await assert.rejects(call(op('product.create',{...pc.data,unit:'   '})),e=>e.code==='22023');
   const updated=await call(op('vendor.update',{note:'new'},{id:v.id,expected_updated_at:v.updated_at}));
   await assert.rejects(call(op('vendor.update',{note:'stale'},{id:v.id,expected_updated_at:v.updated_at})),e=>e.code==='40001');
   assert.equal((await db.query('select note from public.vendors where id=$1',[v.id])).rows[0].note,'new');
