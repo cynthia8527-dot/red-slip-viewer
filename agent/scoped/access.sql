@@ -27,6 +27,7 @@ begin
  elsif exists(select 1 from public.profiles where user_id=new.user_id) then raise exception using errcode='23514',message='Employee cannot enroll as dedicated agent'; end if;
  return new;
 end $$;
+revoke all on function private.guard_factory_agent_identity() from public,anon,authenticated,service_role;
 create trigger factory_agent_profile_guard before insert or update on public.profiles for each row execute function private.guard_factory_agent_identity();
 create trigger factory_agent_access_guard before insert or update on private.factory_agent_access for each row execute function private.guard_factory_agent_identity();
 create function private.factory_agent_has_scope(p_scope text) returns boolean language sql stable security definer set search_path='' as $$
@@ -59,11 +60,26 @@ grant execute on function private.factory_agent_photo_permission(text,text) to a
 create policy factory_agent_photo_read on storage.objects for select to authenticated using(bucket_id='factory-photos' and private.factory_agent_photo_permission(name,'read'));
 create policy factory_agent_photo_insert on storage.objects for insert to authenticated with check(bucket_id='factory-photos' and private.factory_agent_photo_permission(name,'insert'));
 create policy factory_agent_photo_cleanup on storage.objects for delete to authenticated using(bucket_id='factory-photos' and private.factory_agent_photo_permission(name,'delete'));
+-- Only paths reserved by this dedicated entry are affected. Coordinate legacy
+-- linkers with cancellation, so an old employee API cannot relink a retired stage.
+create function private.guard_factory_agent_photo_path() returns trigger language plpgsql security definer set search_path='' as $$
+declare p text; phase text;
+begin
+ p:=case when tg_table_name='products' then to_jsonb(new)->>'reference_photo_path' else to_jsonb(new)->>'storage_path' end;
+ if p is null then return new; end if;
+ select state into phase from private.factory_agent_photos where path=p for share;
+ if found and phase='retired' then raise exception using errcode='22023',message='Dedicated staged photo path is retired'; end if;
+ return new;
+end $$;
+revoke all on function private.guard_factory_agent_photo_path() from public,anon,authenticated,service_role;
+create trigger factory_agent_product_photo_guard after insert or update of reference_photo_path on public.products for each row execute function private.guard_factory_agent_photo_path();
+create trigger factory_agent_shipment_photo_guard after insert or update of storage_path on public.shipment_photos for each row execute function private.guard_factory_agent_photo_path();
 -- A revoked user may retire ONLY its own unlinked staged file for compensating cleanup.
 -- Retirement commits before Storage deletion and forever prevents relinking the path.
 create function public.factory_agent_cancel_photo(p_request_id uuid) returns jsonb language plpgsql security definer set search_path='' as $$
 declare r private.factory_agent_photos%rowtype;
 begin
+ perform set_config('lock_timeout','5s',true);
  select * into r from private.factory_agent_photos where user_id=auth.uid() and request_id=p_request_id for update;
  if not found then raise exception using errcode='42501',message='No owned staged photo'; end if;
  if r.state='linked' or exists(select 1 from public.products where reference_photo_path=r.path) or exists(select 1 from public.shipment_photos where storage_path=r.path) then raise exception using errcode='22023',message='Linked photo cannot be cancelled'; end if;
@@ -119,13 +135,14 @@ begin
   if not exists(select 1 from storage.objects where bucket_id='factory-photos' and name=ph.path) then raise exception using errcode='22023',message='Uploaded photo missing'; end if;
   if ph.kind='product' then
    select * into pr from public.products where products.id=id for update;
-   if not found or not pr.is_active or pr.reference_photo_path is distinct from ph.previous_path then raise exception using errcode='40001',message='Product photo changed'; end if;
+   if not found or not pr.is_active or (pr.reference_photo_path is distinct from ph.previous_path and pr.reference_photo_path is distinct from ph.path) then raise exception using errcode='40001',message='Product photo changed'; end if;
    update public.products set reference_photo_path=ph.path where products.id=id returning to_jsonb(products.*) into merged;
    result:=jsonb_build_object('product',merged,'storage_path',ph.path);
   else
    perform 1 from public.shipments s where s.id=id and not s.is_demo and s.voided_at is null for update;
    if not found then raise exception using errcode='22023',message='Active shipment required'; end if;
-   insert into public.shipment_photos(shipment_id,storage_path) values(id,ph.path) returning to_jsonb(shipment_photos.*) into merged;
+   select to_jsonb(f.*) into merged from public.shipment_photos f where f.shipment_id=id and f.storage_path=ph.path;
+   if not found then insert into public.shipment_photos(shipment_id,storage_path) values(id,ph.path) returning to_jsonb(shipment_photos.*) into merged; end if;
    result:=jsonb_build_object('photo',merged,'storage_path',ph.path);
   end if;
   update private.factory_agent_photos set state='linked' where user_id=a.user_id and request_id=rid;
@@ -198,7 +215,7 @@ begin
     merged:=merged||jsonb_build_object('shipped_at',clock_timestamp(),'unit_price_snapshot',current_price.unit_price,'unit_snapshot',current_price.unit,'minimum_charge_snapshot',current_price.minimum_charge,'calculated_amount_snapshot',round(greatest(current_price.unit_price*(merged->>'weight_kg')::numeric,coalesce(current_price.minimum_charge,0))));
    elsif not shipped then merged:=merged||'{"shipped_at":null,"unit_price_snapshot":null,"unit_snapshot":null,"minimum_charge_snapshot":null,"calculated_amount_snapshot":null}'::jsonb; end if;
    if act='shipment.create' then
-    fingerprint:=md5(p_operation::text)||md5(p_operation::text);
+    fingerprint:=encode(extensions.digest(convert_to(jsonb_build_object('actor',a.user_id,'operation',p_operation)::text,'UTF8'),'sha256'),'hex');
     result:=public.create_shipment_idempotent(merged,d->>'intake_group_label',coalesce((d->>'received_date')::date,day),rid,fingerprint);
     result:=jsonb_build_object('shipment',result->'shipment');
    else

@@ -16,7 +16,7 @@ export function normalPng(){
  const ihdr=Buffer.alloc(13);ihdr.writeUInt32BE(width);ihdr.writeUInt32BE(height,4);ihdr[8]=8;ihdr[9]=2;
  return Buffer.concat([Buffer.from([137,80,78,71,13,10,26,10]),chunk('IHDR',ihdr),chunk('IDAT',deflateSync(data)),chunk('IEND',Buffer.alloc(0))]);
 }
-export async function verifyScopedPlatform({api,sql,status}){
+export async function verifyScopedPlatform({api,sql,status,employeeToken}){
  const target=new URL(status.API_URL);assert.equal(target.protocol,'http:');assert.ok(['localhost','127.0.0.1'].includes(target.hostname));
  sql(readFileSync(new URL('../../agent/scoped/access.sql',import.meta.url),'utf8'));
  sql("notify pgrst,'reload schema'");
@@ -69,6 +69,12 @@ export async function verifyScopedPlatform({api,sql,status}){
    assert.equal(sql(`select count(*) from storage.objects where bucket_id='factory-photos' and name='${linked.storage_path}'`).trim(),'1');
    report.photos[kind]={upload:true,replay:true,private_download:true,objects:1};
   }
+  const retiredProductId=randomUUID();
+  const retiredProduct={action:'photo.prepare',kind:'product',id:productId,request_id:retiredProductId,sha256:'c'.repeat(64),content_type:'image/png',previous_storage_path:sql(`select reference_photo_path from public.products where id='${productId}'`).trim()};
+  const retiredStage=await request('/rest/v1/rpc/factory_agent_execute',{method:'POST',body:{p_operation:retiredProduct}});
+  await request('/rest/v1/rpc/factory_agent_cancel_photo',{method:'POST',body:{p_request_id:retiredProductId}});
+  const legacyProduct=await api('/rest/v1/products?id=eq.'+productId,{token:employeeToken,method:'PATCH',body:{reference_photo_path:retiredStage.storage_path},ok:false});
+  assert.equal(legacyProduct.ok,false);assert.equal((await legacyProduct.json()).code,'22023');report.legacy_product_retired_path_denied=true;
   // Revoke between real Storage upload and DB link; the shared entry must
   // refuse the commit, retire the owned stage and remove its unlinked object.
   let revoked=false;const failingRequest=async(path,opts)=>{const result=await request(path,opts);if(!revoked&&opts?.method==='POST'&&path.startsWith('/storage/v1/object/')){revoked=true;sql(`update private.factory_agent_access set enabled=false where user_id='${uid}'`);}return result;};
@@ -76,6 +82,7 @@ export async function verifyScopedPlatform({api,sql,status}){
   try{await failure({action:'photo.upload',kind:'shipment',id:shipmentId,request_id:randomUUID(),content_type:'image/png',image_base64:image.toString('base64')});}catch(e){failed=e;}
   assert.equal(revoked,true);assert.equal(failed?.cleanup_pending,false);assert.equal(sql(`select count(*) from storage.objects where name='${failed.storage_path}'`).trim(),'0');
   assert.equal(sql(`select count(*) from public.shipment_photos where shipment_id='${shipmentId}'`).trim(),'1');report.revoke_during_upload_unlinked_object_cleaned=true;
+  const legacyPhoto=await api('/rest/v1/shipment_photos',{token:employeeToken,method:'POST',body:{shipment_id:shipmentId,storage_path:failed.storage_path},ok:false});assert.equal(legacyPhoto.ok,false);assert.equal((await legacyPhoto.json()).code,'22023');report.legacy_shipment_retired_path_denied=true;
   await assert.rejects(entry(updated),e=>e.data?.code==='42501');
   await assert.rejects(request('/storage/v1/object/factory-photos/shipments/forbidden.png',{method:'POST',binary:true,body:image}));
   await assert.rejects(request('/rest/v1/rpc/import_vendor_workbook',{method:'POST',body:{p_rows:[]}}));report.revoked_write_and_replay_denied=true;

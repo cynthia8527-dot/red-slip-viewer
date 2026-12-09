@@ -125,7 +125,7 @@ try {
     await runVolume({api,sql,status,token,session:login});
   }
   if(recoveryMode) await runRecovery({api,sql,token,container,accountId:account.id});
-  await verifyScopedPlatform({api,sql,status});
+  await verifyScopedPlatform({api,sql,status,employeeToken:token});
   await api('/auth/v1/logout?scope=global',{token,method:'POST'});
   await api('/auth/v1/admin/users/'+account.id,{method:'DELETE'});
   sql(read('tests/longevity/cleanup.sql'));

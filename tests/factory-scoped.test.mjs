@@ -56,6 +56,9 @@ test('dedicated scoped transactions enforce server grants, atomic CAS, rollback,
   await db.query('update private.factory_agent_access set scopes=$2 where user_id=$1',[user,['read','photo.read']]);
   await assert.rejects(call(vc),e=>e.code==='42501','even an old successful mutation replay is denied after scope removal');
   await db.query('update private.factory_agent_access set scopes=$2 where user_id=$1',[user,scopes]);
+  const retiredProduct={action:'photo.prepare',kind:'product',id:product.product.id,request_id:randomUUID(),sha256:'c'.repeat(64),content_type:'image/png',previous_storage_path:(await db.query('select reference_photo_path from public.products where id=$1',[product.product.id])).rows[0].reference_photo_path};
+  const productStage=await call(retiredProduct);await asUser('select public.factory_agent_cancel_photo($1)',[retiredProduct.request_id]);
+  await assert.rejects(db.query('update public.products set reference_photo_path=$2 where id=$1',[product.product.id,productStage.storage_path]),e=>e.code==='22023','legacy product linker cannot resurrect a retired stage');
   const pending={action:'photo.prepare',kind:'shipment',id:shipment.id,request_id:randomUUID(),sha256:'b'.repeat(64),content_type:'image/png'};
   const staged=await call(pending);await asUser('insert into storage.objects(bucket_id,name)values($1,$2)',['factory-photos',staged.storage_path]);
   await db.query('update private.factory_agent_access set enabled=false where user_id=$1',[user]);
@@ -63,6 +66,7 @@ test('dedicated scoped transactions enforce server grants, atomic CAS, rollback,
   await assert.rejects(call(vc),e=>e.code==='42501');
   await assert.rejects(asUser('insert into storage.objects(bucket_id,name)values($1,$2)',['factory-photos','products/forbidden.png']),e=>e.code==='42501');
   const cancelled=(await asUser('select public.factory_agent_cancel_photo($1) r',[pending.request_id])).rows[0].r;assert.equal(cancelled.retired,true);
+  await assert.rejects(db.query('insert into public.shipment_photos(shipment_id,storage_path)values($1,$2)',[shipment.id,staged.storage_path]),e=>e.code==='22023','legacy linker cannot resurrect a retired stage');
   assert.equal((await asUser('delete from storage.objects where name=$1 returning id',[staged.storage_path])).rows.length,1,'revoked user can only clean owned retired unlinked stage');
   assert.equal(await count('shipments'),1);assert.equal(await count('shipment_photos'),1);assert.equal(await count('vendor_prices'),2);
  }finally{await db.close()}
