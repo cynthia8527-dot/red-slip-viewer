@@ -1,6 +1,6 @@
-# Hosted TEST readiness handoff — not executed
+# Hosted TEST readiness handoff
 
-Read-only inspection is in ../../evidence/readiness-deployment-inspection-20261209.json. This plan does not grant itself permission to modify either existing project.
+Latest status (2026-12-09): the owner approved one hosted TEST trial. The exact base SQL and an additional one-vendor/note/two-write restriction are now installed, with zero enrolled identities. See NOTE_TRIAL.md and ../../evidence/readiness-note-trial-20261209.json. Older inspection and broad-scope instructions below are historical preparation; the narrow trial procedure supersedes them. Main remains untouched.
 
 | Target | Observed | Remaining work |
 |---|---|---|
