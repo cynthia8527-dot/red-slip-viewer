@@ -100,3 +100,10 @@ Fixed-entry live writes and original-page checks passed for vendor note (restore
 The initial local acceptance helper stopped at a filename assertion before a price request was sent; the read filename was corrected, then resumed the saved run. A first product-page check used an ambiguous detail selector; the read-only check was corrected to the detail button. Neither required a new fixture or repeated intake/shipment-photo creation.
 
 Dedicated production identity, production scoped-write enforcement and production login/readback remain unverified. The production readonly structure alone is not activation. Do not call the TEST admin acceptance proof of least-privilege production writes.
+
+
+## Dedicated writer candidate (2026-12-09)
+
+Server source fe071335: full real disposable Auth/PostgREST/Storage CI 48199190477 passed fresh/upgrade/volume/recovery; offline CI 48199190523 passed. Actual sanitized receipts are in evidence/scoped-write-platform-20261209.json. The same scoped executor used by the fixed caller was exercised with a dedicated normal Auth JWT, no employee profile. This is separate from in-process PostgreSQL Auth/Storage doubles and separate from original hosted TEST acceptance.
+
+The candidate keeps staff pages, original SQL helpers/policies and Edge functions intact. Only new scoped paths receive the extra retirement invariant. No hosted TEST/main migration or enrollment. Later preparation of the disabled production invoker and extra initial-price/product-update/revocation assertions is checked separately by final PR checks. The original Windows dedicated credential invocation is not verified. Cloud local browser binary was unavailable and Playwright's public download returned HTTP 403; complete browser regression and image decode ran in CI, without reducing assertions or skips.

@@ -1,3 +1,5 @@
+begin;
+set local lock_timeout='5s';
 -- Candidate only. No enrollment. Apply first to a disposable full Supabase project.
 -- Existing employee policies, role helpers and Edge functions remain untouched.
 create table private.factory_agent_access (
@@ -232,3 +234,5 @@ begin
 end $$;
 revoke all on function public.factory_agent_execute(jsonb) from public,anon;
 grant execute on function public.factory_agent_execute(jsonb) to authenticated;
+
+commit;

@@ -85,7 +85,7 @@ export async function verifyScopedPlatform({api,sql,status,employeeToken}){
   const legacyPhoto=await api('/rest/v1/shipment_photos',{token:employeeToken,method:'POST',body:{shipment_id:shipmentId,storage_path:failed.storage_path},ok:false});assert.equal(legacyPhoto.ok,false);assert.equal((await legacyPhoto.json()).code,'22023');report.legacy_shipment_retired_path_denied=true;
   await assert.rejects(entry(updated),e=>e.data?.code==='42501');
   await assert.rejects(request('/storage/v1/object/factory-photos/shipments/forbidden.png',{method:'POST',binary:true,body:image}));
-  await assert.rejects(request('/rest/v1/rpc/import_vendor_workbook',{method:'POST',body:{p_rows:[]}}));report.revoked_write_and_replay_denied=true;
+  await assert.rejects(request('/rest/v1/rpc/import_vendor_workbook',{method:'POST',body:{p_rows:[]}}),e=>e.data?.code==='42501');report.revoked_write_and_replay_denied=true;
   sql(`update private.factory_agent_access set enabled=true,scopes=ARRAY['read','photo.read'] where user_id='${uid}'`);
   await assert.rejects(entry(make('vendor.update',{note:'forbidden'},{id:vendorId,expected_updated_at:vendor.record.updated_at})),e=>e.data?.code==='42501');report.readonly_scope_cannot_write=true;
   report.completed_at=new Date().toISOString();console.log('SCOPED REAL PLATFORM PASS '+JSON.stringify(report));

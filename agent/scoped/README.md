@@ -39,3 +39,19 @@ Before any application to main: recheck original object fingerprints, absence of
 The owner would approve (1) this exact reviewed schema/function/policy revision in the original production project, (2) the exact dedicated Auth UUID, (3) the selected scopes from the list above and an approval reference, and (4) enabling that one access row and local actor-bound activation. No employee profile, service key as daily identity, Edge deployment, employee-site deployment, real business test mutation or public/anonymous RPC grant is included. A user instruction to change a real vendor/price/shipment/photo remains a separate business operation; activation itself does not request sample real changes.
 
 Operational rollback: disable only the exact dedicated access row using rollback.sql; close/revoke that account's sessions and disable its local activation. Do not alter staff profiles. Keep the request/photo audit rows and cleanup pending stages before considering a later separately reviewed schema removal. Data already committed before revocation is retained and must be reviewed explicitly, not bulk reverted.
+
+## Prepared production invocation (disabled; not run)
+
+The writer has its own loader and guard. The existing readonly loader still rejects all mutations. If the same dedicated identity already has a protected readonly credential file, reference it in place; do not move/decrypt/export it or ask for its password again.
+
+```powershell
+pwsh -NoProfile -File .\agent\scoped\invoke.ps1 -OperationFile 'saved operation.json' -ActivationFile 'approved activation.local.json' -CredentialFile 'original protected dedicated credential reference'
+```
+
+activation.example.json is disabled, has no actor UUID or approval reference, and cannot send a login request. The manifest checks the reviewed client, transaction dispatcher, login loader and invoker. The run command archives immutable business operations before login. The test invoker and production invoker are separate hard bindings; there is no arbitrary target URL switch. The original Windows writer invocation is prepared and guard-tested, not yet exercised with a real dedicated hosted account.
+
+preflight.sql contains only reads for same-name objects, original policies/profiles/helpers and the private bucket. Any unexpected existing new name requires review before applying access.sql. No original policy/helper fingerprint is silently accepted from the disposable fixture. After deploying the reviewed SQL, enrollment remains absent/disabled until the owner approves the actual Auth UUID, selected scopes and reference. That is the only account to enable; rollback.sql only disables that account.
+
+The reviewed server source fe071335 has passed full real platform CI in fresh, upgrade, volume and recovery modes, including both legacy retired-path denials. The receipt copied from actual job logs is ../evidence/scoped-write-platform-20261209.json. The later preparation of the disabled production invoker does not imply a production login. All hosted TEST acceptance from the earlier receipt remains historical evidence and was not recreated.
+
+Current candidate access.sql SHA256: `b1f305f835a7e26982e56b02a53a062a7797e56a48ddbcec577e70bff5339420`. The DDL file is transaction-wrapped; a same-name/schema/permission error rolls back the whole installation. No enrollment is in that file. Final head CI must pass before proposing this exact source for production.

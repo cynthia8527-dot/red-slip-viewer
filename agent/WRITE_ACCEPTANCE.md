@@ -1,3 +1,15 @@
+# Dedicated writable candidate implemented; production remains disabled (2026-12-09)
+
+The independently revocable server permissions, atomic updates, private request ledger and both photo paths are implemented in [scoped/access.sql](scoped/access.sql). This supersedes the older statement below that scoped server enforcement is only planned. No production or hosted TEST migration/enrollment was performed.
+
+The exact server source fe071335 passed [full disposable Supabase CI](https://github.com/cynthia8527-dot/red-slip-viewer/actions/runs/48199190477) in all four modes and [offline CI](https://github.com/cynthia8527-dot/red-slip-viewer/actions/runs/48199190523). Real dedicated Auth had no employee profile. Same-version concurrent edits produced one winner. Failed product+price, price-period replacement and shipment+group mutations rolled back. Old prices remained readable. Both types of 640x480 synthetic PNG uploaded, replayed once and downloaded with the same hash. Revocation between upload and association denied the write and removed the unlinked stage. Existing employee APIs could not resurrect retired scoped paths. Final disposable data/accounts/sessions/objects were zero.
+
+[Actual CI receipts](evidence/scoped-write-platform-20261209.json), [synthetic image](evidence/scoped-normal-640x480.png), and [exact caller, permission and rollback instructions](scoped/README.md). Hosted TEST dedicated-account invocation and production login/read/write are still unverified. The existing original TEST receipt below is retained, not rerun. Production invoker is prepared with disabled activation, not installed/enabled for daily writes.
+
+Minimum later authorization: exact reviewed SQL fingerprint, exact dedicated Auth UUID, explicit selected action scopes and an approval reference; then enable only that grant and its actor-bound local activation. No employee role/helper policy rewrite, Edge/site deployment or sample real business mutation is included. No account password/credential transfer is required. Keep the audit/retirement rows on rollback; Storage cleanup failures are reported pending and never described as atomic rollback.
+
+---
+
 # Live TEST acceptance completed on 2026-12-09
 
 The company computer DESKTOP-TA98K94 is connected again. The earlier offline checkpoint below is historical. The fixed TEST entry and the unchanged employee pages have now been exercised against real isolated Auth, REST, Edge and private Storage. This is live TEST acceptance, separate from offline CI and separate from production activation.

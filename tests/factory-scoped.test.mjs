@@ -26,6 +26,8 @@ test('dedicated scoped transactions enforce server grants, atomic CAS, rollback,
   const yesterday=new Date(Date.now()-86400000).toISOString().slice(0,10),today=new Date().toISOString().slice(0,10);
   const pc=op('product.create',{name:'SCOPED_PRODUCT',vendor_id:v.id,unit_price:70,unit:'kg',effective_date:yesterday});
   const product=await call(pc);assert.ok(product.product.id&&product.price.id);
+  const editProduct=await call(op('product.update',{material:'SCOPED_EDIT'},{id:product.product.id,expected_updated_at:product.product.updated_at}));assert.equal(editProduct.record.material,'SCOPED_EDIT');
+  await assert.rejects(call(op('product.update',{material:'stale'},{id:product.product.id,expected_updated_at:product.product.updated_at})),e=>e.code==='40001');
   const count=async t=>Number((await db.query('select count(*) n from public.'+t)).rows[0].n);
   const productsBefore=await count('products');await assert.rejects(call(op('product.create',{...pc.data,vendor_id:randomUUID()})));assert.equal(await count('products'),productsBefore,'product plus initial price rollback together');
   const updated=await call(op('vendor.update',{note:'new'},{id:v.id,expected_updated_at:v.updated_at}));
@@ -64,10 +66,38 @@ test('dedicated scoped transactions enforce server grants, atomic CAS, rollback,
   await db.query('update private.factory_agent_access set enabled=false where user_id=$1',[user]);
   await assert.rejects(call({...pending,action:'photo.upload'}),e=>e.code==='42501');
   await assert.rejects(call(vc),e=>e.code==='42501');
+  for(const action of ['vendor.create','vendor.update','product.create','product.update','price.create','price.replace','shipment.create','shipment.update'])await assert.rejects(call(op(action,{})),e=>e.code==='42501',action+' denied after revoke');
   await assert.rejects(asUser('insert into storage.objects(bucket_id,name)values($1,$2)',['factory-photos','products/forbidden.png']),e=>e.code==='42501');
   const cancelled=(await asUser('select public.factory_agent_cancel_photo($1) r',[pending.request_id])).rows[0].r;assert.equal(cancelled.retired,true);
   await assert.rejects(db.query('insert into public.shipment_photos(shipment_id,storage_path)values($1,$2)',[shipment.id,staged.storage_path]),e=>e.code==='22023','legacy linker cannot resurrect a retired stage');
   assert.equal((await asUser('delete from storage.objects where name=$1 returning id',[staged.storage_path])).rows.length,1,'revoked user can only clean owned retired unlinked stage');
   assert.equal(await count('shipments'),1);assert.equal(await count('shipment_photos'),1);assert.equal(await count('vendor_prices'),2);
+  await db.query('update private.factory_agent_access set enabled=true where user_id=$1',[user]);
+  const secondVendor=(await call(op('vendor.create',{short_name:'SCOPED_SECOND_VENDOR'}))).record;
+  const initial=op('price.create',{vendor_id:secondVendor.id,product_id:product.product.id,unit_price:80,unit:'kg',effective_date:today});
+  const createdPrice=await call(initial);assert.equal(Number(createdPrice.record.unit_price),80);assert.equal((await call(initial)).record.id,createdPrice.record.id);
+  await assert.rejects(call({...initial,request_id:randomUUID()}),e=>e.code==='22023','overlapping initial price rejected');
+  await db.query('update private.factory_agent_access set enabled=false where user_id=$1',[user]);
  }finally{await db.close()}
+});
+
+import {openScopedSession} from '../agent/scoped/session.mjs';
+import {mkdtemp,writeFile,rm} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {MAIN_PROJECT,MAIN_URL} from '../agent/test-client.mjs';
+test('prepared production scoped login is disabled by default, identity-bound and never accepts secret keys',async()=>{
+ const dir=await mkdtemp(join(tmpdir(),'scoped-login-')),file=join(dir,'credential.json'),user=randomUUID();let calls=0,logout=0,loginId=user;
+ const activation={enabled:true,identity_mode:'dedicated-scoped',project_id:MAIN_PROJECT,expected_user_id:user,authorization_reference:'isolated mock only',allowed_actions:['read','vendor.update']};
+ const local={projectId:MAIN_PROJECT,userId:user,email:'scoped@example.invalid',publishableKey:'sb_publishable_synthetic',encryptedPassword:'synthetic-encrypted'};
+ const fetchImpl=async(url,options)=>{calls++;assert.ok(url.startsWith(MAIN_URL+'/auth/v1/'));assert.equal(options.redirect,'error');if(url.includes('/logout')){logout++;return new Response(null,{status:204})}return new Response(JSON.stringify({access_token:'synthetic-user-token',user:{id:loginId,email:local.email}}),{status:200})};
+ try{
+  await writeFile(file,JSON.stringify(local));
+  await assert.rejects(openScopedSession({credentialFile:file,activation:{...activation,enabled:false},fetchImpl}),/disabled/);assert.equal(calls,0);
+  await assert.rejects(openScopedSession({credentialFile:file,activation:{...activation,identity_mode:'dedicated-readonly'},fetchImpl}),/disabled/);assert.equal(calls,0);
+  await assert.rejects(openScopedSession({credentialFile:file,activation,fetchImpl,decryptPassword:()=>{throw Error('SECRET_MARKER')}}),e=>!e.message.includes('SECRET_MARKER'));assert.equal(calls,0);
+  await writeFile(file,JSON.stringify({...local,publishableKey:'sb_secret_FORBIDDEN'}));await assert.rejects(openScopedSession({credentialFile:file,activation,fetchImpl,decryptPassword:()=>''}),/Publishable/);assert.equal(calls,0);
+  await writeFile(file,JSON.stringify(local));loginId=randomUUID();await assert.rejects(openScopedSession({credentialFile:file,activation,fetchImpl,decryptPassword:()=> 'synthetic'}),/different identity/);assert.equal(logout,1);
+  loginId=user;const session=await openScopedSession({credentialFile:file,activation,fetchImpl,decryptPassword:()=> 'synthetic'});await session.close();assert.equal(logout,2);
+ }finally{await rm(dir,{recursive:true,force:true})}
 });
