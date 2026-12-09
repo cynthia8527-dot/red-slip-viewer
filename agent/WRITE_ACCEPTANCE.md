@@ -1,3 +1,11 @@
+# Format/size supplement and hosted readiness (2026-12-09)
+
+[Focused real-platform receipt](evidence/readiness-image-formats-20261209.json) passed JPEG/WebP for both photo kinds, valid PNG at 10MiB-1 and 10MiB, and client/server rejection at 10MiB+1. All new uploads replayed to one object, privately downloaded with matching SHA and decoded at 640x480. Disposable cleanup was zero. This round did not rerun the preceding 174-case/full-rebuild suite.
+
+[Separate hosted TEST/main/current-PC plan](scoped/hosted-test/PLAN.md) records actual metadata and the precise remaining approvals. Neither remote project has a dedicated nonemployee Auth identity or the new scoped schema. The prepared TEST-only SQL has strict project/bucket guards and has been tested only in a disposable platform. It has not been applied to hosted TEST; main remains unchanged. Original-PC dedicated login/write/revoke is therefore still unverified, not replaced by a CI identity or the prior disabled guard.
+
+---
+
 # Dedicated writable candidate implemented; production remains disabled (2026-12-09)
 
 The independently revocable server permissions, atomic updates, private request ledger and both photo paths are implemented in [scoped/access.sql](scoped/access.sql). This supersedes the older statement below that scoped server enforcement is only planned. No production or hosted TEST migration/enrollment was performed.
