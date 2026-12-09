@@ -95,17 +95,20 @@ test('prepared main binding stays disabled without complete actor-bound activati
 test('prepared main binding mock uses only fixed main targets and enforces action scope',async()=>{
  const id=randomUUID(),photoRequest=randomUUID(),calls=[];
  const accessToken='offline.'+Buffer.from(JSON.stringify({iss:MAIN_URL+'/auth/v1',sub:userId,role:'authenticated'})).toString('base64url')+'.offline';
- const activation={enabled:true,project_id:MAIN_PROJECT,expected_user_id:userId,allowed_actions:['read','photo.upload'],authorization_reference:'synthetic-offline-approval-only'};
+ const activation={enabled:true,identity_mode:'dedicated-scoped',project_id:MAIN_PROJECT,expected_user_id:userId,allowed_actions:['read','photo.upload'],authorization_reference:'synthetic-offline-approval-only'};
  const fetchImpl=async(url,options)=>{
   const u=new URL(url);assert.equal(u.origin,MAIN_URL);calls.push({path:u.pathname,method:options.method});
   if(u.pathname==='/auth/v1/user')return json({id:userId});
-  if(u.pathname==='/rest/v1/profiles')return json([{user_id:userId,active:true,role:'admin'}]);
+  if(u.pathname==='/rest/v1/profiles')return json([]);
+  if(u.pathname==='/rest/v1/rpc/factory_agent_status')return json({enabled:true,scopes:['read','photo.product.upload']});
+  if(u.pathname==='/rest/v1/rpc/factory_agent_execute'){const op=JSON.parse(options.body).p_operation;const path='products/'+id+'/agent-'+op.request_id+'-'+op.sha256+'.png';return json(op.action==='photo.prepare'?{storage_path:path,state:'ready'}:{product:{id,reference_photo_path:path},storage_path:path,replayed:false});}
   if(u.pathname==='/rest/v1/products')return json([{id,reference_photo_path:null}]);
   if(u.pathname.startsWith('/storage/v1/object/authenticated/')){assert.ok(u.pathname.startsWith('/storage/v1/object/authenticated/'+MAIN_BUCKET+'/'));return json({message:'Object not found'},404);}
   if(u.pathname.startsWith('/storage/v1/object/')){assert.ok(u.pathname.startsWith('/storage/v1/object/'+MAIN_BUCKET+'/'));return json({Key:'synthetic'});}
   if(u.pathname==='/functions/v1/product-photos'){const body=JSON.parse(options.body);return json({product:{id,reference_photo_path:body.storage_path},replayed:false},201);}
   throw new Error('Unexpected mock path');
  };
+ assert.throws(()=>createMainEntry({projectId:MAIN_PROJECT,publishableKey:key,accessToken,activation:{...activation,identity_mode:undefined},fetchImpl}),/require dedicated scoped/);
  const client=createMainEntry({projectId:MAIN_PROJECT,publishableKey:key,accessToken,activation,fetchImpl});
  assert.equal((await client.execute({action:'read',entity:'products',id})).record.id,id);
  const before=calls.length;

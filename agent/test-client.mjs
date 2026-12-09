@@ -1,3 +1,4 @@
+import { createScopedExecutor } from './scoped/client.mjs';
 import { createHash } from 'node:crypto';
 
 export const TEST_PROJECT = 'zfcsuxihpakrsohvcwlr';
@@ -95,7 +96,7 @@ export function assertTestConfig(options) {
 function decode(token) { try { return JSON.parse(Buffer.from(token.split('.')[1], 'base64url')); } catch { return {}; } }
 export function createTestEntry(options) {
   assertTestConfig(options);
-  return createBoundEntry(testBinding,options);
+  return createBoundEntry(testBinding,options,null,false,options.identityMode==='dedicated-scoped');
 }
 // The activation document is a local fail-closed guard, NOT evidence of user authorization.
 // The operator must independently verify explicit owner approval before enabling it.
@@ -110,9 +111,10 @@ export function createMainEntry(options) {
   if(decode(options.accessToken||'').sub!==activation.expected_user_id)throw new Error('Production actor differs from the approved account; no request sent');
   const readonly=activation.identity_mode==='dedicated-readonly';
   if(readonly&&activation.allowed_actions.some(a=>!['read','photo.read'].includes(a)))throw new Error('Dedicated readonly entry cannot enable writes');
-  return createBoundEntry(mainBinding,options,new Set(activation.allowed_actions),readonly);
+  if(activation.allowed_actions.some(a=>!['read','photo.read'].includes(a))&&activation.identity_mode!=='dedicated-scoped')throw new Error('Production writes require dedicated scoped identity');
+  return createBoundEntry(mainBinding,options,new Set(activation.allowed_actions),readonly,activation.identity_mode==='dedicated-scoped');
 }
-function createBoundEntry(binding,{publishableKey,accessToken,fetchImpl=fetch},allowedActions=null,readonlyIdentity=false) {
+function createBoundEntry(binding,{publishableKey,accessToken,fetchImpl=fetch},allowedActions=null,readonlyIdentity=false,scopedIdentity=false) {
   const baseUrl=binding.url,storageBucket=binding.bucket;
   const claims=decode(accessToken||'');
   if(claims.iss!==`${baseUrl}/auth/v1`||claims.role!=='authenticated'||!claims.sub)throw new Error('Selected-project user access token required');
@@ -128,6 +130,12 @@ function createBoundEntry(binding,{publishableKey,accessToken,fetchImpl=fetch},a
     const user = await request('/auth/v1/user');
     if (user?.id !== claims.sub) throw new Error('Verified user does not match token');
     const rows = await request('/rest/v1/profiles?' + queryString({select:'user_id,role,active',user_id:`eq.${user.id}`}));
+    if(scopedIdentity){
+      if(!Array.isArray(rows)||rows.length!==0)throw new Error('Dedicated scoped identity must have no employee profile');
+      const status=await request('/rest/v1/rpc/factory_agent_status',{method:'POST',body:{}});
+      if(status?.enabled!==true)throw new Error('Dedicated scoped entry is disabled on server');
+      return;
+    }
     if(readonlyIdentity){
       if(write||!Array.isArray(rows)||rows.length!==0)throw new Error('Dedicated readonly identity must have no employee profile');
       return; // Reads remain subject to the server SELECT policies; no RLS bypass.
@@ -236,11 +244,13 @@ function createBoundEntry(binding,{publishableKey,accessToken,fetchImpl=fetch},a
     const result = await request(`/functions/v1/${kind==='product'?'product-photos':'shipments'}`,{method:'POST',body});
     return {storage_path:path,sha256:sha,...result};
   }
+  const scopedExecute=createScopedExecutor(request,storageBucket);
   return Object.freeze({
     async execute(op) {
       validateOperationEnvelope(op);
       if(allowedActions&&!allowedActions.has(op.action))throw new Error('Action is disabled for this entry');
       await actor(!['read','photo.read'].includes(op.action));
+      if(scopedIdentity&&!['read','photo.read'].includes(op.action))return scopedExecute(op);
       switch(op.action) {
         case 'read': {
           if (!entities.has(op.entity)) throw new Error('Unsupported entity');

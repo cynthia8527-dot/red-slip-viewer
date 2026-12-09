@@ -8,13 +8,13 @@ import { openTestSession } from './test-session.mjs';
 // Re-run the same file to recover a lost response. Failed/uncertain calls exit 1.
 try {
   const file=process.argv[2];
-  if(!file||process.argv.length!==3)throw new Error('Usage: node agent/run-test.mjs operation.json');
+  if(!file||![3,4].includes(process.argv.length)||(process.argv.length===4&&process.argv[3]!=='--dedicated-scoped'))throw new Error('Usage: node agent/run-test.mjs operation.json');
   let op;
   try{op=JSON.parse(await readFile(file,'utf8'));}catch(error){if(error instanceof SyntaxError)throw new Error('Operation JSON is invalid; no request sent');throw error;}
   validateOperationEnvelope(op);
   const session=await openTestSession();
   try {
-    const client=createTestEntry({projectId:TEST_PROJECT,publishableKey:session.publishableKey,accessToken:session.accessToken});
+    const client=createTestEntry({projectId:TEST_PROJECT,publishableKey:session.publishableKey,accessToken:session.accessToken,identityMode:process.argv[3]==='--dedicated-scoped'?'dedicated-scoped':undefined});
     // Persist an immutable operation before sending a mutation; recovery never invents a new key.
     if(!['read','photo.read'].includes(op.action)) {
       const identity=op.request_id||createHash('sha256').update(JSON.stringify(op)).digest('hex');

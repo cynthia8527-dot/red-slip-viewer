@@ -1,5 +1,6 @@
 param(
   [Parameter(Mandatory=$true)][string]$OperationFile,
+  [switch]$DedicatedScoped,
   [string]$CredentialFile = (Join-Path (Split-Path $PSScriptRoot -Parent) '..\red-slip-viewer\tests\cloud\credentials.local.json')
 )
 [Console]::InputEncoding=[Text.UTF8Encoding]::new($false)
@@ -18,6 +19,7 @@ foreach($property in $manifest.sha256.PSObject.Properties){
   finally{$hash.Dispose()}
   if($actual -ne $property.Value){throw ('Entry version changed: '+$property.Name)}
 }
+if($DedicatedScoped -and -not $PSBoundParameters.ContainsKey('CredentialFile')){throw 'Dedicated scoped mode requires the original protected dedicated credential reference'}
 $operationPath=(Resolve-Path -LiteralPath $OperationFile).Path
 $credentialPath=(Resolve-Path -LiteralPath $CredentialFile).Path
 $names=@('TEST_CLOUD_CREDENTIAL_FILE','TEST_CLOUD_PROJECT_ID','TEST_CLOUD_PUBLISHABLE_KEY','TEST_CLOUD_EMAIL','TEST_CLOUD_PASSWORD','TEST_CLOUD_ACCESS_TOKEN')
@@ -26,7 +28,8 @@ foreach($name in $names){$prior[$name]=[Environment]::GetEnvironmentVariable($na
 try {
   foreach($name in $names){[Environment]::SetEnvironmentVariable($name,$null,'Process')}
   $env:TEST_CLOUD_CREDENTIAL_FILE=$credentialPath
-  & node (Join-Path $PSScriptRoot 'run-test.mjs') $operationPath
+  if($DedicatedScoped){ & node (Join-Path $PSScriptRoot 'run-test.mjs') $operationPath '--dedicated-scoped' }
+  else { & node (Join-Path $PSScriptRoot 'run-test.mjs') $operationPath }
   $result=$LASTEXITCODE
 } finally {
   foreach($name in $names){[Environment]::SetEnvironmentVariable($name,$prior[$name],'Process')}

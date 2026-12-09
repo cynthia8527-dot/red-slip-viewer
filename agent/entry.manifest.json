@@ -4,10 +4,11 @@
   "credential_reference_only": true,
   "text_normalization": "utf8-no-bom-lf",
   "sha256": {
-    "agent/test-client.mjs": "e564b4b0d0be065e26bf3384fe47b355d39c034b91b33d32d8f52186dd05a605",
+    "agent/test-client.mjs": "7c042815ced8b821dc523054f0483a98b1fdb29dc0f95c47447ffddbe219af53",
     "agent/test-session.mjs": "c5042f5bd9fb256ace16c7b12a2304bd038a7c04d3b1d4469dc55babdf7e04bd",
-    "agent/run-test.mjs": "8a40bd7eefa2c7e1870060a279a8a702eb4ed27dd72a59f43337860a2328b855",
-    "agent/invoke-test.ps1": "8a993fe1ea21cc049c341a2a1c833a176ecf3d21b928ad7c039ee77ac5e0bc06",
-    "agent/probe-caller.ps1": "7c59aa21c62659e3bcfbc1aac83a5b99f24433734570365e504b6ee41068d42e"
+    "agent/run-test.mjs": "a3cb7b5fae39b665cf6f62b57f6dad4368261891f1a9f63af3886560ab8be740",
+    "agent/invoke-test.ps1": "b0c4c6b4fcaeddff747e60cef0da2c11eadb8065d2d53a2efe15393c8ab79a54",
+    "agent/probe-caller.ps1": "7c59aa21c62659e3bcfbc1aac83a5b99f24433734570365e504b6ee41068d42e",
+    "agent/scoped/client.mjs": "97531d4258ab106d05e7fc3aebcf926734ad40b74985e6882c5d0b98b0223508"
   }
 }
