@@ -1,5 +1,7 @@
 # One approved hosted TEST note trial
 
+Current save status: the first real input stopped at the old ACL call before any protected login file or Auth receipt. The ordinary-user DACL-only repair has passed the same-launcher synthetic save/two-process path and a fail-before-input case; original DACL/owner unchanged. No new real prompt was opened and no real credential decrypted. See LOCAL_LOGIN.md, ACL save repair. Earlier preparation observations below are historical.
+
 Latest status: the owner has created the approved alias account. Exact Auth metadata confirms its UUID, email confirmation with no confirmation_sent_at, and no employee profile/allowlist. Grants and limits remain zero. The next step is ONE local masked save operation, followed automatically by two new Auth-login/logout processes; see LOCAL_LOGIN.md. No real password was read or prompt launched during preparation. Account creation must not be repeated. Earlier installation observations below describe their recorded time.
 
 This procedure supersedes the earlier broad scope enrollment example in PLAN.md. The 2026-12-09 owner approval permits one normal nonemployee Auth user in `zfcsuxihpakrsohvcwlr`, and only one retained synthetic vendor note change, restoration and revocation. It does not activate general vendor, price, shipment or photo writes.

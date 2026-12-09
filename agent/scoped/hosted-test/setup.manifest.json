@@ -2,11 +2,13 @@
   "project_id": "zfcsuxihpakrsohvcwlr",
   "mode": "human-one-time-setup-only",
   "sha256": {
-    "agent/scoped/hosted-test/complete-login.ps1": "09a4e890bab3d18f90d92c56759600306653c11860a93c221378f1a4fba93442",
+    "agent/scoped/hosted-test/complete-login.ps1": "31f2f8cecd65359358b148515365730e4c634bc899f6c50ea54e9c49b1437487",
     "agent/scoped/hosted-test/probe-protected-login.mjs": "f53295346594ac1bc516554dc9be97b3201dac4f302af5d19d5123d3afebcbb1",
-    "agent/scoped/hosted-test/save-login.ps1": "4ea60ed5c93f6b21439696c17b0cdc832f5a57ae6ff6451b49698c60280be6a1",
+    "agent/scoped/hosted-test/save-login.ps1": "59f32e1fb8cdec5db32651ea38142a1add465b3f326b529223341532ed48a042",
     "agent/test-session.mjs": "16789111fd8526445597fb2b8e14e7e78f0239f5430ee92414716d76aa3d70db",
     "agent/test-client.mjs": "7c042815ced8b821dc523054f0483a98b1fdb29dc0f95c47447ffddbe219af53",
-    "agent/entry.manifest.json": "1bc0732e4b572092d170fc57f3ee2873df586dc9b4f7b33c0df581544c376b88"
+    "agent/entry.manifest.json": "1bc0732e4b572092d170fc57f3ee2873df586dc9b4f7b33c0df581544c376b88",
+    "agent/scoped/hosted-test/protect-private-directory.ps1": "27ef41df8105d72096961186b911ccd449d853fc097c7e6eb8cdb55e543e76f3",
+    "agent/scoped/hosted-test/launch-once-login.cmd": "8b85c14012e879e7486af9c34377bd1002686318e01b4c84bf6878e032c8ed06"
   }
 }

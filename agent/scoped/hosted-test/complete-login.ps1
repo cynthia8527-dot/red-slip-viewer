@@ -16,9 +16,9 @@ foreach($property in $manifest.sha256.PSObject.Properties){
 }
 $file=Join-Path $root 'tests\tmp\factory-scoped-test\credentials.dpapi.json'
 if(Test-Path -LiteralPath $file){throw 'Existing protected TEST login retained; inspect before repeating setup'}
-Write-Host '麻啾 TEST：一次性安全保存登入'
-Write-Host '請在下方遮罩欄輸入剛才建立的獨立 TEST 密碼一次；不是公司管理密碼。'
-Write-Host '密碼不顯示，僅為目前 Windows 使用者加密保存；完成後自動用兩個全新程序驗登入及登出。'
+Write-Host "麻啾 TEST：一次性安全保存登入"
+Write-Host "請在下方遮罩欄輸入剛建立的獨立 TEST 密碼一次；不是公司管理密碼。"
+Write-Host "目錄保護與可寫性會先檢查；輸入不顯示，保存後自動以兩個新程序驗登入及登出。"
 & (Join-Path $PSScriptRoot 'save-login.ps1') -UserId $setup.userId -Email $setup.email -PublishableKey $setup.publishableKey
 $results=@()
 foreach($attempt in 1..2){
@@ -32,5 +32,5 @@ if($results[0].process_id -eq $results[1].process_id){throw 'Two distinct fresh 
 $receipt=@{project_id=$setup.projectId;user_id=$setup.userId;windows_user_match=$true;fresh_processes=$results;password_prompt_count=1;reboot_tested=$false;business_requests=0;grant_changes=0}
 $receiptPath=Join-Path (Split-Path $file -Parent) 'setup-receipt.json'
 [IO.File]::WriteAllText($receiptPath,($receipt | ConvertTo-Json -Depth 5),[Text.UTF8Encoding]::new($false))
-Write-Host '已保存；兩個新程序登入／登出均通過。沒有修改業務資料或權限。'
-Write-Host '可以關閉視窗，後續使用此 Windows 使用者下的加密登入參照。'
+Write-Host "已保存；兩個新程序登入／登出均通過。沒有修改業務資料或權限。"
+Write-Host "可以關閉視窗，後續使用此 Windows 使用者下的加密登入參照。"
