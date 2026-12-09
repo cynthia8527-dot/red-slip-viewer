@@ -3,7 +3,8 @@
 import {execFileSync} from 'node:child_process';
 import {appendFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
-export const BASELINE='d22ec38eacc5a9af6de32f0ab26c8b54efdaac04';
+// Attested 174/0/0 and fresh/recovery/volume/upgrade: runs 48212794194 / 48212794204.
+export const BASELINE='8439389166a2a8885f1be5685683e41e4611184d';
 export function readinessOnly(paths,ancestor){
  const exact=new Set(['.github/workflows/rebuild-platform.yml','.github/workflows/offline-tests.yml','agent/scoped/README.md','agent/VALIDATION.md','agent/WRITE_ACCEPTANCE.md']);
  return ancestor&&paths.length>0&&paths.every(p=>exact.has(p)||p.startsWith('tests/readiness/')||p.startsWith('agent/scoped/hosted-test/')||/^agent\/evidence\/readiness-[a-zA-Z0-9_.-]+$/.test(p));
