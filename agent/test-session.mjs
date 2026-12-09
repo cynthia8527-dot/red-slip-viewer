@@ -1,6 +1,13 @@
 import { readFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { assertTestConfig, TEST_PROJECT, TEST_URL } from './test-client.mjs';
+
+// Exactly one owner-approved hosted TEST alias; keep its address out of public source.
+const approvedAliasDigest='ba2a6b492151c349541768080159dc029dba4b5191cd390b003ccabe4f89ce72';
+export function isAllowedTestEmail(value) {
+ return typeof value==='string' && (/^codex-[a-z0-9-]+@example\.invalid$/i.test(value) || createHash('sha256').update(value.toLowerCase()).digest('hex')===approvedAliasDigest);
+}
 
 export async function openTestSession({credentialFile,env=process.env}={}) {
   const configuredFile=credentialFile||env.TEST_CLOUD_CREDENTIAL_FILE;
@@ -20,7 +27,7 @@ export async function openTestSession({credentialFile,env=process.env}={}) {
       const decrypt="$secret = ConvertTo-SecureString ([Console]::In.ReadToEnd()); [System.Net.NetworkCredential]::new('', $secret).Password";
       password=execFileSync('pwsh',['-NoProfile','-Command',decrypt],{input:local.encryptedPassword,encoding:'utf8',windowsHide:true}).trimEnd();
     }
-    if(!/^codex-[a-z0-9-]+@example\.invalid$/i.test(email||'')||!password)throw new Error('Existing test account credentials or a test user access token required; no request sent');
+    if(!isAllowedTestEmail(email)||!password)throw new Error('Existing test account credentials or a test user access token required; no request sent');
     const response=await fetch(`${TEST_URL}/auth/v1/token?grant_type=password`,{method:'POST',redirect:'error',signal:AbortSignal.timeout(20000),headers:{apikey:publishableKey,'Content-Type':'application/json'},body:JSON.stringify({email,password})});
     if(!String(response.headers.get('content-type')).includes('application/json'))throw new Error('Test login returned HTTP '+response.status+' with a non-JSON response');
     session=await response.json();

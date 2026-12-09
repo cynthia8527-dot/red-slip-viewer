@@ -1,6 +1,6 @@
 param(
  [Parameter(Mandatory=$true)][ValidatePattern('^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-5][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$')][string]$UserId,
- [Parameter(Mandatory=$true)][ValidatePattern('^codex-[a-z0-9-]+@example\.invalid$')][string]$Email,
+ [Parameter(Mandatory=$true)][ValidateScript({if($_ -match '^codex-[a-z0-9-]+@example\.invalid$'){return $true};$h=[Security.Cryptography.SHA256]::Create();try{$digest=[BitConverter]::ToString($h.ComputeHash([Text.UTF8Encoding]::new($false).GetBytes($_.ToLowerInvariant()))).Replace('-','').ToLowerInvariant();return $digest -eq 'ba2a6b492151c349541768080159dc029dba4b5191cd390b003ccabe4f89ce72'}finally{$h.Dispose()}})][string]$Email,
  [Parameter(Mandatory=$true)][string]$PublishableKey
 )
 [Console]::InputEncoding=[Text.UTF8Encoding]::new($false)

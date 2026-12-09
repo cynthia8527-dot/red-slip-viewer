@@ -1,0 +1,20 @@
+{
+  "checkedAt": "2026-12-09T02:22:43.804Z",
+  "approval_reference": "Sentinel_aa7a1f58ed848191be7e9ec33be816f0",
+  "approved_alias_digest": "ba2a6b492151c349541768080159dc029dba4b5191cd390b003ccabe4f89ce72",
+  "mock_login_logout_ok": true,
+  "manifest_valid": true,
+  "powershell_validation": {
+    "approved_alias_accepted": true,
+    "legacy_accepted": true,
+    "unapproved_refused": true,
+    "ast_valid": true
+  },
+  "focused_tests": {
+    "passed": 2,
+    "failed": 0
+  },
+  "real_network_requests": 0,
+  "hosted_account_created": false,
+  "hosted_entry_acceptance": false
+}
