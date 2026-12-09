@@ -1,3 +1,23 @@
+# Live TEST acceptance completed on 2026-12-09
+
+The company computer DESKTOP-TA98K94 is connected again. The earlier offline checkpoint below is historical. The fixed TEST entry and the unchanged employee pages have now been exercised against real isolated Auth, REST, Edge and private Storage. This is live TEST acceptance, separate from offline CI and separate from production activation.
+
+| Capability | Live result | Evidence |
+|---|---|---|
+| Vendor update | Existing synthetic vendor note changed through the fixed entry, visible in original vendors detail, then restored | vendor-modified-20261209.png |
+| Price replacement | 70/kg effective 12/8 preserved; 71/kg effective 12/9 shown in original calculator history; exact replay returned the same new row | price-history-20261209.png |
+| Shipment update and outgoing | Same retained shipment changed to progress and shipped; original board showed both; shipped snapshot was 3 kg x 71 = 213; original status/note restored and snapshots cleared | shipment-progress-20261209.png; shipment-shipped-20261209.png |
+| Product photo | Fixed request uploaded and linked once; same-request replay, private download and original calculator image all matched SHA256 | product-photo-20261209.png |
+| Existing intake and shipment photo | Reused the already accepted fixture; no new intake or shipment photo created | final count check: 1 shipment, 1 shipment photo link, 1 product object |
+
+Receipt: [write-acceptance-live-20261209.json](evidence/write-acceptance-live-20261209.json). All five screenshots are cropped to synthetic fixture details. Browser network counters: production requests 0, blocked unexpected requests 0. Test price history and product image are intentionally retained for review; vendor note and shipment were restored.
+
+Production writes are still disabled. The TEST identity is the existing authorized test identity, not proof of a dedicated production writer. Dedicated production Auth setup and server-enforced action scopes remain pending; do not use an admin or service key for daily access. Production business rows and staff pages were not changed. The image is the retained synthetic 1x1 PNG, not broad image-format acceptance.
+
+See [acceptance/README.md](acceptance/README.md) for the fixed entry, exact local receipts and rerun behavior. The sections below retain the earlier plan and production permission requirements.
+
+---
+
 # 直接讀寫是目標；唯讀只是第一道驗收
 
 最新方向：麻啾不開原網頁也能登記／修改廠商、商品／價格、進出貨與上傳商品照／貨件照；員工沿用同一原網頁。本人授權把寫入能力做出來，但沒有指定可改任何真實業務資料，所以所有寫入驗收只在 factory-board-test。正式讀取接通與隔離寫入補驗分開推進；正式寫入尚未開啟，唯讀不是結案。

@@ -1,0 +1,184 @@
+{
+  "project_id": "zfcsuxihpakrsohvcwlr",
+  "run_id": "f807622d-a90f-4fd7-8fab-d74b5a421bcd",
+  "vendor_id": "d31a0dc7-d0f5-47de-97ed-5960b65702d4",
+  "product_id": "b8785b5d-92a8-4d0d-8cae-fa8002e65007",
+  "shipment_id": "f620e2cc-2991-4d54-a32e-00aed66c547a",
+  "operations": {
+    "vendor-note-write": {
+      "action": "vendor.update",
+      "id": "d31a0dc7-d0f5-47de-97ed-5960b65702d4",
+      "expected_updated_at": "2026-12-08T03:32:52.962368+00:00",
+      "request_id": "9845b8ed-779b-41e1-8456-0636b4415325",
+      "data": {
+        "note": "AGENTWRITE_f807622d"
+      }
+    },
+    "vendor-note-restore": {
+      "action": "vendor.update",
+      "id": "d31a0dc7-d0f5-47de-97ed-5960b65702d4",
+      "expected_updated_at": "2026-12-09T00:09:50.686+00:00",
+      "request_id": "8a8cc96d-e5bc-473e-bf2e-6a84bb836f53",
+      "data": {
+        "note": "Synthetic test-only direct entry acceptance"
+      }
+    },
+    "price-replace": {
+      "action": "price.replace",
+      "id": "60e6d80f-41dd-4934-ae23-6292afffcdb7",
+      "expected_updated_at": "2026-12-08T03:32:53.290157+00:00",
+      "request_id": "eca4de81-3afa-4d0f-aaf4-7dcb403b31f0",
+      "data": {
+        "unit_price": 71,
+        "unit": "kg",
+        "effective_date": "2026-12-09",
+        "note": "AGENTWRITE_f807622d"
+      }
+    },
+    "shipment-progress": {
+      "action": "shipment.update",
+      "id": "f620e2cc-2991-4d54-a32e-00aed66c547a",
+      "expected_updated_at": "2026-12-08T04:23:20.687+00:00",
+      "request_id": "5d4268a8-5bfd-4e51-b875-2b76b34053c5",
+      "data": {
+        "status": "處理中",
+        "note": "AGENTWRITE_f807622d"
+      }
+    },
+    "shipment-shipped": {
+      "action": "shipment.update",
+      "id": "f620e2cc-2991-4d54-a32e-00aed66c547a",
+      "expected_updated_at": "2026-12-09T00:13:38.55+00:00",
+      "request_id": "f739d180-a15f-4388-b663-05ae10ee87a7",
+      "data": {
+        "status": "已出貨",
+        "note": "AGENTWRITE_f807622d"
+      }
+    },
+    "shipment-restore": {
+      "action": "shipment.update",
+      "id": "f620e2cc-2991-4d54-a32e-00aed66c547a",
+      "expected_updated_at": "2026-12-09T00:13:46.224+00:00",
+      "request_id": "f55c044e-935a-46f5-846c-755d517c50c4",
+      "data": {
+        "status": "未開始",
+        "note": "Synthetic test-only direct entry acceptance"
+      }
+    }
+  },
+  "created_at": "2026-12-09T00:09:41.230Z",
+  "original_vendor_note": "Synthetic test-only direct entry acceptance",
+  "original_shipment": {
+    "status": "未開始",
+    "note": "Synthetic test-only direct entry acceptance"
+  },
+  "vendor_update_confirmed": true,
+  "vendor_page_verified": true,
+  "vendor_restored": true,
+  "old_price": {
+    "id": "60e6d80f-41dd-4934-ae23-6292afffcdb7",
+    "vendor_name": "AGENTTEST_824367dc",
+    "product_id": "b8785b5d-92a8-4d0d-8cae-fa8002e65007",
+    "process_name": null,
+    "unit": "kg",
+    "unit_price": 70,
+    "effective_date": "2026-12-08",
+    "note": null,
+    "created_at": "2026-12-08T03:32:53.290157+00:00",
+    "updated_at": "2026-12-08T03:32:53.290157+00:00",
+    "minimum_charge": null,
+    "vendor_id": "d31a0dc7-d0f5-47de-97ed-5960b65702d4",
+    "end_date": null
+  },
+  "price_new_id": "04be2b6c-30ce-4e80-b476-d7b4d0f9f77e",
+  "price_replay_confirmed": true,
+  "price_page_verified": true,
+  "price_terms": {
+    "old_id": "60e6d80f-41dd-4934-ae23-6292afffcdb7",
+    "old_price": 70,
+    "old_effective_date": "2026-12-08",
+    "old_end_date": "2026-12-08",
+    "new_id": "04be2b6c-30ce-4e80-b476-d7b4d0f9f77e",
+    "new_price": 71,
+    "new_effective_date": "2026-12-09",
+    "unit": "kg"
+  },
+  "progress_update_confirmed": true,
+  "progress_page_verified": true,
+  "shipped_snapshot": {
+    "unit_price": 71,
+    "unit": "kg",
+    "weight_kg": 3,
+    "amount": 213,
+    "shipped_at": "2026-12-09T00:13:46.182+00:00"
+  },
+  "shipped_page_verified": true,
+  "shipment_restored": true,
+  "network": {
+    "deniedNetwork": 0,
+    "mainRequests": 0
+  },
+  "completed_at": "2026-12-09T00:13:59.812Z",
+  "status": "passed",
+  "source_commit": "0e517900d133ddc998f5abb626d3677dd9ffa861",
+  "acceptance_entry": "agent/invoke-test.ps1",
+  "production_write_enabled": false,
+  "production_identity_verified": false,
+  "browser_method": "Unchanged original HTML/JS/CSS on loopback, real TEST SDK/Auth/REST/Storage; no business/image mocks; original user Chrome was not controlled.",
+  "final_readonly_count_check": {
+    "checked_at": "2026-12-09T00:15:52.781Z",
+    "shipment_count": 1,
+    "shipment_photo_links": 1,
+    "product_objects": 1,
+    "price_rows": 2,
+    "vendor_note_restored": true,
+    "shipment_status_restored": true,
+    "shipment_snapshot_cleared": true
+  },
+  "limitations": [
+    "Dedicated production Auth and scoped production write permissions are not enabled.",
+    "TEST uses the existing authorized TEST identity; this does not prove least-privilege production writes.",
+    "One retained synthetic fixture and a 1x1 PNG; other file formats and real business cases are not covered.",
+    "No production business writes, browser deployment, merge, new public endpoint, or staff workflow changes."
+  ],
+  "product_photo": {
+    "project_id": "zfcsuxihpakrsohvcwlr",
+    "product_id": "b8785b5d-92a8-4d0d-8cae-fa8002e65007",
+    "request_id": "16fa5f2a-f72e-49f4-acda-8c2faa85f58b",
+    "storage_path": "products/b8785b5d-92a8-4d0d-8cae-fa8002e65007/agent-16fa5f2a-f72e-49f4-acda-8c2faa85f58b-6b1048f8a6d40bac0b2954c18fefa40c4ea7a96120fc2e54b7317c0e43c2bbec.png",
+    "sha256": "6b1048f8a6d40bac0b2954c18fefa40c4ea7a96120fc2e54b7317c0e43c2bbec",
+    "upload_link_confirmed": true,
+    "replay_confirmed": true,
+    "download_confirmed": true,
+    "original_product_page_verified": true,
+    "completed_at": "2026-12-09T00:03:59.984Z",
+    "product_page_verified_at": "2026-12-09T00:08:01.995Z",
+    "page_image_sha256": "6b1048f8a6d40bac0b2954c18fefa40c4ea7a96120fc2e54b7317c0e43c2bbec",
+    "browser_network": {
+      "deniedNetwork": 0,
+      "mainRequests": 0
+    }
+  },
+  "screenshots": [
+    {
+      "path": "agent/evidence/product-photo-20261209.png",
+      "sha256": "0c24ceb9d5a0c7d5ebf9c00427b38e65e40b0ca612e4d6d7df1283bd498d4811"
+    },
+    {
+      "path": "agent/evidence/vendor-modified-20261209.png",
+      "sha256": "ed3bcc932cc1502af21311d6f1972d368dc5448387cb59cf01c9e1d66649bcf3"
+    },
+    {
+      "path": "agent/evidence/price-history-20261209.png",
+      "sha256": "5edfb64fc82031bc940895ab2b834384596b982015428e9ed45709decf99f61b"
+    },
+    {
+      "path": "agent/evidence/shipment-progress-20261209.png",
+      "sha256": "58adaf09d623c9f4ba56f2e3226025d2eb2c1d30cec01853bf39b89bf0e09c47"
+    },
+    {
+      "path": "agent/evidence/shipment-shipped-20261209.png",
+      "sha256": "cb3d1eacddad06e005ca6f1d6a6b0c9cb9547ea1dd4ee835eaf842e139d539d7"
+    }
+  ]
+}

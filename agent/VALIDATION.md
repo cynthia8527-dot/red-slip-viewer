@@ -89,3 +89,14 @@ c84b467 的 Full Supabase rebuild CI 已成功。Offline regression tests CI 為
 最新委派要求唯讀不是結案：不開原網頁可直接修改廠商、價格、進出貨並上傳照片；正式業務不作測試。本輪原公司環境 attach strict_match 回 offline，後續清單仍 offline，沒有發 Chrome 卡或登入。test 只讀核對保留商品 reference_photo_path=null、商品物件0、原貨件照1、原備註完整；deployed product-photos v4 已有首次掛圖／同路徑 replay，不需為這個補驗部署。
 
 新增固定商品照 operation、同一入口的可續跑探針及 WRITE_ACCEPTANCE.md，未執行上傳；探針 node --check 通過，雲端非 Windows 執行在入口前拒絕，沒有要求送出。原 1×1 PNG SHA 不變。尚缺原機真 Auth 上傳／原 calculator 商品頁／物件計數，及同組合成資料的廠商修改、改價歷史、出貨快照真站核對。已通過的進貨與貨件照片不重做；私人技能與舊 SQL 卡不重試。正式寫入仍預設關閉，所需精確動作與 server scope gate 差異見 WRITE_ACCEPTANCE.md。
+
+
+## Live isolated acceptance: 2026-12-09
+
+Original company computer strict-matched and source 0e517900d133ddc998f5abb626d3677dd9ffa861 synchronized. Both existing GitHub checks passed (Full Supabase rebuild 48048257672; Offline regression 48048257775). No business-source changes were needed for the live acceptance.
+
+Fixed-entry live writes and original-page checks passed for vendor note (restored), price replacement/history/replay, progress and shipped states (same shipment, restored), and product photo upload/replay/private download/original image. Shipment snapshot was 71/kg x 3 kg = 213. Counts remained one shipment, one shipment photo link and one product object. Production request count was zero. Receipt and cropped screenshots: evidence/write-acceptance-live-20261209.json.
+
+The initial local acceptance helper stopped at a filename assertion before a price request was sent; the read filename was corrected, then resumed the saved run. A first product-page check used an ambiguous detail selector; the read-only check was corrected to the detail button. Neither required a new fixture or repeated intake/shipment-photo creation.
+
+Dedicated production identity, production scoped-write enforcement and production login/readback remain unverified. The production readonly structure alone is not activation. Do not call the TEST admin acceptance proof of least-privilege production writes.
