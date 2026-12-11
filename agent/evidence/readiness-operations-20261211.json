@@ -1,0 +1,180 @@
+{
+  "checked_at": "2026-12-11",
+  "source_commit": "ac474ab67a628d3ce1f14aedead727b01f2ae48b",
+  "ci": {
+    "operations": "https://github.com/cynthia8527-dot/red-slip-viewer/actions/runs/48778627652",
+    "source": "https://github.com/cynthia8527-dot/red-slip-viewer/actions/runs/48778627609",
+    "source_results": {
+      "passed": 14,
+      "failed": 0
+    },
+    "previous_image_ci": "https://github.com/cynthia8527-dot/red-slip-viewer/actions/runs/48226632465",
+    "old_cases_rerun": false
+  },
+  "actual": {
+    "suite": "focused minimum-scope entry and employee readback",
+    "previous_cases_rerun": false,
+    "remote_connections": 0,
+    "server_sql_sha256": "5e6848e1584ced29e9e5af0db674a28b123d708a7880371e08df385b123766ac",
+    "minimum": {
+      "cases": [
+        {
+          "scope": "vendor.create",
+          "only_one_scope": true,
+          "cross_scope_denied": true,
+          "scope_removal_replay_denied": true
+        },
+        {
+          "scope": "vendor.update",
+          "only_one_scope": true,
+          "cross_scope_denied": true,
+          "scope_removal_replay_denied": true
+        },
+        {
+          "scope": "product.create",
+          "only_one_scope": true,
+          "cross_scope_denied": true,
+          "scope_removal_replay_denied": true
+        },
+        {
+          "scope": "product.update",
+          "only_one_scope": true,
+          "cross_scope_denied": true,
+          "scope_removal_replay_denied": true
+        },
+        {
+          "scope": "price.replace",
+          "only_one_scope": true,
+          "cross_scope_denied": true,
+          "scope_removal_replay_denied": true
+        },
+        {
+          "scope": "price.create",
+          "only_one_scope": true,
+          "cross_scope_denied": true,
+          "scope_removal_replay_denied": true
+        },
+        {
+          "scope": "shipment.create",
+          "only_one_scope": true,
+          "cross_scope_denied": true,
+          "scope_removal_replay_denied": true
+        },
+        {
+          "scope": "shipment.update",
+          "only_one_scope": true,
+          "cross_scope_denied": true,
+          "scope_removal_replay_denied": true
+        },
+        {
+          "scope": "photo.product.upload",
+          "only_one_scope": true,
+          "cross_scope_denied": true,
+          "scope_removal_replay_denied": true
+        },
+        {
+          "scope": "photo.shipment.upload",
+          "only_one_scope": true,
+          "cross_scope_denied": true,
+          "scope_removal_replay_denied": true
+        }
+      ],
+      "scope_removal_replay_denials": 10,
+      "old_price_preserved": true,
+      "disabled_final": true,
+      "fixtures": {
+        "vendor_id": "b2e09fe1-73c4-46e2-ab84-c26ffc9cfd58",
+        "product_id": "61cf5791-6b6a-4002-9cc6-c918b5e951cf",
+        "shipment_id": "f2acc1f9-1a03-41f3-bb9e-5d05da740612",
+        "photos": {
+          "product": "products/61cf5791-6b6a-4002-9cc6-c918b5e951cf/agent-cb19a218-3ca1-40e2-a1c9-bf4263323bb3-76bbb937891e3fa08b97d1c75d963b9c50ee28a70a428694c0ad252b49ce0723.png",
+          "shipment": "shipments/f2acc1f9-1a03-41f3-bb9e-5d05da740612/agent-f3bf3364-96ce-4414-96e7-3a2f9088e4a3-76bbb937891e3fa08b97d1c75d963b9c50ee28a70a428694c0ad252b49ce0723.png"
+        }
+      }
+    },
+    "normal_nonemployee_auth": true,
+    "read_and_photo_read_independent": true,
+    "restarted_auth_service": {
+      "user_id": "bd3a0e6c-0b23-4f55-b178-1cc5e7f5d2d6",
+      "login_verified": true,
+      "logout_confirmed": true,
+      "new_process_id": 10353,
+      "windows_dpapi_or_os_reboot": false
+    },
+    "employee_ui": {
+      "unmodified_employee_pages": true,
+      "real_local_services": true,
+      "api_response_mocks": 0,
+      "local_bucket_alias_only": true,
+      "remote_connections": 0,
+      "ui_business_writes": 0,
+      "vendor_note_visible": true,
+      "price_unit_history_visible": true,
+      "product_photo_decoded": true,
+      "shipped_record_amount_note_visible": true,
+      "shipment_photo_decoded": true,
+      "page_source_sha256": {
+        "vendors/index.html": "0fc272b659ce7b871c7274eaa3b0dc9219292db4252a1b2b17dca116d16e7060",
+        "calculator/index.html": "8ea0b44e7fb58abda0482a94dfe8b6713042354155e1af38927620a813293ba0",
+        "board/index.html": "97b914d734ad1fe49803ccb7ede90d2797dbb599c349a8d4a7b741727d1bbfda"
+      }
+    },
+    "employee_profile_unchanged": true,
+    "completed_at": "2026-12-11T12:04:53.537Z",
+    "cleanup": "entire disposable containers and volumes removed in finally"
+  },
+  "cleanup_confirmed_in_actual_job_log": true,
+  "hosted_test_rechecked": {
+    "project": "zfcsuxihpakrsohvcwlr",
+    "user_id": "955fcdd0-40e6-4d9a-b4f6-ac5d11e9ade0",
+    "enabled": false,
+    "phase": "restored",
+    "original_note_unchanged": true,
+    "committed_requests": 2,
+    "employee_profiles": 0,
+    "employee_fingerprint": "421c11b91a3c02f66a4b20fc55e3bc1f",
+    "original_policy_fingerprint": "f685ba9e5d2a35839774e7fd226b0752",
+    "writes_this_round": 0
+  },
+  "production_metadata_only": {
+    "project": "icqdmzndjmxffnlciijs",
+    "writer_tables_absent": true,
+    "writer_functions_absent": true,
+    "writer_policy_count": 0,
+    "nonemployee_auth_users": 0,
+    "employee_count": 1,
+    "employee_fingerprint": "41a5120092062cc8f59c2b8db1fb3a70",
+    "original_policy_fingerprint": "cd5988aebf69c53667b48f2026310239",
+    "role_helper_fingerprint": "f4e02f763503af88f7db56bcb119f240",
+    "private_bucket": {
+      "id": "factory-photos",
+      "public": false,
+      "file_size_limit": 10485760
+    },
+    "writes_or_deployments": 0
+  },
+  "restart_boundary": {
+    "original_pc": "DESKTOP-TA98K94",
+    "observed_state": "offline",
+    "original_windows_restart_verified": false,
+    "original_protected_reference_moved_or_read_by_model": false,
+    "prepared_probe": "agent/scoped/hosted-test/probe-restart.ps1",
+    "synthetic_restart_boundary_tests_passed": 2,
+    "powershell_ast_passed": true,
+    "auth_container_restart_is_only_a_service_layer_analogue": true,
+    "no_company_restart_performed": true
+  },
+  "main_login_preparation": {
+    "legacy_saver_has_old_acl_path": true,
+    "do_not_run": "agent/readonly/save-login.ps1",
+    "replacement_preparation": "agent/scoped/hosted-test/prepare-main-login.ps1",
+    "reuse_existing_protected_main_reference_if_one_exists": true,
+    "new_main_auth_or_masked_input_opened": false,
+    "windows_synthetic_verification": "pending separate new job"
+  },
+  "unverified": [
+    "Original company PC normal-restart DPAPI/Auth persistence; needs same original Windows user online, no new input planned",
+    "Actual hosted TEST employee browser readback this round; new UI result is actual original page source on real disposable services",
+    "Broader hosted TEST/production enrollment and activation; no permission expansion authorized/executed"
+  ]
+}

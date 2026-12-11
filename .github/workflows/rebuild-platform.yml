@@ -9,6 +9,7 @@ jobs:
       readiness_only: ${{ steps.scope.outputs.readiness_only }}
       readiness_images_required: ${{ steps.scope.outputs.readiness_images_required }}
       readiness_operations_required: ${{ steps.scope.outputs.readiness_operations_required }}
+      main_save_required: ${{ steps.scope.outputs.main_save_required }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -105,3 +106,19 @@ jobs:
         env:
           REBUILD_CLI: ${{ runner.temp }}/rebuild-cli/node_modules/.bin/supabase
         run: node tests/readiness/operations-platform.mjs
+  readiness_main_save:
+    needs: readiness_scope
+    if: needs.readiness_scope.outputs.main_save_required == 'true'
+    runs-on: windows-2025
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24.19.0'
+          package-manager-cache: false
+      - name: Synthetic-only main DPAPI save without Auth or activation
+        shell: pwsh
+        run: ./tests/readiness/windows-main-save.ps1
