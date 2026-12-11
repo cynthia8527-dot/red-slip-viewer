@@ -44,12 +44,14 @@ test('synthetic price replacement preserves exact old/new price-date tuples and 
   let origin;const apiPaths=[];
   server=createServer(async(req,res)=>{
    try{
-    const path=new URL(req.url,'http://127.0.0.1').pathname;
+    const requestUrl=new URL(req.url,'http://127.0.0.1'),path=requestUrl.pathname;
     if(path==='/config.local.js'){res.writeHead(200,{'Content-Type':'text/javascript'});return res.end('export default '+JSON.stringify({supabaseUrl:origin,supabaseKey:'sb_publishable_synthetic',storageBucket:'factory-photos-test'}));}
     if(path.startsWith('/rest/v1/')){
      assert.equal(req.method,'GET');apiPaths.push(path);const table=path.slice('/rest/v1/'.length);
      assert.ok(['profiles','products','vendor_prices','vendors'].includes(table));
-     const data=table==='profiles'?[{role:'staff',active:true}]:await tableRows(table);
+     let data=table==='profiles'?[{role:'staff',active:true}]:await tableRows(table);
+     // Original readAllRows probes past even a short page using UUID order/cursor.
+     if(table!=='profiles'){data.sort((a,b)=>a.id.localeCompare(b.id));const cursor=requestUrl.searchParams.get('id');if(cursor?.startsWith('gt.'))data=data.filter(row=>row.id>cursor.slice(3));data=data.slice(0,Number(requestUrl.searchParams.get('limit')||500));}
      res.writeHead(200,{'Content-Type':'application/json'});return res.end(JSON.stringify(data));
     }
     assert.equal(req.method,'GET');const file=resolve(root,'.'+path);if(!file.startsWith(root+sep)){res.writeHead(403).end();return;}
@@ -65,7 +67,9 @@ test('synthetic price replacement preserves exact old/new price-date tuples and 
   await context.addInitScript(({origin,session})=>{if(location.origin===origin)localStorage.setItem('sb-127-auth-token',JSON.stringify(session));},{origin,session});
   await context.route('**/*',route=>{const url=new URL(route.request().url());if(url.hostname==='esm.sh'&&url.pathname==='/@supabase/supabase-js@2.116.0')return route.fulfill({status:200,contentType:'text/javascript',body:sdk});if(url.origin===origin)return route.continue();blocked.push(url.hostname);return route.abort();});
   const page=await context.newPage();page.setDefaultTimeout(15000);page.on('pageerror',e=>errors.push(e.message));await page.clock.setFixedTime(new Date('2026-12-11T04:00:00Z'));
-  await page.goto(origin+'/calculator/index.html');await page.locator('[data-vendor-id="'+main.vendor+'"]').click();await page.getByRole('button',{name:'詳細',exact:true}).click();
+  await page.goto(origin+'/calculator/index.html');
+  try{await page.locator('[data-vendor-id="'+main.vendor+'"]').click();}catch(error){console.log('SYNTHETIC UI DIAGNOSTIC '+JSON.stringify({vendor_status:await page.locator('#vendorStatus').innerText(),errors,blocked,api_get_paths:apiPaths}));throw error;}
+  await page.getByRole('button',{name:'詳細',exact:true}).click();
   const visible=await page.locator('.priceHistoryRow').evaluateAll(rows=>rows.map(row=>({amount:row.querySelector('.amount').textContent.trim(),range:row.querySelector('.range').textContent.trim(),state:row.querySelector('.state').textContent.trim()})));
   assert.deepEqual(visible,main.expected,'each displayed amount must match its own effective/stop dates, not another row');
   assert.equal((await page.locator('#dDate').innerText()).trim(),'2026-12-01');assert.match(await page.locator('#dPrice').innerText(),/^NT\$\s+71\s*\/\s*kg$/);
