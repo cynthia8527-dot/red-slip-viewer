@@ -7,6 +7,8 @@ jobs:
     runs-on: ubuntu-24.04
     outputs:
       readiness_only: ${{ steps.scope.outputs.readiness_only }}
+      readiness_images_required: ${{ steps.scope.outputs.readiness_images_required }}
+      readiness_operations_required: ${{ steps.scope.outputs.readiness_operations_required }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -49,7 +51,7 @@ jobs:
         run: node tests/rebuild/full-platform.mjs --${{ matrix.mode }}
   readiness_images:
     needs: readiness_scope
-    if: needs.readiness_scope.outputs.readiness_only == 'true'
+    if: needs.readiness_scope.outputs.readiness_only == 'true' && needs.readiness_scope.outputs.readiness_images_required == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
@@ -72,3 +74,34 @@ jobs:
         env:
           REBUILD_CLI: ${{ runner.temp }}/rebuild-cli/node_modules/.bin/supabase
         run: node tests/readiness/platform.mjs
+  readiness_operations:
+    needs: readiness_scope
+    if: needs.readiness_scope.outputs.readiness_only == 'true' && needs.readiness_scope.outputs.readiness_operations_required == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24.19.0'
+          package-manager-cache: false
+      - uses: pnpm/action-setup@v6
+        with:
+          version: 11.19.0
+          run_install: false
+      - run: pnpm install --frozen-lockfile
+      - name: Parse no-prompt Windows restart probe
+        shell: pwsh
+        run: |
+          $errors=$null
+          [void][System.Management.Automation.Language.Parser]::ParseFile((Join-Path $PWD 'agent/scoped/hosted-test/probe-restart.ps1'),[ref]$null,[ref]$errors)
+          if($errors.Count){throw 'Restart PowerShell syntax invalid'}
+      - name: Install official pinned Supabase CLI
+        run: npm install --prefix "$RUNNER_TEMP/rebuild-cli" --no-audit --no-fund supabase@2.118.0
+      - name: Minimum scopes, service restart and original employee pages
+        env:
+          REBUILD_CLI: ${{ runner.temp }}/rebuild-cli/node_modules/.bin/supabase
+        run: node tests/readiness/operations-platform.mjs

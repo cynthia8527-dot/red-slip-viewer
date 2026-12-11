@@ -1,0 +1,16 @@
+{
+  "project_id": "zfcsuxihpakrsohvcwlr",
+  "mode": "read-only-existing-login-after-observed-normal-restart",
+  "sha256": {
+    "agent/scoped/hosted-test/complete-login.ps1": "31f2f8cecd65359358b148515365730e4c634bc899f6c50ea54e9c49b1437487",
+    "agent/scoped/hosted-test/probe-protected-login.mjs": "f53295346594ac1bc516554dc9be97b3201dac4f302af5d19d5123d3afebcbb1",
+    "agent/scoped/hosted-test/save-login.ps1": "59f32e1fb8cdec5db32651ea38142a1add465b3f326b529223341532ed48a042",
+    "agent/test-session.mjs": "16789111fd8526445597fb2b8e14e7e78f0239f5430ee92414716d76aa3d70db",
+    "agent/test-client.mjs": "7c042815ced8b821dc523054f0483a98b1fdb29dc0f95c47447ffddbe219af53",
+    "agent/entry.manifest.json": "1bc0732e4b572092d170fc57f3ee2873df586dc9b4f7b33c0df581544c376b88",
+    "agent/scoped/hosted-test/protect-private-directory.ps1": "27ef41df8105d72096961186b911ccd449d853fc097c7e6eb8cdb55e543e76f3",
+    "agent/scoped/hosted-test/launch-once-login.cmd": "8b85c14012e879e7486af9c34377bd1002686318e01b4c84bf6878e032c8ed06",
+    "agent/scoped/hosted-test/probe-restart.ps1": "53dfc918bf8339fea490668a356c948b38f915377c4d4efef3cabd8a31b4fe0b",
+    "agent/scoped/hosted-test/probe-restart.mjs": "6be29352bf70aa63abac76e6eaacd431d45f14bcd4e0dce9d99590c5a5c36e5f"
+  }
+}
