@@ -11,7 +11,7 @@ export const OPERATIONS_BASELINE='ac474ab67a628d3ce1f14aedead727b01f2ae48b';
 export const MAIN_SAVE_BASELINE='06c4f50f6796f0adc408d82544299b3745988244'; // Windows synthetic save: run 48779715190.
 export function focusedSuites(paths,ancestor){
  const operations=new Set(['tests/readiness/minimum-operations.mjs','tests/readiness/employee-readback.mjs','tests/readiness/operations-platform.mjs','tests/readiness/fresh-local-auth.mjs']);
- const preparation=p=>p.startsWith('agent/scoped/hosted-test/')||/^agent\/evidence\/readiness-[a-zA-Z0-9_.-]+$/.test(p)||['tests/readiness/minimum-scopes.test.mjs','tests/readiness/restart.test.mjs','tests/readiness/source-scope.mjs','tests/readiness/unit.test.mjs','tests/readiness/windows-main-save.ps1','.github/workflows/rebuild-platform.yml','.github/workflows/offline-tests.yml'].includes(p);
+ const preparation=p=>p.startsWith('agent/scoped/hosted-test/')||/^agent\/evidence\/readiness-[a-zA-Z0-9_.-]+$/.test(p)||['tests/readiness/minimum-scopes.test.mjs','tests/readiness/price-periods.test.mjs','tests/readiness/restart.test.mjs','tests/readiness/source-scope.mjs','tests/readiness/unit.test.mjs','tests/readiness/windows-main-save.ps1','.github/workflows/rebuild-platform.yml','.github/workflows/offline-tests.yml'].includes(p);
  return {operations:!ancestor||paths.some(p=>operations.has(p)),images:!ancestor||paths.some(p=>!operations.has(p)&&!preparation(p))};
 }
 export function readinessOnly(paths,ancestor){
