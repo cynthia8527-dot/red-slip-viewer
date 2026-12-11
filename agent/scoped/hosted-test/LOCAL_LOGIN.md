@@ -1,5 +1,7 @@
 # One-time local login: completed
 
+Latest supplement (2026-12-11): real disposable minimum-scope operations, unchanged employee-page readback and Auth-container restart passed; Windows synthetic main-login save passed. Hosted permissions remain unchanged/disabled and the company PC is offline. See [NEXT_STEPS.md](NEXT_STEPS.md) and [actual evidence](../../evidence/readiness-operations-20261211.json). This does not claim original Windows reboot acceptance or production activation.
+
 The owner completed one masked input on the original company PC and Windows user. The repaired, fixed launcher saved the dedicated TEST reference using original-user DPAPI. Real hosted Auth login and logout succeeded in two distinct new processes (36724 and 32088), with the exact verified nonemployee UUID. The password was not supplied in chat, displayed, copied from Chrome or transferred. No further human input is needed for the completed trial.
 
 The private reference remains in tests/tmp/factory-scoped-test/credentials.dpapi.json on its original machine. Do not read/print its contents, overwrite it, move it or rerun signup/setup. Normal authorized entry code can reuse it in place. The private setup-receipt.json contains only identity, process IDs and booleans. The existing signup.pending.dpapi.json from the rejected invalid-domain attempt is not this password and must not be promoted.

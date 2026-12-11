@@ -1,5 +1,7 @@
 # Hosted TEST readiness handoff
 
+Latest supplement (2026-12-11): real disposable minimum-scope operations, unchanged employee-page readback and Auth-container restart passed; Windows synthetic main-login save passed. Hosted permissions remain unchanged/disabled and the company PC is offline. See [NEXT_STEPS.md](NEXT_STEPS.md) and [actual evidence](../../evidence/readiness-operations-20261211.json). This does not claim original Windows reboot acceptance or production activation.
+
 The one approved hosted TEST note trial is complete on the original company PC. [Actual evidence](../../evidence/readiness-hosted-note-trial-20261209.json), [exact results and safeguards](NOTE_TRIAL.md), and [one-time login reuse](LOCAL_LOGIN.md) are the current source of truth. Earlier preparation receipts remain historical evidence. Do not recreate the account, ask for the password again or repeat accepted intake/photo cases.
 
 | Target | Verified state | Remaining work |

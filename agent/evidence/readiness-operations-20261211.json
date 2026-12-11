@@ -170,11 +170,33 @@
     "replacement_preparation": "agent/scoped/hosted-test/prepare-main-login.ps1",
     "reuse_existing_protected_main_reference_if_one_exists": true,
     "new_main_auth_or_masked_input_opened": false,
-    "windows_synthetic_verification": "pending separate new job"
+    "windows_synthetic_verification": "passed",
+    "source_commit": "06c4f50f6796f0adc408d82544299b3745988244",
+    "ci": "https://github.com/cynthia8527-dot/red-slip-viewer/actions/runs/48779715190",
+    "receipt": {
+      "synthetic_only": true,
+      "real_windows_dpapi": true,
+      "atomic_save": true,
+      "existing_reference_refused": true,
+      "dacl_unchanged": true,
+      "activation_created": false,
+      "auth_requests": 0,
+      "real_credentials_read": 0,
+      "administrator_token": true
+    },
+    "original_machine_new_main_masked_prompt_tested": false,
+    "ordinary_user_dacl_helper_prior_evidence": "agent/evidence/readiness-acl-launcher-20261209.json"
   },
   "unverified": [
     "Original company PC normal-restart DPAPI/Auth persistence; needs same original Windows user online, no new input planned",
     "Actual hosted TEST employee browser readback this round; new UI result is actual original page source on real disposable services",
     "Broader hosted TEST/production enrollment and activation; no permission expansion authorized/executed"
-  ]
+  ],
+  "execution_path": "Normal dedicated Auth and the existing shared scoped executor on disposable loopback services; no production fixed invoker or company credential used this round",
+  "new_attempt_history": {
+    "first_new_platform_run": "https://github.com/cynthia8527-dot/red-slip-viewer/actions/runs/48777827790",
+    "initial_blocker": "Disposable renamed TEST bucket did not match unchanged canonical employee policy; changed only local fixture/config forwarding, no employee permission change",
+    "corrected_run": "https://github.com/cynthia8527-dot/red-slip-viewer/actions/runs/48778627652",
+    "cleanup_confirmed_both_runs": true
+  }
 }

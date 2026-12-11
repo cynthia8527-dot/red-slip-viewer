@@ -8,7 +8,7 @@ export const BASELINE='8439389166a2a8885f1be5685683e41e4611184d';
 export const IMAGE_BASELINE='4e9f726179d94a281f3d073408ac538b56e7acbd';
 // Real minimum-scope/employee UI/Auth restart proof: run 48778627652.
 export const OPERATIONS_BASELINE='ac474ab67a628d3ce1f14aedead727b01f2ae48b';
-export const MAIN_SAVE_BASELINE=''; // Filled only after the real Windows synthetic save job passes.
+export const MAIN_SAVE_BASELINE='06c4f50f6796f0adc408d82544299b3745988244'; // Windows synthetic save: run 48779715190.
 export function focusedSuites(paths,ancestor){
  const operations=new Set(['tests/readiness/minimum-operations.mjs','tests/readiness/employee-readback.mjs','tests/readiness/operations-platform.mjs','tests/readiness/fresh-local-auth.mjs']);
  const preparation=p=>p.startsWith('agent/scoped/hosted-test/')||/^agent\/evidence\/readiness-[a-zA-Z0-9_.-]+$/.test(p)||['tests/readiness/minimum-scopes.test.mjs','tests/readiness/restart.test.mjs','tests/readiness/source-scope.mjs','tests/readiness/unit.test.mjs','tests/readiness/windows-main-save.ps1','.github/workflows/rebuild-platform.yml','.github/workflows/offline-tests.yml'].includes(p);
