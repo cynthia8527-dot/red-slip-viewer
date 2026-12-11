@@ -9,7 +9,24 @@ permissions:
   contents: read
 
 jobs:
+  readiness_scope:
+    runs-on: ubuntu-24.04
+    outputs:
+      readiness_only: ${{ steps.scope.outputs.readiness_only }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24.19.0'
+          package-manager-cache: false
+      - id: scope
+        run: node tests/readiness/source-scope.mjs
   test:
+    needs: readiness_scope
+    if: needs.readiness_scope.outputs.readiness_only != 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -40,3 +57,23 @@ jobs:
           docker pull postgrest/postgrest:v14.17@sha256:c9dc201e555f5d8e37e7f39cdd4df0229774996e213bfd7de8d10ac609030f2c
           node tests/weekend-real-platform.mjs
           node tests/longevity/native-import.mjs
+  readiness_source_checks:
+    needs: readiness_scope
+    if: needs.readiness_scope.outputs.readiness_only == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24.19.0'
+          package-manager-cache: false
+      - uses: pnpm/action-setup@v6
+        with:
+          version: 11.19.0
+          run_install: false
+      - run: pnpm install --frozen-lockfile
+      - run: node --test tests/readiness/*.test.mjs

@@ -1,0 +1,20 @@
+import assert from 'node:assert/strict';
+import {execFileSync,spawnSync} from 'node:child_process';
+import {mkdir,mkdtemp,writeFile,readFile} from 'node:fs/promises';
+import {resolve} from 'node:path';
+import {randomUUID} from 'node:crypto';
+if(process.platform!=='win32')throw Error('Run this original-Windows DPAPI preflight on Windows');
+const expectedWindowsUser=process.argv[2];if(!expectedWindowsUser||execFileSync('whoami',{encoding:'utf8'}).trim().toLowerCase()!==expectedWindowsUser.toLowerCase())throw Error('Explicit original Windows user required');
+const root=resolve('tests/tmp/scoped-readiness');await mkdir(root,{recursive:true});const temp=await mkdtemp(resolve(root,'synthetic-dpapi-'));
+const marker='NON_CREDENTIAL_SYNTHETIC_MARKER_'+randomUUID(),id=randomUUID();
+const encrypted=execFileSync('pwsh',['-NoProfile','-Command',"$s=ConvertTo-SecureString ([Console]::In.ReadToEnd()) -AsPlainText -Force;ConvertFrom-SecureString $s"],{input:marker,encoding:'utf8',windowsHide:true}).trim();
+const credentialFile=resolve(temp,'synthetic.dpapi.json');
+await writeFile(credentialFile,JSON.stringify({projectId:'zfcsuxihpakrsohvcwlr',email:'codex-synthetic@example.invalid',publishableKey:'sb_publishable_synthetic',userId:id,encryptedPassword:encrypted}));
+const preload=resolve(temp,'deny-real-network.cjs');
+await writeFile(preload,`const fs=require('fs');let token=0,logout=0;globalThis.fetch=async(url,opts)=>{if(url==='https://zfcsuxihpakrsohvcwlr.supabase.co/auth/v1/token?grant_type=password'){if(opts.method!=='POST'||JSON.parse(opts.body).password!==${JSON.stringify(marker)})throw Error('Synthetic marker did not decrypt');token++;return new Response(JSON.stringify({access_token:'SYNTHETIC_ONLY_TOKEN',user:{id:${JSON.stringify(id)},email:'codex-synthetic@example.invalid'}}),{status:200,headers:{'content-type':'application/json'}})}if(url==='https://zfcsuxihpakrsohvcwlr.supabase.co/auth/v1/logout?scope=local'){logout++;return new Response('{}',{status:200,headers:{'content-type':'application/json'}})}throw Error('Real network forbidden in synthetic preflight');};process.on('exit',()=>fs.writeFileSync(process.env.SYNTHETIC_TRACE_FILE,JSON.stringify({token,logout,real_network:0})));`);
+const receipts=[];
+for(let i=0;i<2;i++){const trace=resolve(temp,'trace-'+i+'.json');const child=spawnSync(process.execPath,['--require',preload,'agent/scoped/hosted-test/probe-protected-login.mjs',credentialFile,id],{encoding:'utf8',windowsHide:true,env:{...process.env,SYNTHETIC_TRACE_FILE:trace},timeout:30000});assert.equal(child.status,0);for(const value of [marker,encrypted,'SYNTHETIC_ONLY_TOKEN'])assert.ok(!(child.stdout+child.stderr).includes(value));const r=JSON.parse(child.stdout);assert.equal(r.user_id,id);assert.equal(r.login_verified,true);assert.equal(r.logout_confirmed,true);assert.deepEqual(JSON.parse(await readFile(trace,'utf8')),{token:1,logout:1,real_network:0});receipts.push(r);}
+assert.notEqual(receipts[0].process_id,receipts[1].process_id);
+const mismatchTrace=resolve(temp,'mismatch.json');const mismatch=spawnSync(process.execPath,['--require',preload,'agent/scoped/hosted-test/probe-protected-login.mjs',credentialFile,randomUUID()],{encoding:'utf8',windowsHide:true,env:{...process.env,SYNTHETIC_TRACE_FILE:mismatchTrace},timeout:30000});assert.equal(mismatch.status,1);assert.deepEqual(JSON.parse(await readFile(mismatchTrace,'utf8')),{token:1,logout:1,real_network:0});for(const value of [marker,encrypted,'SYNTHETIC_ONLY_TOKEN'])assert.ok(!(mismatch.stdout+mismatch.stderr).includes(value));
+const receipt={checked_at:new Date().toISOString(),original_windows_user:true,fixture:'noncredential synthetic marker only',real_dpapi:true,fresh_successful_processes:2,distinct_processes:true,mocked_auth_login_logout_each:1,mismatched_uuid_denied_and_logged_out:true,no_marker_ciphertext_or_token_in_output:true,real_auth_requests:0,real_credential_files_read:0,grant_changes:0,business_writes:0,reboot_tested:false,hosted_dedicated_login_verified:false};
+await writeFile('agent/evidence/readiness-local-login-20261209.json',JSON.stringify(receipt,null,2)+'\n');console.log(JSON.stringify(receipt));

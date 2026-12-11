@@ -1,0 +1,11 @@
+{
+  "mode": "dedicated-scoped",
+  "project_id": "icqdmzndjmxffnlciijs",
+  "sha256": {
+    "agent/test-client.mjs": "7c042815ced8b821dc523054f0483a98b1fdb29dc0f95c47447ffddbe219af53",
+    "agent/scoped/client.mjs": "97531d4258ab106d05e7fc3aebcf926734ad40b74985e6882c5d0b98b0223508",
+    "agent/scoped/session.mjs": "4595654f3f86d3b5f27fb9a00ed49d1413986775f1af750e8ae4a6d04a2bec88",
+    "agent/scoped/run.mjs": "22abbbcbbbaff08043c7552cb1b25b6e4823f95e1695e9f680a9085133a68dac",
+    "agent/scoped/invoke.ps1": "4d6f03fdc19f525c265eff3c31d6b3a53767bcbf67608dad78cfeff3acb6fa9f"
+  }
+}

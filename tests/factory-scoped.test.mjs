@@ -1,0 +1,104 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {randomUUID} from 'node:crypto';
+import {rebuild} from './rebuild/replay.mjs';
+const access=await readFile(new URL('../agent/scoped/access.sql',import.meta.url),'utf8');
+const scopes=['read','photo.read','vendor.create','vendor.update','product.create','product.update','price.create','price.replace','shipment.create','shipment.update','photo.product.upload','photo.shipment.upload'];
+test('dedicated scoped transactions enforce server grants, atomic CAS, rollback, photo staging and revocation',async()=>{
+ const db=await rebuild(),user=randomUUID(),other=randomUUID(),staff=randomUUID();
+ const asUser=async(statement,args=[],who=user)=>{await db.exec('begin; set local role authenticated');await db.query("select set_config('request.jwt.claim.sub',$1,true)",[who]);try{const r=await db.query(statement,args);await db.exec('commit');return r;}catch(e){await db.exec('rollback');throw e;}};
+ const call=async op=>(await asUser('select public.factory_agent_execute($1::jsonb) r',[JSON.stringify(op)])).rows[0].r;
+ const op=(action,data,extra={})=>({action,data,request_id:randomUUID(),...extra});
+ try{
+  await db.exec(access);
+  for(const id of [user,other,staff])await db.query('insert into auth.users(id,email)values($1,$2)',[id,id+'@example.invalid']);
+  await db.query("insert into public.profiles(user_id,email,role,active)values($1,'staff@example.invalid','staff',true)",[staff]);
+  await assert.rejects(db.query("insert into private.factory_agent_access values($1,true,$2,'isolated-only')",[staff,scopes]),e=>e.code==='23514');
+  await db.query("insert into private.factory_agent_access values($1,true,$2,'isolated-only')",[user,scopes]);
+  await assert.rejects(asUser('insert into private.factory_agent_access values($1,true,$2,$3)',[other,scopes,'forbidden']),e=>e.code==='42501');
+  await assert.rejects(db.query("insert into public.profiles(user_id,email,role,active)values($1,'agent@example.invalid','admin',true)",[user]),e=>e.code==='23514');
+  const vc=op('vendor.create',{short_name:'SCOPED_SYNTHETIC',note:'original'}),v=(await call(vc)).record;
+  assert.equal((await call(vc)).replayed,true);
+  await assert.rejects(call({...vc,data:{short_name:'changed'}}),e=>e.code==='22023');
+  await assert.rejects(asUser("update public.vendors set note='forbidden' where id=$1 returning id",[v.id]).then(r=>{assert.equal(r.rows.length,0);throw Object.assign(Error(),{code:'raw-denied'});}),e=>e.code==='raw-denied');
+  await assert.rejects(asUser("insert into public.vendors(short_name)values('forbidden')"),e=>e.code==='42501');
+  const yesterday=new Date(Date.now()-86400000).toISOString().slice(0,10),today=new Date().toISOString().slice(0,10);
+  const pc=op('product.create',{name:'SCOPED_PRODUCT',vendor_id:v.id,unit_price:70,unit:'kg',effective_date:yesterday});
+  const product=await call(pc);assert.ok(product.product.id&&product.price.id);
+  const editProduct=await call(op('product.update',{material:'SCOPED_EDIT'},{id:product.product.id,expected_updated_at:product.product.updated_at}));assert.equal(editProduct.record.material,'SCOPED_EDIT');
+  await assert.rejects(call(op('product.update',{material:'stale'},{id:product.product.id,expected_updated_at:product.product.updated_at})),e=>e.code==='40001');
+  const count=async t=>Number((await db.query('select count(*) n from public.'+t)).rows[0].n);
+  const productsBefore=await count('products');await assert.rejects(call(op('product.create',{...pc.data,vendor_id:randomUUID()})));assert.equal(await count('products'),productsBefore,'product plus initial price rollback together');
+  await assert.rejects(call(op('product.create',{...pc.data,unit:'   '})),e=>e.code==='22023');
+  const updated=await call(op('vendor.update',{note:'new'},{id:v.id,expected_updated_at:v.updated_at}));
+  await assert.rejects(call(op('vendor.update',{note:'stale'},{id:v.id,expected_updated_at:v.updated_at})),e=>e.code==='40001');
+  assert.equal((await db.query('select note from public.vendors where id=$1',[v.id])).rows[0].note,'new');
+  const replace=op('price.replace',{unit_price:71,effective_date:today},{id:product.price.id,expected_updated_at:product.price.updated_at});
+  await db.exec("alter table public.vendor_prices add constraint injected_failure check(note is distinct from 'FAIL_AFTER_CLOSE')");
+  await assert.rejects(call({...replace,request_id:randomUUID(),data:{...replace.data,note:'FAIL_AFTER_CLOSE'}}),e=>e.code==='23514');
+  assert.equal((await db.query('select end_date from public.vendor_prices where id=$1',[product.price.id])).rows[0].end_date,null,'failed new price restores old period');
+  const newer=await call(replace);assert.equal((await call(replace)).record.id,newer.record.id);assert.equal(await count('vendor_prices'),2);
+  const shipment=(await call(op('shipment.create',{vendor_id:v.id,product_id:product.product.id,weight_kg:3,intake_group_label:'ONE',received_date:today}))).shipment;
+  const groups=await count('intake_groups');
+  await assert.rejects(call(op('shipment.update',{status:'INVALID',intake_group_label:'ROLLBACK'},{id:shipment.id,expected_updated_at:shipment.updated_at})));
+  assert.equal(await count('intake_groups'),groups,'group creation is rolled back with invalid shipment update');
+  const shipOp=op('shipment.update',{status:'已出貨'},{id:shipment.id,expected_updated_at:shipment.updated_at});
+  const shipped=(await call(shipOp)).shipment;assert.equal(Number(shipped.calculated_amount_snapshot),213);
+  await assert.rejects(call(op('shipment.update',{note:'lost update'},{id:shipment.id,expected_updated_at:shipment.updated_at})),e=>e.code==='40001');
+  for(const kind of ['product','shipment']){
+   const id=kind==='product'?product.product.id:shipment.id;
+   const prepare={action:'photo.prepare',kind,id,request_id:randomUUID(),sha256:'a'.repeat(64),content_type:'image/png',...(kind==='product'?{previous_storage_path:null}:{})};
+   const staged=await call(prepare);assert.equal((await call(prepare)).storage_path,staged.storage_path);
+   await assert.rejects(call({...prepare,action:'photo.upload'}),e=>e.code==='22023');
+   await asUser('insert into storage.objects(bucket_id,name)values($1,$2)',['factory-photos',staged.storage_path]);
+   const linked=await call({...prepare,action:'photo.upload'});assert.equal((await call({...prepare,action:'photo.upload'})).replayed,true);
+   await assert.rejects(asUser('select public.factory_agent_cancel_photo($1)',[prepare.request_id]),e=>e.code==='22023');
+   assert.ok(linked.storage_path);
+  }
+  await db.query('update private.factory_agent_access set scopes=$2 where user_id=$1',[user,['read','photo.read']]);
+  await assert.rejects(call(vc),e=>e.code==='42501','even an old successful mutation replay is denied after scope removal');
+  await db.query('update private.factory_agent_access set scopes=$2 where user_id=$1',[user,scopes]);
+  const retiredProduct={action:'photo.prepare',kind:'product',id:product.product.id,request_id:randomUUID(),sha256:'c'.repeat(64),content_type:'image/png',previous_storage_path:(await db.query('select reference_photo_path from public.products where id=$1',[product.product.id])).rows[0].reference_photo_path};
+  const productStage=await call(retiredProduct);await asUser('select public.factory_agent_cancel_photo($1)',[retiredProduct.request_id]);
+  await assert.rejects(db.query('update public.products set reference_photo_path=$2 where id=$1',[product.product.id,productStage.storage_path]),e=>e.code==='22023','legacy product linker cannot resurrect a retired stage');
+  const pending={action:'photo.prepare',kind:'shipment',id:shipment.id,request_id:randomUUID(),sha256:'b'.repeat(64),content_type:'image/png'};
+  const staged=await call(pending);await asUser('insert into storage.objects(bucket_id,name)values($1,$2)',['factory-photos',staged.storage_path]);
+  await db.query('update private.factory_agent_access set enabled=false where user_id=$1',[user]);
+  await assert.rejects(call({...pending,action:'photo.upload'}),e=>e.code==='42501');
+  await assert.rejects(call(vc),e=>e.code==='42501');
+  for(const action of ['vendor.create','vendor.update','product.create','product.update','price.create','price.replace','shipment.create','shipment.update'])await assert.rejects(call(op(action,{})),e=>e.code==='42501',action+' denied after revoke');
+  await assert.rejects(asUser('insert into storage.objects(bucket_id,name)values($1,$2)',['factory-photos','products/forbidden.png']),e=>e.code==='42501');
+  const cancelled=(await asUser('select public.factory_agent_cancel_photo($1) r',[pending.request_id])).rows[0].r;assert.equal(cancelled.retired,true);
+  await assert.rejects(db.query('insert into public.shipment_photos(shipment_id,storage_path)values($1,$2)',[shipment.id,staged.storage_path]),e=>e.code==='22023','legacy linker cannot resurrect a retired stage');
+  assert.equal((await asUser('delete from storage.objects where name=$1 returning id',[staged.storage_path])).rows.length,1,'revoked user can only clean owned retired unlinked stage');
+  assert.equal(await count('shipments'),1);assert.equal(await count('shipment_photos'),1);assert.equal(await count('vendor_prices'),2);
+  await db.query('update private.factory_agent_access set enabled=true where user_id=$1',[user]);
+  const secondVendor=(await call(op('vendor.create',{short_name:'SCOPED_SECOND_VENDOR'}))).record;
+  const initial=op('price.create',{vendor_id:secondVendor.id,product_id:product.product.id,unit_price:80,unit:'kg',effective_date:today});
+  const createdPrice=await call(initial);assert.equal(Number(createdPrice.record.unit_price),80);assert.equal((await call(initial)).record.id,createdPrice.record.id);
+  await assert.rejects(call({...initial,request_id:randomUUID()}),e=>e.code==='22023','overlapping initial price rejected');
+  await db.query('update private.factory_agent_access set enabled=false where user_id=$1',[user]);
+ }finally{await db.close()}
+});
+
+import {openScopedSession} from '../agent/scoped/session.mjs';
+import {mkdtemp,writeFile,rm} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {MAIN_PROJECT,MAIN_URL} from '../agent/test-client.mjs';
+test('prepared production scoped login is disabled by default, identity-bound and never accepts secret keys',async()=>{
+ const dir=await mkdtemp(join(tmpdir(),'scoped-login-')),file=join(dir,'credential.json'),user=randomUUID();let calls=0,logout=0,loginId=user;
+ const activation={enabled:true,identity_mode:'dedicated-scoped',project_id:MAIN_PROJECT,expected_user_id:user,authorization_reference:'isolated mock only',allowed_actions:['read','vendor.update']};
+ const local={projectId:MAIN_PROJECT,userId:user,email:'scoped@example.invalid',publishableKey:'sb_publishable_synthetic',encryptedPassword:'synthetic-encrypted'};
+ const fetchImpl=async(url,options)=>{calls++;assert.ok(url.startsWith(MAIN_URL+'/auth/v1/'));assert.equal(options.redirect,'error');if(url.includes('/logout')){logout++;return new Response(null,{status:204})}return new Response(JSON.stringify({access_token:'synthetic-user-token',user:{id:loginId,email:local.email}}),{status:200})};
+ try{
+  await writeFile(file,JSON.stringify(local));
+  await assert.rejects(openScopedSession({credentialFile:file,activation:{...activation,enabled:false},fetchImpl}),/disabled/);assert.equal(calls,0);
+  await assert.rejects(openScopedSession({credentialFile:file,activation:{...activation,identity_mode:'dedicated-readonly'},fetchImpl}),/disabled/);assert.equal(calls,0);
+  await assert.rejects(openScopedSession({credentialFile:file,activation,fetchImpl,decryptPassword:()=>{throw Error('SECRET_MARKER')}}),e=>!e.message.includes('SECRET_MARKER'));assert.equal(calls,0);
+  await writeFile(file,JSON.stringify({...local,publishableKey:'sb_secret_FORBIDDEN'}));await assert.rejects(openScopedSession({credentialFile:file,activation,fetchImpl,decryptPassword:()=>''}),/Publishable/);assert.equal(calls,0);
+  await writeFile(file,JSON.stringify(local));loginId=randomUUID();await assert.rejects(openScopedSession({credentialFile:file,activation,fetchImpl,decryptPassword:()=> 'synthetic'}),/different identity/);assert.equal(logout,1);
+  loginId=user;const session=await openScopedSession({credentialFile:file,activation,fetchImpl,decryptPassword:()=> 'synthetic'});await session.close();assert.equal(logout,2);
+ }finally{await rm(dir,{recursive:true,force:true})}
+});

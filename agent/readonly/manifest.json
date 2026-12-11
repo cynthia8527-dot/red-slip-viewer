@@ -1,0 +1,12 @@
+{
+  "mode": "dedicated-readonly",
+  "project_id": "icqdmzndjmxffnlciijs",
+  "sha256": {
+    "agent/test-client.mjs": "7c042815ced8b821dc523054f0483a98b1fdb29dc0f95c47447ffddbe219af53",
+    "agent/readonly/session.mjs": "83e86b3aae4f391a50898d58c87e1e9d4bf64fb51c8b77b04f49783f81ff27b6",
+    "agent/readonly/run.mjs": "0578847bd8582b1a4ad20cc987f587814080c825071ce854e58d1821dd40a820",
+    "agent/readonly/invoke.ps1": "7fee01601a627cb11815e9a1c84fd2d65d1dafdc1b1b366a4711f3ba46a16b7c",
+    "agent/readonly/save-login.ps1": "e9611984536174849c7155b5038f0522e44ef3225e1a1f8369186654bc5d19fa",
+    "agent/scoped/client.mjs": "97531d4258ab106d05e7fc3aebcf926734ad40b74985e6882c5d0b98b0223508"
+  }
+}

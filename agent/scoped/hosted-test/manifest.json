@@ -1,0 +1,8 @@
+{
+  "target_project": "zfcsuxihpakrsohvcwlr",
+  "bucket": "factory-photos-test",
+  "source_sha256": "5e6848e1584ced29e9e5af0db674a28b123d708a7880371e08df385b123766ac",
+  "test_sql_sha256": "583813258b40b2a3ca713370b6777ff76cbdcedcb2f243d6923d5527995258dc",
+  "enrollment_included": false,
+  "executed_on_hosted_test": false
+}
