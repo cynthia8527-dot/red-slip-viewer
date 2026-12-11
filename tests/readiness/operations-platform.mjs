@@ -4,7 +4,7 @@ import {spawnSync,spawn} from 'node:child_process';
 import {mkdtempSync,readFileSync,rmSync,mkdirSync,writeFileSync,existsSync,cpSync} from 'node:fs';
 import {tmpdir} from 'node:os';import {join,resolve} from 'node:path';import {randomUUID,createHash} from 'node:crypto';import assert from 'node:assert/strict';
 import {chromium} from 'playwright-core';import {manifest,verifyManifest} from '../rebuild/replay.mjs';import {createScopedExecutor} from '../../agent/scoped/client.mjs';import {ApiError} from '../../agent/test-client.mjs';
-import {prepareHostedTest} from '../../agent/scoped/hosted-test/prepare.mjs';import {minimumOperations} from './minimum-operations.mjs';import {employeeReadback} from './employee-readback.mjs';
+import {minimumOperations} from './minimum-operations.mjs';import {employeeReadback} from './employee-readback.mjs';
 const cli=process.env.REBUILD_CLI;assert.ok(cli,'Pinned Supabase CLI required');const work=mkdtempSync(join(tmpdir(),'factory-operations-readiness-'));let container,browser,edge;
 const read=p=>readFileSync(new URL('../../'+p,import.meta.url),'utf8');
 const clean=s=>String(s).replace(/eyJ[A-Za-z0-9_.-]+/g,'[REDACTED]').replace(/(?:sb_secret_|sb_publishable_)[A-Za-z0-9_-]+/g,'[REDACTED]').replace(/postgres(?:ql)?:\/\/[^\s]+/g,'[REDACTED]');
@@ -15,8 +15,7 @@ try{
  verifyManifest();assert.equal(supa('--version').trim(),'2.118.0');supa('init');const id=readFileSync(join(work,'supabase/config.toml'),'utf8').match(/^project_id = "([a-zA-Z0-9_-]+)"/m)?.[1];assert.ok(id?.startsWith('factory-operations-readiness-'));container='supabase_db_'+id;
  assert.equal(run('docker',['ps','-aq','--filter','name=^/'+container+'$']).trim(),'');supa('start');assert.equal(sql("select count(*) from pg_tables where schemaname='public'").trim(),'0');
  for(const e of manifest.migrations)sql(read('database/rebuild/'+e.file));
- sql("update storage.buckets set id='factory-photos-test',name='factory-photos-test' where id='factory-photos';");sql(read('tests/cloud/test_project_guard.sql'));
- const prepared=await prepareHostedTest(),saved=JSON.parse(read('agent/scoped/hosted-test/manifest.json'));assert.equal(prepared.sql,read('agent/scoped/hosted-test/access.test.sql'));assert.deepEqual(prepared.manifest,saved);sql(prepared.sql);sql("notify pgrst,'reload schema'");report.test_sql_sha256=saved.test_sql_sha256;
+ const serverSource=read('agent/scoped/access.sql');report.server_sql_sha256=createHash('sha256').update(serverSource).digest('hex');assert.equal(report.server_sql_sha256,'5e6848e1584ced29e9e5af0db674a28b123d708a7880371e08df385b123766ac');sql(serverSource);sql("notify pgrst,'reload schema'");
  const status=JSON.parse(supa('status','-o','json')),base=new URL(status.API_URL);assert.equal(base.protocol,'http:');assert.ok(['127.0.0.1','localhost'].includes(base.hostname));
  const api=async(path,{token=status.SERVICE_ROLE_KEY,method='GET',body,bytes,headers={},ok=true}={})=>{const r=await fetch(new URL(path,base),{method,headers:{apikey:status.ANON_KEY,Authorization:'Bearer '+token,'Content-Type':bytes?'image/png':'application/json',...headers},body:bytes||(body===undefined?undefined:JSON.stringify(body)),redirect:'error',signal:AbortSignal.timeout(30000)});if(ok&&!r.ok)throw Error(method+' '+path.split('?')[0]+' HTTP '+r.status);return r;};
  const email='minimum-'+randomUUID()+'@example.invalid',password=randomUUID()+randomUUID();
@@ -25,14 +24,14 @@ try{
  const login=await(await api('/auth/v1/token?grant_type=password',{method:'POST',token:status.ANON_KEY,body:{email,password}})).json();const token=login.access_token;assert.ok(token);
  const request=async(path,{method='GET',body,headers={},binary=false}={})=>{const r=await api(path,{token,method,headers,ok:false,...(body===undefined?{}:binary?{bytes:body}:{body})});const data=binary&&method==='GET'&&r.ok?new Uint8Array(await r.arrayBuffer()):await r.json().catch(()=>null);if(!r.ok)throw new ApiError(r.status,data);return data;};
  for(let n=0;;n++){try{await request('/rest/v1/rpc/factory_agent_status',{method:'POST',body:{}});break}catch(e){if(n===30||e.data?.code!=='PGRST202')throw e;await new Promise(r=>setTimeout(r,100));}}
- report.minimum=await minimumOperations({sql,uid,entry:createScopedExecutor(request,'factory-photos-test'),image:readFileSync(new URL('../../agent/evidence/scoped-normal-640x480.png',import.meta.url))});
+ report.minimum=await minimumOperations({sql,uid,entry:createScopedExecutor(request,'factory-photos'),image:readFileSync(new URL('../../agent/evidence/scoped-normal-640x480.png',import.meta.url))});
  assert.equal(sql(`select count(*) from public.profiles where user_id='${uid}'`).trim(),'0');report.normal_nonemployee_auth=true;
  sql(`update private.factory_agent_access set enabled=true,scopes=ARRAY['read'] where user_id='${uid}'`);
  assert.equal((await request('/rest/v1/vendors?id=eq.'+report.minimum.fixtures.vendor_id)).length,1);
  const imagePath=report.minimum.fixtures.photos.product;
- await assert.rejects(request('/storage/v1/object/authenticated/factory-photos-test/'+imagePath,{binary:true}));
+ await assert.rejects(request('/storage/v1/object/authenticated/factory-photos/'+imagePath,{binary:true}));
  sql(`update private.factory_agent_access set scopes=ARRAY['photo.read'] where user_id='${uid}'`);
- assert.deepEqual(await request('/rest/v1/vendors'),[]);assert.ok((await request('/storage/v1/object/authenticated/factory-photos-test/'+imagePath,{binary:true})).length>1000);
+ assert.deepEqual(await request('/rest/v1/vendors'),[]);assert.ok((await request('/storage/v1/object/authenticated/factory-photos/'+imagePath,{binary:true})).length>1000);
  sql(`update private.factory_agent_access set enabled=false where user_id='${uid}'`);report.read_and_photo_read_independent=true;
  // Restart ONLY this freshly generated disposable Auth container, then use a new process.
  run('docker',['restart','supabase_auth_'+id]);

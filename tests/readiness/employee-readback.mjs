@@ -18,7 +18,7 @@ export async function employeeReadback({status,session,fixtures}){
  });
  await new Promise(r=>server.listen(0,'127.0.0.1',r));const origin='http://127.0.0.1:'+server.address().port;
  const executablePath=[process.env.TEST_BROWSER_PATH,'/usr/bin/chromium','/usr/bin/google-chrome','/usr/bin/google-chrome-stable'].filter(Boolean).find(existsSync);assert.ok(executablePath);
- let browser;const report={unmodified_employee_pages:true,real_local_services:true,api_response_mocks:0,remote_connections:0,ui_business_writes:0};
+ let browser;const report={unmodified_employee_pages:true,real_local_services:true,api_response_mocks:0,local_bucket_alias_only:true,remote_connections:0,ui_business_writes:0};
  try{
   browser=await chromium.launch({executablePath,headless:true,args:['--no-sandbox']});const context=await browser.newContext();const errors=[],blocked=[];
   await context.addInitScript(({key,session,origin})=>{if(location.origin===origin)localStorage.setItem(key,JSON.stringify(session));},{origin,key:'sb-'+base.hostname.split('.')[0]+'-auth-token',session});
@@ -28,7 +28,8 @@ export async function employeeReadback({status,session,fixtures}){
    if(url.origin===origin)return route.continue();
    if(url.origin===base.origin){
     if(!['GET','HEAD','OPTIONS'].includes(request.method())&&!(request.method()==='POST'&&url.pathname.startsWith('/storage/v1/object/sign/'))){blocked.push(request.method()+' '+url.pathname);return route.abort();}
-    return route.continue();
+    url.pathname=url.pathname.replace('/factory-photos-test/','/factory-photos/');
+    return route.continue({url:url.href});
    }
    blocked.push(url.hostname);return route.abort();
   });
