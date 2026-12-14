@@ -1,0 +1,347 @@
+{
+  "checked_at": "2026-12-09 01:17:49 UTC",
+  "source_baseline": "d22ec38eacc5a9af6de32f0ab26c8b54efdaac04",
+  "method": "read-only metadata and counts; no credentials selected or copied",
+  "hosted_test": {
+    "project": "zfcsuxihpakrsohvcwlr",
+    "scoped_schema_installed": false,
+    "scoped_rpc_installed": false,
+    "auth_users_without_employee_profile": 0,
+    "confirmed_nonemployee_accounts": 0,
+    "employee_profiles": 2,
+    "factory_buckets": [
+      {
+        "id": "factory-photos-test",
+        "private": true,
+        "size_limit": 10485760
+      }
+    ],
+    "edge": [
+      {
+        "slug": "shipments",
+        "version": 10,
+        "verify_jwt": true,
+        "sha256": "97922e7e584612aece644c2503809787f6ebccbf5f1e7cba2b297f59a48f70c1"
+      },
+      {
+        "slug": "product-photos",
+        "version": 4,
+        "verify_jwt": true,
+        "sha256": "f5dcd3cf7f22cfdb37eea8ceef06a16ea15d0762ee550c6c08ec147dfa25f201"
+      }
+    ],
+    "migrations": [
+      {
+        "version": "20260921063741",
+        "name": "create_factory_core_tables"
+      },
+      {
+        "version": "20260921063748",
+        "name": "add_demo_flag_to_shipments"
+      },
+      {
+        "version": "20260921063756",
+        "name": "add_intake_groups_and_batch_controls"
+      },
+      {
+        "version": "20260921063805",
+        "name": "add_factory_auth_roles_and_rls"
+      },
+      {
+        "version": "20260921063812",
+        "name": "secure_catalog_admin_and_product_photos"
+      },
+      {
+        "version": "20260921063826",
+        "name": "allow_staff_shipment_photo_uploads"
+      },
+      {
+        "version": "20260921063832",
+        "name": "add_vendor_minimum_charge"
+      },
+      {
+        "version": "20260921063839",
+        "name": "add_shipment_void_fields"
+      },
+      {
+        "version": "20260921063845",
+        "name": "add_shipment_price_snapshots"
+      },
+      {
+        "version": "20260921063852",
+        "name": "create_vendors_and_sites"
+      },
+      {
+        "version": "20260921063900",
+        "name": "link_vendors_to_prices_and_shipments"
+      },
+      {
+        "version": "20260921063932",
+        "name": "add_vendor_price_history"
+      },
+      {
+        "version": "20260921063938",
+        "name": "secure_vendor_price_history_rpc"
+      },
+      {
+        "version": "20260921064139",
+        "name": "test_observed_dispatch_locations"
+      },
+      {
+        "version": "20260921064333",
+        "name": "test_observed_shipments_voided_by_index"
+      },
+      {
+        "version": "20260921064423",
+        "name": "test_project_guard"
+      },
+      {
+        "version": "20260922012318",
+        "name": "enforce_confirmed_data_contracts_test_only"
+      },
+      {
+        "version": "20260923014909",
+        "name": "test_only_shipment_deletion_cleanup_job"
+      },
+      {
+        "version": "20261110150241",
+        "name": "test_vendor_visibility_and_minimal_acl_alignment"
+      },
+      {
+        "version": "20261208044025",
+        "name": "prepare_dedicated_readonly_access"
+      }
+    ],
+    "functions": [
+      {
+        "name": "digest",
+        "schema": "extensions",
+        "arguments": "bytea, text",
+        "definition_md5": "85b88685f74a398b1ff164ad33eeaaca"
+      },
+      {
+        "name": "create_product_with_initial_price_idempotent",
+        "schema": "public",
+        "arguments": "p_request_id uuid, p_name text, p_material text, p_standard_process text, p_process_notes text, p_vendor_name text, p_vendor_id uuid, p_unit_price numeric, p_minimum_charge numeric, p_unit text, p_vendor_process text, p_price_note text, p_effective_date date",
+        "definition_md5": "ffb60d646ba2520bc6375481d45ce567"
+      },
+      {
+        "name": "create_shipment_idempotent",
+        "schema": "public",
+        "arguments": "p_shipment jsonb, p_group_label text, p_received_date date, p_request_id uuid, p_request_fingerprint text",
+        "definition_md5": "81cf288e40fe0de9ba0c726d59963680"
+      },
+      {
+        "name": "replace_vendor_price",
+        "schema": "public",
+        "arguments": "p_current_price_id uuid, p_unit_price numeric, p_minimum_charge numeric, p_unit text, p_process_name text, p_effective_date date, p_note text",
+        "definition_md5": "4cab16310936700c9e26b4e156eb4cf0"
+      },
+      {
+        "name": "update_shipment_with_group",
+        "schema": "public",
+        "arguments": "p_id uuid, p_patch jsonb, p_requested_group_id uuid, p_group_label text, p_received_date date",
+        "definition_md5": "9e3b790af555d9ed4266f9dd988d3d88"
+      }
+    ]
+  },
+  "main": {
+    "project": "icqdmzndjmxffnlciijs",
+    "scoped_schema_installed": false,
+    "scoped_rpc_installed": false,
+    "auth_users_without_employee_profile": 0,
+    "confirmed_nonemployee_accounts": 0,
+    "employee_profiles": 1,
+    "factory_buckets": [
+      {
+        "id": "factory-photos",
+        "private": true,
+        "size_limit": 10485760
+      }
+    ],
+    "edge": [
+      {
+        "slug": "product-photos",
+        "version": 7,
+        "verify_jwt": true,
+        "sha256": "10dd1753f861c56bd66e4d64854e52d55ee870895f4236e4415150a3885ff67d"
+      },
+      {
+        "slug": "shipments",
+        "version": 9,
+        "verify_jwt": true,
+        "sha256": "803061c4ff70c8f778286d2217204985698069834e7a6bc0b395fdca1289a5b1"
+      },
+      {
+        "slug": "scanner-upload",
+        "version": 6,
+        "verify_jwt": false,
+        "sha256": "be7d14ae7b2425ad5a9d7e60e861d66513ddadf208c28578210ed23789e98fb7"
+      },
+      {
+        "slug": "catalog-public",
+        "version": 8,
+        "verify_jwt": false,
+        "sha256": "a00ea113a969daef1a77e84af543e85fd2d93bb773b945ffe50f85bc1f0d1662"
+      },
+      {
+        "slug": "shipments-demo",
+        "version": 14,
+        "verify_jwt": false,
+        "sha256": "54924f8548ef87edc3c634071bef67a545c72e3d5aefb299572285020196e51a"
+      },
+      {
+        "slug": "seed-backup-test-image",
+        "version": 8,
+        "verify_jwt": true,
+        "sha256": "640a7c6732777c35b1494d2a51702a7f5839ce3bb5781b7dd3f7e3e6f5578e45"
+      }
+    ],
+    "migrations": [
+      {
+        "version": "20260916154654",
+        "name": "create_factory_core_tables"
+      },
+      {
+        "version": "20260916155248",
+        "name": "allow_public_read_test_catalog"
+      },
+      {
+        "version": "20260916160324",
+        "name": "add_demo_flag_to_shipments"
+      },
+      {
+        "version": "20260917020847",
+        "name": "add_intake_groups_and_batch_controls"
+      },
+      {
+        "version": "20260917022940",
+        "name": "add_factory_auth_roles_and_rls"
+      },
+      {
+        "version": "20260917054455",
+        "name": "secure_catalog_admin_and_product_photos"
+      },
+      {
+        "version": "20260917110322",
+        "name": "allow_staff_shipment_photo_uploads"
+      },
+      {
+        "version": "20260918065232",
+        "name": "add_vendor_minimum_charge"
+      },
+      {
+        "version": "20260918065939",
+        "name": "add_shipment_void_fields"
+      },
+      {
+        "version": "20260918070559",
+        "name": "add_shipment_price_snapshots"
+      },
+      {
+        "version": "20260918074939",
+        "name": "create_vendors_and_sites"
+      },
+      {
+        "version": "20260918101353",
+        "name": "link_vendors_to_prices_and_shipments"
+      },
+      {
+        "version": "20260919102350",
+        "name": "add_automatic_text_backup_schedule"
+      },
+      {
+        "version": "20260919105116",
+        "name": "enable_pg_net_for_backup_seed"
+      },
+      {
+        "version": "20260919120746",
+        "name": "remove_unused_pg_net"
+      },
+      {
+        "version": "20260920081130",
+        "name": "add_vendor_price_history"
+      },
+      {
+        "version": "20260920081452",
+        "name": "secure_vendor_price_history_rpc"
+      },
+      {
+        "version": "20260930085010",
+        "name": "upgrade_reconstructed_legacy_business"
+      },
+      {
+        "version": "20261002154901",
+        "name": "guard_retired_requests_and_product_photos"
+      },
+      {
+        "version": "20261003024225",
+        "name": "atomic_vendor_workbook_import"
+      },
+      {
+        "version": "20261019132611",
+        "name": "scanner_upload_ledger_v9_1"
+      },
+      {
+        "version": "20261020002101",
+        "name": "scanner_upload_fixed_scan_files_destination"
+      },
+      {
+        "version": "20261103060332",
+        "name": "add_vendor_visibility"
+      },
+      {
+        "version": "20261208051310",
+        "name": "add_dedicated_factory_readonly_access"
+      }
+    ],
+    "functions": [
+      {
+        "name": "digest",
+        "schema": "extensions",
+        "arguments": "bytea, text",
+        "definition_md5": "85b88685f74a398b1ff164ad33eeaaca"
+      },
+      {
+        "name": "claim_product_photo_cleanup",
+        "schema": "public",
+        "arguments": "p_product_id uuid, p_storage_path text",
+        "definition_md5": "f51c66d74848498d768363de97617656"
+      },
+      {
+        "name": "create_product_with_initial_price_idempotent",
+        "schema": "public",
+        "arguments": "p_request_id uuid, p_name text, p_material text, p_standard_process text, p_process_notes text, p_vendor_name text, p_vendor_id uuid, p_unit_price numeric, p_minimum_charge numeric, p_unit text, p_vendor_process text, p_price_note text, p_effective_date date",
+        "definition_md5": "1ca9cae3cf785e3b915a974a069934b5"
+      },
+      {
+        "name": "create_shipment_idempotent",
+        "schema": "public",
+        "arguments": "p_shipment jsonb, p_group_label text, p_received_date date, p_request_id uuid, p_request_fingerprint text",
+        "definition_md5": "81cf288e40fe0de9ba0c726d59963680"
+      },
+      {
+        "name": "replace_vendor_price",
+        "schema": "public",
+        "arguments": "p_current_price_id uuid, p_unit_price numeric, p_minimum_charge numeric, p_unit text, p_process_name text, p_effective_date date, p_note text",
+        "definition_md5": "4cab16310936700c9e26b4e156eb4cf0"
+      },
+      {
+        "name": "update_shipment_with_group",
+        "schema": "public",
+        "arguments": "p_id uuid, p_patch jsonb, p_requested_group_id uuid, p_group_label text, p_received_date date",
+        "definition_md5": "9e3b790af555d9ed4266f9dd988d3d88"
+      }
+    ]
+  },
+  "company_entry": {
+    "computer": "DESKTOP-TA98K94",
+    "candidate_head": "d22ec38eacc5a9af6de32f0ab26c8b54efdaac04",
+    "docker_cli_found": false,
+    "supabase_cli_found": false,
+    "usable_wsl_environment_not_found": true,
+    "real_dedicated_login_write_revoke": "blocked before login: no dedicated Auth identity and scoped schema in hosted TEST; authority change not performed",
+    "previous_disabled_guard_receipt": "tests/tmp/scoped-disabled-probe/receipt.json"
+  },
+  "mutations_performed_on_existing_projects": 0
+}

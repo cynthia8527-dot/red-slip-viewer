@@ -1,0 +1,23 @@
+{
+  "observed_only": true,
+  "production_mutated": false,
+  "project_id": "icqdmzndjmxffnlciijs",
+  "main_commit": "df76042b79a0298950c64a1f39d88bf262b821a0",
+  "functions": [
+    {
+      "name": "shipments",
+      "version": 9,
+      "verify_jwt": true,
+      "sha256": "88f852428ee4e8268d2b79262d0d2fee20f995b558af3f4410d4667f6aa736f7",
+      "file": "shipments-v9.ts"
+    },
+    {
+      "name": "product-photos",
+      "version": 7,
+      "verify_jwt": true,
+      "sha256": "246ab54638114386d07f81b181eb867e358da574dff92909ef81505dd8a296ca",
+      "file": "product-photos-v7.ts"
+    }
+  ],
+  "function_sources_match_tracked_files": true
+}

@@ -1,0 +1,7 @@
+{
+  "enabled": false,
+  "project_id": "icqdmzndjmxffnlciijs",
+  "expected_user_id": null,
+  "allowed_actions": ["read"],
+  "authorization_reference": null
+}

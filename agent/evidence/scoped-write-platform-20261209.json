@@ -1,0 +1,194 @@
+{
+  "source_commit": "fe07133587ec09681b645156e84dd1d8ab0eb13b",
+  "full_rebuild_run": 48199190477,
+  "offline_run": 48199190523,
+  "kind": "real-disposable-Supabase",
+  "remote_connections": 0,
+  "hosted_test_identity_verified": false,
+  "production_enabled": false,
+  "results": [
+    {
+      "job": "rebuild (fresh)",
+      "job_id": 147946785049,
+      "receipt": {
+        "mode": "real-disposable-Supabase",
+        "remote_connections": 0,
+        "employee_profile": false,
+        "concurrent_cas_one_winner": true,
+        "product_price_failure_atomic": true,
+        "price_failure_atomic": true,
+        "old_price_preserved": true,
+        "price_replay_one_row": true,
+        "group_shipment_failure_atomic": true,
+        "shipped_amount": 213,
+        "image": {
+          "width": 640,
+          "height": 480,
+          "bytes": 22480,
+          "sha256": "76bbb937891e3fa08b97d1c75d963b9c50ee28a70a428694c0ad252b49ce0723",
+          "browser_decode": true
+        },
+        "photos": {
+          "product": {
+            "upload": true,
+            "replay": true,
+            "private_download": true,
+            "objects": 1
+          },
+          "shipment": {
+            "upload": true,
+            "replay": true,
+            "private_download": true,
+            "objects": 1
+          }
+        },
+        "legacy_product_retired_path_denied": true,
+        "revoke_during_upload_unlinked_object_cleaned": true,
+        "legacy_shipment_retired_path_denied": true,
+        "revoked_write_and_replay_denied": true,
+        "readonly_scope_cannot_write": true,
+        "completed_at": "2026-12-09T00:49:42.246Z"
+      },
+      "cleanup_zero": true
+    },
+    {
+      "job": "rebuild (volume)",
+      "job_id": 147946785373,
+      "receipt": {
+        "mode": "real-disposable-Supabase",
+        "remote_connections": 0,
+        "employee_profile": false,
+        "concurrent_cas_one_winner": true,
+        "product_price_failure_atomic": true,
+        "price_failure_atomic": true,
+        "old_price_preserved": true,
+        "price_replay_one_row": true,
+        "group_shipment_failure_atomic": true,
+        "shipped_amount": 213,
+        "image": {
+          "width": 640,
+          "height": 480,
+          "bytes": 22480,
+          "sha256": "76bbb937891e3fa08b97d1c75d963b9c50ee28a70a428694c0ad252b49ce0723",
+          "browser_decode": true
+        },
+        "photos": {
+          "product": {
+            "upload": true,
+            "replay": true,
+            "private_download": true,
+            "objects": 1
+          },
+          "shipment": {
+            "upload": true,
+            "replay": true,
+            "private_download": true,
+            "objects": 1
+          }
+        },
+        "legacy_product_retired_path_denied": true,
+        "revoke_during_upload_unlinked_object_cleaned": true,
+        "legacy_shipment_retired_path_denied": true,
+        "revoked_write_and_replay_denied": true,
+        "readonly_scope_cannot_write": true,
+        "completed_at": "2026-12-09T00:49:49.633Z"
+      },
+      "cleanup_zero": true
+    },
+    {
+      "job": "rebuild (recovery)",
+      "job_id": 147946785464,
+      "receipt": {
+        "mode": "real-disposable-Supabase",
+        "remote_connections": 0,
+        "employee_profile": false,
+        "concurrent_cas_one_winner": true,
+        "product_price_failure_atomic": true,
+        "price_failure_atomic": true,
+        "old_price_preserved": true,
+        "price_replay_one_row": true,
+        "group_shipment_failure_atomic": true,
+        "shipped_amount": 213,
+        "image": {
+          "width": 640,
+          "height": 480,
+          "bytes": 22480,
+          "sha256": "76bbb937891e3fa08b97d1c75d963b9c50ee28a70a428694c0ad252b49ce0723",
+          "browser_decode": true
+        },
+        "photos": {
+          "product": {
+            "upload": true,
+            "replay": true,
+            "private_download": true,
+            "objects": 1
+          },
+          "shipment": {
+            "upload": true,
+            "replay": true,
+            "private_download": true,
+            "objects": 1
+          }
+        },
+        "legacy_product_retired_path_denied": true,
+        "revoke_during_upload_unlinked_object_cleaned": true,
+        "legacy_shipment_retired_path_denied": true,
+        "revoked_write_and_replay_denied": true,
+        "readonly_scope_cannot_write": true,
+        "completed_at": "2026-12-09T00:49:48.883Z"
+      },
+      "cleanup_zero": true
+    },
+    {
+      "job": "rebuild (upgrade)",
+      "job_id": 147946785536,
+      "receipt": {
+        "mode": "real-disposable-Supabase",
+        "remote_connections": 0,
+        "employee_profile": false,
+        "concurrent_cas_one_winner": true,
+        "product_price_failure_atomic": true,
+        "price_failure_atomic": true,
+        "old_price_preserved": true,
+        "price_replay_one_row": true,
+        "group_shipment_failure_atomic": true,
+        "shipped_amount": 213,
+        "image": {
+          "width": 640,
+          "height": 480,
+          "bytes": 22480,
+          "sha256": "76bbb937891e3fa08b97d1c75d963b9c50ee28a70a428694c0ad252b49ce0723",
+          "browser_decode": true
+        },
+        "photos": {
+          "product": {
+            "upload": true,
+            "replay": true,
+            "private_download": true,
+            "objects": 1
+          },
+          "shipment": {
+            "upload": true,
+            "replay": true,
+            "private_download": true,
+            "objects": 1
+          }
+        },
+        "legacy_product_retired_path_denied": true,
+        "revoke_during_upload_unlinked_object_cleaned": true,
+        "legacy_shipment_retired_path_denied": true,
+        "revoked_write_and_replay_denied": true,
+        "readonly_scope_cannot_write": true,
+        "completed_at": "2026-12-09T00:50:08.653Z"
+      },
+      "cleanup_zero": true
+    }
+  ],
+  "previous_live_test_receipt": "agent/evidence/write-acceptance-live-20261209.json",
+  "limits": [
+    "Uses the same scoped executor as the fixed caller, with a disposable local Auth identity; original Windows dedicated credential/login is not yet exercised.",
+    "No hosted TEST or main deployment/enrollment or business mutation.",
+    "640x480 synthetic PNG only; JPEG/WebP and 10MiB boundary not live-tested.",
+    "Storage compensation is separate from DB atomicity; cleanup failure is explicitly pending, not rollback success."
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "tested_source_commit": "c84b46788234a8d8acec53f4c858a88cc905cfe3",
+  "project_id": "zfcsuxihpakrsohvcwlr",
+  "run_id": "824367dc-0747-4fff-9812-7c79056e95e1",
+  "api_confirmed_at": "2026-12-08T03:32:58.437Z",
+  "board_confirmed_at": "2026-12-08T03:35:24.799Z",
+  "vendor_id": "d31a0dc7-d0f5-47de-97ed-5960b65702d4",
+  "product_id": "b8785b5d-92a8-4d0d-8cae-fa8002e65007",
+  "shipment_id": "f620e2cc-2991-4d54-a32e-00aed66c547a",
+  "shipment_request_id": "c1a40b83-eecc-4414-9453-72dc06c41ee5",
+  "photo_request_id": "b8eec419-e312-4579-a895-394a95d1ff4b",
+  "storage_path": "shipments/f620e2cc-2991-4d54-a32e-00aed66c547a/agent-b8eec419-e312-4579-a895-394a95d1ff4b-6b1048f8a6d40bac0b2954c18fefa40c4ea7a96120fc2e54b7317c0e43c2bbec.png",
+  "photo_sha256": "6b1048f8a6d40bac0b2954c18fefa40c4ea7a96120fc2e54b7317c0e43c2bbec",
+  "test_image_dimensions": [
+    1,
+    1
+  ],
+  "shipment_count_for_request": 1,
+  "shipment_photo_count": 1,
+  "storage_object_count": 1,
+  "shipment_replay_confirmed": true,
+  "photo_replay_confirmed": true,
+  "original_board_verified": true,
+  "auth_storage_and_api_mocked": false,
+  "production_requests": 0,
+  "account_credentials_transferred": false,
+  "screenshot": "cloud-board-20261208.png",
+  "screenshot_sha256": "4ba7e3b980ea457c3718dad02b962e81db1e90310fd9b17f1fa5ea7da3bac020",
+  "screenshot_account_masked": true,
+  "retained_for_review": true,
+  "intake_group_id": "37901088-1451-49d4-96e6-ee7e217ca5aa",
+  "test_session_logout_confirmed": true
+}

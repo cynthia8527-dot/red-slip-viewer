@@ -1,0 +1,25 @@
+{
+  "tested_source_commit": "555c99be9c33466c06eb10eaf5a0c3daa0d5fbb0",
+  "verification_context": "independent task read-only; not main-thread invocation",
+  "reported_at": "2026-12-08T04:19:22Z",
+  "project_id": "zfcsuxihpakrsohvcwlr",
+  "shipment_id": "f620e2cc-2991-4d54-a32e-00aed66c547a",
+  "location": "蘆洲",
+  "status": "未開始",
+  "shipment_photo_count": 1,
+  "photo_id": "03358df5-78dd-4a84-ae02-6f4e23d82ccf",
+  "photo_next_cursor": null,
+  "photo_shipment_id_matches": true,
+  "original_windows_user_confirmed": true,
+  "outer_powershell_utf8_required": true,
+  "data_mutations": 0,
+  "credential_values_transferred": false,
+  "main_thread_verified": false,
+  "photo_display_rechecked": false,
+  "management_count_crosscheck": {
+    "shipment_count": 1,
+    "photo_link_count": 1,
+    "object_count": 1,
+    "original_note_restored": true
+  }
+}
