@@ -1,5 +1,9 @@
 # Current evidence and smallest next activation
 
+2026-12-14 update: the actual original-PC dedicated entry has now created/edited hosted TEST fake vendors, prices, intake/shipment and both photos. Unchanged main employee pages read back the same real TEST data, including exact old/new price date rows. Both exact-user TEST enable flags are now off and direct server replay is denied. See [actual receipt](../../evidence/readiness-hosted-actions-20261214.json) and [current migration/rollback status](ACTION_TRIAL.md). The TEST migration installed before the later stop is recorded as 20261214004136; do not retry it. Production is untouched and remains unactivated.
+
+The following 12/11 findings are historical; the actual 12/14 receipt supersedes the old hosted-TEST/UI pending statements.
+
 2026-12-11: [actual supplement](../../evidence/readiness-operations-20261211.json) records the new real disposable-platform results. PR #10 remains draft. Nothing was installed, granted, deployed or written in hosted TEST or production this round.
 
 ## Verified now
@@ -22,7 +26,7 @@ pwsh -NoProfile -File .\agent\scoped\hosted-test\probe-restart.ps1
 
 The probe uses only the existing original protected TEST reference. It compares observed Win32_OperatingSystem.LastBootUpTime to the original setup receipt timestamp. Wrong machine/user, missing files or source drift stops before Auth. If boot does not postdate the save, it reports awaiting_normal_restart and sends no Auth request; do not force a restart to make it pass. Otherwise one new process checks exact dedicated identity and normal logout, with zero business calls/grant changes/password prompts. An immutable nonsecret receipt is written locally. Failure retains the reference and does not open another prompt.
 
-Windows fast startup may leave the observed OS boot timestamp unchanged; that must not be labelled a verified restart. A separate existing fresh-process Auth probe can check current saved-login usability without claiming the reboot boundary. The offline company Chrome's actual hosted employee readback also remains pending; do not use admin impersonation, credentials from the cloud or a fresh hosted mutation to substitute for it.
+Windows fast startup may leave the observed OS boot timestamp unchanged; that must not be labelled a verified restart. A separate existing fresh-process Auth probe can check current saved-login usability without claiming the reboot boundary. The 12/14 readback now verifies unchanged main employee page source, served in a headless background browser against actual hosted TEST. It does not establish the public deployed frontend asset version; see ACTION_TRIAL.md. No cloud credential, impersonation or UI business writer was used.
 
 ## Production: exact proposed scope, still disabled
 
