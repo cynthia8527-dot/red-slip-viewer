@@ -5,7 +5,7 @@ import {createHash} from 'node:crypto';import {chromium} from 'playwright-core';
 
 // Unmodified employee HTML/scripts, real disposable Auth/PostgREST/Edge/Storage.
 // Only config.local.js and the pinned SDK delivery are supplied by this harness.
-export async function employeeReadback({status,session,fixtures}){
+export async function employeeReadback({status,session,fixtures,preserveTestBucket=false,expectedHistory}){
  const root=resolve(import.meta.dirname,'../..'),base=new URL(status.API_URL);
  assert.equal(base.protocol,'http:');assert.ok(['localhost','127.0.0.1'].includes(base.hostname));
  const require=createRequire(import.meta.url);
@@ -18,7 +18,7 @@ export async function employeeReadback({status,session,fixtures}){
  });
  await new Promise(r=>server.listen(0,'127.0.0.1',r));const origin='http://127.0.0.1:'+server.address().port;
  const executablePath=[process.env.TEST_BROWSER_PATH,'/usr/bin/chromium','/usr/bin/google-chrome','/usr/bin/google-chrome-stable'].filter(Boolean).find(existsSync);assert.ok(executablePath);
- let browser;const report={unmodified_employee_pages:true,real_local_services:true,api_response_mocks:0,local_bucket_alias_only:true,remote_connections:0,ui_business_writes:0};
+ let browser;const report={unmodified_employee_pages:true,real_local_services:true,api_response_mocks:0,local_bucket_alias_only:!preserveTestBucket,remote_connections:0,ui_business_writes:0};
  try{
   browser=await chromium.launch({executablePath,headless:true,args:['--no-sandbox']});const context=await browser.newContext();const errors=[],blocked=[];
   await context.addInitScript(({key,session,origin})=>{if(location.origin===origin)localStorage.setItem(key,JSON.stringify(session));},{origin,key:'sb-'+base.hostname.split('.')[0]+'-auth-token',session});
@@ -28,7 +28,7 @@ export async function employeeReadback({status,session,fixtures}){
    if(url.origin===origin)return route.continue();
    if(url.origin===base.origin){
     if(!['GET','HEAD','OPTIONS'].includes(request.method())&&!(request.method()==='POST'&&url.pathname.startsWith('/storage/v1/object/sign/'))){blocked.push(request.method()+' '+url.pathname);return route.abort();}
-    url.pathname=url.pathname.replace('/factory-photos-test/','/factory-photos/');
+    if(!preserveTestBucket)url.pathname=url.pathname.replace('/factory-photos-test/','/factory-photos/');
     return route.continue({url:url.href});
    }
    blocked.push(url.hostname);return route.abort();
@@ -40,6 +40,7 @@ export async function employeeReadback({status,session,fixtures}){
   assert.match(await page.locator('#grid .price').innerText(),/71/);await page.getByRole('button',{name:'詳細',exact:true}).click();
   assert.match(await page.locator('#dPrice').innerText(),/71.*kg/);assert.match(await page.locator('#dMaterial').innerText(),/SYNTHETIC_STEEL/);
   assert.equal(await page.locator('.priceHistoryRow').count(),2);const history=await page.locator('#dPriceHistory').innerText();assert.match(history,/70/);assert.match(history,/71/);
+  if(expectedHistory){const pairs=await page.locator('.priceHistoryRow').evaluateAll(rows=>rows.map(row=>({amount:row.querySelector('.amount').textContent.trim(),range:row.querySelector('.range').textContent.trim()})));assert.deepEqual(pairs,expectedHistory);report.price_history_rows=pairs;report.price_dates_matched_per_row=true;}
   await page.waitForFunction(()=>document.querySelector('#detailPhoto img')?.naturalWidth===640);report.price_unit_history_visible=true;report.product_photo_decoded=true;
   console.log('EMPLOYEE READBACK shipment and photo');await page.goto(origin+'/board/index.html');await page.locator('[data-tab="shipped"]').click();await page.locator('#allShipDates').click();await page.locator('#search').fill('MINIMUM_SYNTHETIC');
   await page.waitForFunction(()=>document.getElementById('tbody').textContent.includes('213'));
