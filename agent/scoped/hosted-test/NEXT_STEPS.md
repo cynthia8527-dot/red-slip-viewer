@@ -14,7 +14,7 @@ Hosted TEST was rechecked read-only: the original dedicated UUID remains disable
 
 ## Original company PC: no new password planned
 
-DESKTOP-TA98K94 is offline. Original environment ID: ccarenv_b64_Y2NhcmVudl82YWJjNzI1OTQ5Nzg4MTkxOWQ4ZDM5ZGQwY2YyOGJkZA. Do not start/restart it, borrow another machine's login or copy/decrypt the protected file. On its next normal availability, strict-match the original environment and Windows user, sync the reviewed preparation sources, verify restart.manifest.json, then invoke:
+DESKTOP-TA98K94 was offline at the 12/11 inspection. On 12/14 it naturally became available: exact original Windows user and ordinary token verified, sources synced to 8cc4551, saved TEST login reused successfully and logged out with zero prompts. OS-reported boot remains 2026-11-05, before the 12/09 save, so this is awaiting_normal_restart, not a verified reboot. [Actual 12/14 receipt](../../evidence/readiness-saved-login-20261214.json). Do not force a restart. Original environment ID: ccarenv_b64_Y2NhcmVudl82YWJjNzI1OTQ5Nzg4MTkxOWQ4ZDM5ZGQwY2YyOGJkZA. Do not start/restart it, borrow another machine's login or copy/decrypt the protected file. On its next normal availability, strict-match the original environment and Windows user, sync the reviewed preparation sources, verify restart.manifest.json, then invoke:
 
 ```powershell
 pwsh -NoProfile -File .\agent\scoped\hosted-test\probe-restart.ps1

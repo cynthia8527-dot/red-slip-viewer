@@ -1,5 +1,7 @@
 # One-time local login: completed
 
+Latest original-PC check (2026-12-14): sources synced to 8cc4551 under the original ordinary Windows user. Existing protected TEST login succeeded and logged out in a fresh background process, with zero prompts/business/grant changes and unchanged private DACL. OS boot is 2026-11-05, before the 2026-12-09 save, so the guarded restart receipt is awaiting_normal_restart; actual OS reboot persistence remains unverified. See [actual receipt](../../evidence/readiness-saved-login-20261214.json). Older status paragraphs below are historical.
+
 Latest supplement (2026-12-11): real disposable minimum-scope operations, unchanged employee-page readback and Auth-container restart passed; Windows synthetic main-login save passed. Hosted permissions remain unchanged/disabled and the company PC is offline. See [NEXT_STEPS.md](NEXT_STEPS.md) and [actual evidence](../../evidence/readiness-operations-20261211.json). This does not claim original Windows reboot acceptance or production activation.
 
 The owner completed one masked input on the original company PC and Windows user. The repaired, fixed launcher saved the dedicated TEST reference using original-user DPAPI. Real hosted Auth login and logout succeeded in two distinct new processes (36724 and 32088), with the exact verified nonemployee UUID. The password was not supplied in chat, displayed, copied from Chrome or transferred. No further human input is needed for the completed trial.

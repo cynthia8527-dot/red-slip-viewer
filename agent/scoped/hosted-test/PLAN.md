@@ -1,5 +1,7 @@
 # Hosted TEST readiness handoff
 
+Latest original-PC check (2026-12-14): sources synced to 8cc4551 under the original ordinary Windows user. Existing protected TEST login succeeded and logged out in a fresh background process, with zero prompts/business/grant changes and unchanged private DACL. OS boot is 2026-11-05, before the 2026-12-09 save, so the guarded restart receipt is awaiting_normal_restart; actual OS reboot persistence remains unverified. See [actual receipt](../../evidence/readiness-saved-login-20261214.json). Older status paragraphs below are historical.
+
 Latest supplement (2026-12-11): real disposable minimum-scope operations, unchanged employee-page readback and Auth-container restart passed; Windows synthetic main-login save passed. Hosted permissions remain unchanged/disabled and the company PC is offline. See [NEXT_STEPS.md](NEXT_STEPS.md) and [actual evidence](../../evidence/readiness-operations-20261211.json). This does not claim original Windows reboot acceptance or production activation.
 
 The one approved hosted TEST note trial is complete on the original company PC. [Actual evidence](../../evidence/readiness-hosted-note-trial-20261209.json), [exact results and safeguards](NOTE_TRIAL.md), and [one-time login reuse](LOCAL_LOGIN.md) are the current source of truth. Earlier preparation receipts remain historical evidence. Do not recreate the account, ask for the password again or repeat accepted intake/photo cases.
