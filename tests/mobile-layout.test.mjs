@@ -47,8 +47,8 @@ test('Mobile rendered layout, shipment details, product history and safe form ca
  }catch{res.writeHead(404).end()}});
  await new Promise(r=>server.listen(0,'127.0.0.1',r));const origin=`http://127.0.0.1:${server.address().port}`;let browser;
  try{browser=await chromium.launch({executablePath:browserPath,headless:true});
-  for(const before of [true,false])for(const width of before?[375]:[320,375,390,768,1280]){
-   const context=await browser.newContext({viewport:{width,height:812},isMobile:width<=600,hasTouch:width<=600,deviceScaleFactor:1});const errors=[],blocked=[];
+  for(const before of [true,false])for(const [width,height] of (before?[[375,812]]:[[280,960],[320,960],[360,800],[375,812],[390,844],[768,1024],[1280,800]])){
+   const context=await browser.newContext({viewport:{width,height},isMobile:width<=600,hasTouch:width<=600,deviceScaleFactor:1});const errors=[],blocked=[];
    await context.route('**/*',route=>{const u=new URL(route.request().url());if(u.hostname==='esm.sh')return route.fulfill({status:200,contentType:'text/javascript',headers:{'access-control-allow-origin':'*'},body:sdk});if(u.origin===origin)return route.continue();
     if(u.origin==='http://127.0.0.1:54321'&&u.pathname==='/functions/v1/shipments'){
      const headers={'access-control-allow-origin':'*','access-control-allow-headers':'authorization'};
@@ -56,7 +56,7 @@ test('Mobile rendered layout, shipment details, product history and safe form ca
      if(route.request().method()==='GET')return route.fulfill({status:200,headers,contentType:'application/json',body:JSON.stringify({shipments:[shipment]})});
     }blocked.push({origin:u.origin,path:u.pathname,method:route.request().method()});return route.abort();});
    const page=await context.newPage();page.on('pageerror',e=>errors.push(e.message));await page.clock.setFixedTime(new Date('2026-10-02T04:00:00Z'));
-   const prefix=before?'/before':'';const entry=origin+prefix;const evidence=async label=>{const d=await dimensions(page);(before?report.baseline:report.after).push({page:label,viewportWidth:width,...d});if(width===375||(!before&&width===320))await page.screenshot({path:resolve(out,`${before?'before':'after'}-${width}-${label}.png`),fullPage:true});if(!before)await usable(page,label,width)};
+   const prefix=before?'/before':'';const entry=origin+prefix;const evidence=async label=>{const d=await dimensions(page);(before?report.baseline:report.after).push({page:label,viewportWidth:width,viewportHeight:height,...d});if(width===375||(!before&&[280,320].includes(width)))await page.screenshot({path:resolve(out,`${before?'before':'after'}-${width}-${label}.png`),fullPage:true});if(!before)await usable(page,label,width)};
    await page.goto(entry+'/board/?anonymous=1');await page.locator('#authGate').waitFor({state:'visible'});await evidence('login');if(!before)await phoneFields(page,width);
    await page.locator('#loginEmail').fill('synthetic@example.invalid');await page.locator('#loginPassword').fill('synthetic-test-only');await page.locator('#loginBtn').click();await page.locator('#mobile .mcard').waitFor({state:width<=900?'visible':'attached'});
    const cardText=await page.locator('#mobile .mcard').innerText();(before?report.baseline:report.after).push({page:'shipment-details',width,hasNote:cardText.includes(note),hasDue:cardText.includes('2026-10-04')});if(!before){assert.ok(cardText.includes(note));assert.ok(cardText.includes('2026-10-04'))}await evidence('shipments');
