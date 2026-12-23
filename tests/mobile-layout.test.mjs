@@ -31,9 +31,10 @@ const sdk=`export function createClient(){const rows=${JSON.stringify(rows)};
 
 const dimensions=page=>page.evaluate(()=>({width:innerWidth,document:document.documentElement.scrollWidth,
  dialogs:[...document.querySelectorAll('dialog[open]')].map(d=>({width:d.clientWidth,scroll:d.scrollWidth,left:d.getBoundingClientRect().left,right:d.getBoundingClientRect().right})),
+ panels:[...document.querySelectorAll('#detail')].filter(e=>e.getClientRects().length).map(e=>({id:e.id,width:e.clientWidth,scroll:e.scrollWidth})),
  literalSlashN:[...document.querySelectorAll('main')].some(m=>[...m.childNodes].some(n=>n.nodeType===Node.TEXT_NODE&&n.textContent.includes('\\n')))
 }));
-async function usable(page,label,width){const d=await dimensions(page);assert.ok(d.document<=width+1&&d.width<=width+1,`${label}: page overflow ${JSON.stringify(d)}`);for(const dialog of d.dialogs){assert.ok(dialog.scroll<=dialog.width+1,`${label}: dialog overflow ${JSON.stringify(d)}`);assert.ok(dialog.left>=-1&&dialog.right<=width+1,`${label}: dialog leaves viewport`)}assert.equal(d.literalSlashN,false,`${label}: literal slash-n displayed`)}
+async function usable(page,label,width){const d=await dimensions(page);assert.ok(d.document<=width+1&&d.width<=width+1,`${label}: page overflow ${JSON.stringify(d)}`);for(const dialog of d.dialogs){assert.ok(dialog.scroll<=dialog.width+1,`${label}: dialog overflow ${JSON.stringify(d)}`);assert.ok(dialog.left>=-1&&dialog.right<=width+1,`${label}: dialog leaves viewport`)}for(const panel of d.panels)assert.ok(panel.scroll<=panel.width+1,`${label}: internal details overflow ${JSON.stringify(d)}`);assert.equal(d.literalSlashN,false,`${label}: literal slash-n displayed`)}
 async function phoneFields(page,width){if(width>600)return;const fields=await page.locator('input:not([type=checkbox]):not([type=hidden]),select,textarea').evaluateAll(els=>els.filter(e=>e.getClientRects().length).map(e=>({id:e.id,font:parseFloat(getComputedStyle(e).fontSize),height:e.getBoundingClientRect().height})));for(const f of fields)assert.ok(f.font>=16&&f.height>=44,`Phone input ${JSON.stringify(f)}`)}
 
 test('Mobile rendered layout, shipment details, product history and safe form cancellation', {timeout:180000},async()=>{
