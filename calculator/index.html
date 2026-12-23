@@ -25,9 +25,9 @@ dialog{width:min(92vw,700px);border:0;border-radius:18px;padding:0;box-shadow:0 
 .homeMini{display:inline-block;margin:0 0 8px;color:#667085;text-decoration:none;font-size:11px;font-weight:800;background:#f7f8fa;border:1px solid #e2e6ea;border-radius:999px;padding:4px 8px;line-height:1.2}.homeMini:hover{color:#202124}
 /* Long item codes, units and history notes must wrap inside their cards/dialogs. */
 .vendorName,.vendorHead h2,.name,.meta,.price,.detailTop h2,.detailBox,.dlgSub,.status{overflow-wrap:anywhere;min-width:0}
-.vendorHead .left,.vendorHead .left>div,.detailTop h2,.formgrid>div,.detailGrid>div{min-width:0}
+.vendorHead .left,.vendorHead .left>div,.detailTop>div,.detailTop h2,.formgrid>div,.detailGrid>div{min-width:0}.detailTop>div{overflow-wrap:anywhere}
 .priceHistoryRow{grid-template-columns:120px minmax(0,1fr) auto}.priceHistoryRow>div{min-width:0;overflow-wrap:anywhere}
-@media(max-width:600px){input:not([type=checkbox]),select,textarea{font-size:16px;min-height:44px}.btn,.back,.backVendor,.detailClose{min-height:44px}.detailClose{min-width:44px}.priceHistoryRow{grid-template-columns:minmax(0,1fr) auto}.priceHistoryRow>.range{grid-column:1/-1}.priceHistoryRow .state{white-space:nowrap}}
+@media(max-width:600px){input:not([type=checkbox]),select,textarea{font-size:16px;min-height:44px}.btn,.back,.backVendor,.detailClose{min-height:44px}.detailClose{min-width:44px}.priceHistoryRow{grid-template-columns:minmax(0,1fr) auto}.priceHistoryRow>.range{grid-column:1/-1}.priceHistoryRow .state{white-space:nowrap}.card .actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.card .actions .btn{width:100%;white-space:normal;overflow-wrap:anywhere}.card .actions .danger,.card .actions .btn:only-child{grid-column:1/-1}}
 </style>
 </head>
 <body>
