@@ -27,10 +27,15 @@ test('unpriced item roundtrip through isolated MCP, PostgreSQL RLS and staged-ph
   const send=async(message,t=token)=>{const r=await handler(new Request(base+'/mcp',{method:'POST',headers:{Authorization:'Bearer '+t},body:JSON.stringify({jsonrpc:'2.0',id:1,...message})}));return {status:r.status,data:await r.json()};};
   const tool=async(name,args)=>{const r=await send({method:'tools/call',params:{name,arguments:args}});assert.equal(r.status,200,JSON.stringify(r.data));return r.data.result.structuredContent;};
   const report=await exercisePending({tool,inspect:rows,image:await readFile(new URL('../../agent/evidence/scoped-normal-640x480.png',import.meta.url))});
+  const productCount=(await rows('products')).length, ledgerBefore=(await db.query('select count(*) n from private.factory_agent_requests')).rows[0].n;
+  await db.exec("alter table public.vendor_prices add constraint injected_pending_failure check(note is distinct from 'FAIL_PENDING')");
+  const failed=await send({method:'tools/call',params:{name:'factory_operation',arguments:{operation:{action:'product.create',request_id:randomUUID(),data:{name:'MUST_ROLL_BACK',vendor_id:report.fixtures.vendor_id,price_note:'FAIL_PENDING'}}}}});
+  assert.equal(failed.status,400);assert.equal((await rows('products')).length,productCount);assert.equal((await db.query('select count(*) n from private.factory_agent_requests')).rows[0].n,ledgerBefore,'failed placeholder rolls back product and request');
+
   const before=(await rows('products')).length;assert.equal((await send({method:'tools/call',params:{name:'factory_operation',arguments:{operation:{action:'product.delete',request_id:randomUUID()}}}})).status,400);assert.equal((await rows('products')).length,before);
   const other=encode({alg:'none'})+'.'+encode({sub:randomUUID(),iss:base+'/auth/v1',role:'authenticated'})+'.synthetic';const n=calls;assert.equal((await send({method:'tools/list'},other)).status,403);assert.equal(calls,n,'wrong actor rejected before outbound call');
   await db.query('update private.factory_agent_access set enabled=false where user_id=$1',[uid]);assert.equal((await send({method:'tools/list'})).status,403);
-  await mkdir('tests/tmp/headless',{recursive:true});await writeFile('tests/tmp/headless/synthetic-receipt.json',JSON.stringify({...report,auth:'synthetic adapter, not actual Auth',database:'PGlite PostgreSQL',storage:'synthetic RLS adapter, not actual Storage',revocation_denied:true,delete_denied:true,wrong_actor_denied:true,remote_connections:0,completed_at:new Date().toISOString()},null,2));
+  await mkdir('tests/tmp/headless',{recursive:true});await writeFile('tests/tmp/headless/synthetic-receipt.json',JSON.stringify({...report,auth:'synthetic adapter, not actual Auth',database:'PGlite PostgreSQL',storage:'synthetic RLS adapter, not actual Storage',pending_transaction_rollback:true,revocation_denied:true,delete_denied:true,wrong_actor_denied:true,remote_connections:0,completed_at:new Date().toISOString()},null,2));
  }finally{await db.close();}
 });
 test('unknown price differs from genuine zero',()=>{for(const unit_price of [null,undefined,'',' ',NaN,Infinity,-1]){assert.equal(hasKnownPrice({unit_price}),false);assert.equal(priceLabel({unit_price}),'待補價');}assert.equal(priceLabel({unit_price:0,unit:'件'}),'NT$ 0 / 件');});

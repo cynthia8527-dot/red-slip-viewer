@@ -37,6 +37,8 @@ OAuth 的 openid/email/profile scope 不是資料庫操作權限。資料庫權�
 - server不保存登入原憑證；OAuth刷新由受保護平台連線層負責，不把token傳給模型、存操作檔或回條。
 - 照片沿原標準小圖上傳，immutable path、no-upsert、同request回條、失敗未掛暫存補償清理。這輪沒有大檔／斷線需求，不新增TUS。
 
+`supabase/functions/factory-agent-mcp/index.ts` 是未部署的原專案Edge轉接檔；只讀公開key及非秘密UUID/client/approval設定，預設503。啟用必須同時具備明確 enabled、唯一專用UUID及唯一OAuth client。CI先驗可編譯且預設關閉；功能測試經同一handler，正式Edge閘道／OAuth完整連接仍須後續實驗，不冒充已驗。
+
 候選測試建構器只接受 HTTP loopback，無遠端URL。它不是正式任意換站開關。
 
 ## 未定價缺口與候選資料變更
@@ -65,7 +67,7 @@ OAuth 的 openid/email/profile scope 不是資料庫操作權限。資料庫權�
 
 1. 在官方Auth管理介面／支援的官方Auth API建立唯一已准專用身分，讀回實際UUID、email確認狀態及零員工profile/allowlist；不SQL直接造Auth、不寄未批准信。若缺建帳工具，就先備可實際操作的官方表單，按正常安全規則讓本人一次建立／驗證，不能叫她找資料或貼密碼。
 2. 原專案若未啟用OAuth Server，啟用、固定受審authorization/consent path、只註冊指定平台client與精確redirect URI；dynamic registration保持關閉。這是新的正式接入設定，不能擅開。
-3. 需要在原專案部署受限、必須Auth的MCP資源及最小同意頁；不是另一個業務資料庫或外部雲端登入服務。部署／平台私有connector新增需正常平台核准，不繞過安全檢查；不利用舊被拒私人技能繞路。
+3. 需要在原專案部署受限、必須Auth的MCP資源及最小同意頁；不是另一個業務資料庫或外部雲端登入服務。新路由的OAuth metadata／401 challenge需可被平台發現，工具呼叫仍每次由官方Auth、固定UUID/client及server grant驗證；正式閘道設定必須與該流程一併實測及審核。部署／平台私有connector新增需正常平台核准，不繞過安全檢查；不利用舊被拒私人技能繞路。
 4. 本人一次以專用身分在正式同意頁連結平台；refresh token只能交平台受保護儲存，不能回聊天／檔案。OAuth Client_ID公開可比對，client secret不給模型或日常業務。
 5. 核實確切UUID後依原核准只啟用該一列12scopes。先從真的新Dot對話用新連線最小讀回與關聯原照，跨實際access到期後續讀；再等真正交辦的資料／照片做第一次正式寫入。不能拿現有DL-005或任何真記錄當假資料測試。
 
