@@ -1,60 +1,33 @@
-## 新批准已核實，待回歸全過才執行
+# 第一階段最新交接｜2027-01-02 台北00:05
 
-本人23:34:55選「同意，測試通過後正式接通」Sentinel_8d86f4082f388191be9d64de2a69af91，回覆Sentinel_81ae36aa66308191a3f9b811992c1f9b。已以主對話原訊息核實新增官方登入同意頁、OAuth Server、必須認證MCP入口、只允許此一連線、不開放外人註冊、不改員工登入或營業資料。條件是先修完剩餘回歸並驗必要測試。尚未重試先前被拒的Save或部署；條件未完成不執行。
+**尚未正式接通。回歸已修且必要測試全過；同意頁及封閉MCP已裝，OAuth設定未成功保存。** 不要求本人重登管理帳號、不用公司機或家機，02–04階段仍暫停。
 
-## OAuth新設定被平台擋住（未執行）
+## 已完成且可核對
 
-平台 Add custom MCP server 的原草稿已給出精確 callback `https://chatgpt.com/connector/oauth/P8M_jDTQxKRs`；原ChatGPT本人session可用，不需重登。草稿URL固定原專案 `https://icqdmzndjmxffnlciijs.supabase.co/functions/v1/factory-agent-mcp`，OAuth模式，未勾風險確認、未建立plugin。分頁1347404137須保留，不重建以免callback變動。
+- 原 vendor-visibility 超時已定位：原生 dialog 的延後 close 事件搶回下一欄焦點／捲動。先以 source713c013真瀏覽器 red（預期 fItem、實際 fVendor），a998283改同步且冪等收尾，保留焦點與立即重開兩案例及原超時案例。完整177/177、0 fail、0 skip；真隔離Auth/mail/PostgREST/import及四模式重建success。去敏回條 `../evidence/headless-vendor-close-regression-20270101.json`。修正留PR10，不隨OAuth頁部署原員工HTML。
+- 同版a998283 headless CI 53161231983 / job164622031108 success：11 focused、9 pgTAP、真Auth/Storage、原商品與月份頁、NULL待補不按0、日期/單位及舊價、兩類原圖/重送/hash皆過。正常session在15:54:33Z到期401後新程序續期可讀寫，OAuth另在15:57:36Z到期401後續期／撤銷400拒絕皆過。artifact18410192990 SHA256 `6b66b2155891f4f4364690155e1760a20ae21acf9eb133e79d62baf88c2c791e`。這是隔離平台，不是真Dot。
+- 新同意頁另拆PR13只新增三檔；153/153、0 skip及四模式重建success後正常合併。正式main `baedfd6d2ffdb357d55e66330dee275cf687ed07`，Pages53162103491success；已在原雲端實際開 `https://cynthia8527-dot.github.io/red-slip-viewer/board/oauth/consent/`。client/callback未配置即隱藏登入表單。320/360/390合成渲染、固定身分/client/callback、員工storage不變皆有證據。原員工頁/config/SiteURL未改。
+- 原正式專案新增 `factory-agent-mcp` v1，僅本次新函式；6檔source讀回完全一致，ezbr `0d0e6385bab05912726a68272160ae30d12a57dd7d757d834a214c8e5c2e1bce`。未新增環境值，未配置前封閉：實際匿名GET/POST/discovery皆503 `entry_disabled`。gateway verify_jwt=false供日後OAuth discovery；已測程式配置後仍每次官方Auth＋固定UUID/client＋12scope與非員工驗證，不是公開業務API。
+- 16:02:54Z正式metadata：原專用UUID `a6d5c633-501a-4e5d-9852-32098949997a`，enabled=true/12scopes、employee/allowlist0、request/photo-stage0、OAuth client0。既有6函式版本/hash不變。此SQL只是管理設定盤點，不算日常專用身分成功。
 
-嘗試儲存正式OAuth Server（enabled=true、authorization path=`oauth/consent/`、dynamic=false）被自動安全審核拒絕，理由：此新增OAuth設定／入口未獲明確核准，且同意頁尚未上線。沒有重試或改用API。Cancel後實際讀回enabled=false、Save disabled。讀取主對話截至Sentinel_013cf294952c8191b09034a88a5b914d（本人建帳好了）未見新增OAuth明確批准。須由主線取得精確新增設定批准後，先部署並核實同意頁，再重試同一Save一次，不跳過平台。
+## 當前卡點：OAuth設定
 
-新增同意頁草稿在 `agent/headless/consent/`，目前client/redirect空值會關閉表單；固定專用UUID／email，官方SDK session只在記憶體，不讀管理登入，不做業務寫入。3筆控制器測試通過；本機因測試瀏覽器缺失與官方下載CDN403未能渲染。原CI 53157899755／job164611574589的Focused checks已success，補驗320／360／390手機尺寸完成；整組真Auth平台工作53157899755已success，回條 ../evidence/headless-consent-platform-20270101.json。既有MCP到期／原圖success證據維持b3898905。
+原23:34明確批准Sentinel_8d86f4082f388191be9d64de2a69af91仍有效，非欠原業務權限批准。正式相對path `oauth/consent/` 在官方UI提交未持久保存，reload仍off；未取得精確後端錯誤，不能編造原因或稱成功。
 
-## 23:08 最新狀態（覆蓋以下較早盤點）
+依官方文件/原始碼確認前導path `/oauth/consent/` 與原SiteURL經Auth TrimRight組合，實際仍是已上線單一 `/board/oauth/consent/`；Studio只用字串相加而預覽雙斜線。此格式兩次被自動安全審核拒絕（第二次僅在新無副作用組合檢查及批准原訊息重核後送正常審核），理由預覽可能中斷OAuth。依審核指示採相對path的最後一次官方提交仍未保存。已停止全部送出、未走API或取管理token。
 
-本人已在官方UI建立唯一專用身分，email confirmed，UUID `a6d5c633-501a-4e5d-9852-32098949997a`。依12/30既定批准已啟用該一列12scopes；必要唯讀驗證員工profile／allowlist0、請求及照片暫存0，原政策及員工指紋與啟用前一致。回條 `agent/evidence/headless-formal-enrollment-20270101.json`。這是正式帳號／權限設定證據，不是專用帳號業務登入成功。尚未部署MCP、啟用OAuth或建立平台連線，真Dot附件／新對話未驗。管理登入已完成，不要求重登。
+最終重新載入UI off/Save disabled，公開 discovery16:05:17Z是404 feature_disabled。尚未建任何client或私人plugin，沒有正式OAuth session。詳細證據 `../evidence/headless-formal-rollout-20270101.json`。
 
-# 2027-01-01 第一階段交接
+## 下一步與保留的入口
 
-本輪範圍只有原公司程式長期後台。PR #10 保持 draft，未合併、未部署，未使用公司機或家機，未寫正式業務資料或更改正式權限。
+先由主線處理上述路徑格式審核／官方設定保存卡點；不要再重問12scopes或管理登入。若確需追加確認，只問此次官方path格式及預覽差異的精確平台審核，不要求本人繞過。
 
-## 已實測，不能混稱
+原雲端管理tab1347404133、平台草稿1347404137、函式設定1347404138、實際同意頁1347404139已保留。平台草稿callback仍 `https://chatgpt.com/connector/oauth/P8M_jDTQxKRs`；不可重建猜新callback，正式建單一public client前再讀目前值。DCR保持off。管理session已可用。
 
-1. `1bdecaff1f0ad45ed1846ae2d8d08080b93a4eeb` / CI [53150461914](https://github.com/cynthia8527-dot/red-slip-viewer/actions/runs/53150461914)，job 164588251771 success。完整去敏回條在 `agent/evidence/headless-normal-oauth-20270101.json`。artifact 18406233583，SHA256 `f916bc21b3a4163867267d4f5b243afa0383cd4c3bc0d4fb1bbe3186ac2e42bf`。
-2. 官方CLI新建拋棄式Supabase，正常非員工專用Auth／相同MCP業務入口／真REST與私有Storage／9筆pgTAP／原商品及月份頁實際讀回均通過；不是用管理SQL當寫入身分。
-3. 普通Auth在台北22:21:08觀察舊token到期401；獨立新程序續期後讀寫成功。正式規格的本機OAuth client＋PKCE另在22:24:10觀察到期401，續期、同UUID/client、寫入、輪替及撤銷後不得續期都通過。測試登入秘密僅存在當次程序記憶體，測試結束整個平台／volume移除。
-4. 未定價NULL→原頁待補／月份金額不按0→依日期及單位補價→省略價欄改文字和兩類照片→現價／歷史／原照不變→重送不重複→同入口下載hash，均有該次回條。原12/12日期案例不重做。
-5. 原圖增量已推至 `b38989050946f5ca6aa3d3cd3ffb1ff452f05acf`。官方fileParams四欄契約、原圖下載不帶認證／cookie、精確來源空名單預設拒絕、大小／MIME／redirect拒絕，本機10項相關測試成功。該版本CI 53152514877／job 164594680129已success，原圖下載不帶工廠認證、原位元組、MCP image讀回及hash均通過。普通session在22:39:19到期401後續期成功，OAuth client另在22:42:21到期401後續期／撤銷拒絕均通過。回條 `agent/evidence/headless-file-input-20270101.json`，artifact 18406683017，SHA256 `70e60f6bea13c35fd61a4530072bd24dc826f9333a1decc5c77882c009b16616`。來源仍是本機合成宿主，不是真Dot附件。離線回歸及fresh／upgrade／volume／recovery四種完整平台重建皆success。
+OAuth正常保存後，建唯一public client/精確callback（不產secret），填同意頁公開config，僅新增本函式4個public綁定env（enabled/user/approval/client；照片origin預設空），完成原私人平台OAuth。本人必要時只做一次專用帳號正常登入同意，不重做管理登入。再實驗正式唯讀、實際到期續期、免桌面新Dot及真附件；不拿真營業資料試寫。不宣稱已可正式上傳。
 
-6. 精確啟用／撤權範本已在一次性程序內PostgreSQL實際執行：原樣NULL UUID拒絕、綁合成UUID只開12scopes、重送不覆寫既有列、單獨停用、員工profile不變。回條 `agent/evidence/headless-enrollment-20270101.json`；這不是hosted Auth或正式權限已啟用。
+未定價nullable/dispatcher/原員工顯示候選尚未正式部署，不藉OAuth核准混入。實際Dot附件的宿主origin尚未核對，空名單先拒絕；CI原圖只是合成本機host。
 
-## 正式狀態與真正缺口
+## 精確回退
 
-2027-01-01 22:35:14台北，正式 `icqdmzndjmxffnlciijs` 必要唯讀核對：核准的 `cynthia8527+majiu-factory@gmail.com` Auth身分0、員工profile0、allowlist0。舊12/30隔離權限結構已裝，不重裝。現有管理Supabase連接器沒有Auth建帳／OAuth配置工具；不能拿它當日常專用帳號。
-
-實際Dot附件、平台受保護refresh-token保存、真正新對話與正式專用身分仍未驗。CI的fileParams來源是本機合成檔案，不能冒充真Dot附件。
-
-已在雲端瀏覽器開原正式專案的官方Auth入口：
-`https://supabase.com/dashboard/project/icqdmzndjmxffnlciijs/auth/users`
-目前實際被導到Supabase sign-in（returnTo仍為上述專案Auth頁），沒有可用管理登入；沒有送信、建帳或操作帳號。不是Cloudflare阻擋，也不是專用後台session過期。
-
-## 正常正式接入的必要差異（尚未執行）
-
-已准的12scopes不再口頭重問。先由本人在已備官方安全登入頁使用原Cynthia管理帳號一次登入；成功後核對原專案、準備唯一專用非員工Create user表單，不寄信、不建employee profile／allowlist。新專用密碼不得進聊天、工具輸出或檔案。
-
-尚需正常平台審核／配置的具體新差異：
-- 原專案OAuth Server啟用、固定authorization/consent path，dynamic registration關閉；註冊唯一平台client及平台實際提供的精確redirect URI。不能猜URI。
-- 部署原專案必須認證的MCP資源（`agent/headless/edge/index.ts`），gateway容許OAuth discovery及原Bearer進入，由每次官方Auth驗證＋固定UUID/client＋server grant守住業務。保留原12scopes、沒有刪業務／舊照片或管理員工工具。
-- 在正常平台建立私人受保護OAuth連線，refresh token只進平台秘密儲存。這是新路由／client／連線設定，不能假借12/30舊SQL宣稱已做。
-- 先隔離實際Dot附件核實宿主origin才固定名單；候選已預設空名單拒絕。採一張現成合成640×480原圖，真工具呼叫→原頁→重送→同入口原檔hash，不能拿DL-005或真資料試寫。
-- 未定價的nullable欄／dispatcher／原頁顯示是另列的schema與前端差異；`pending-prices.sql`從未套正式。
-
-本人一次管理登入後不代表日常都用管理帳號。真正平台專用OAuth連結仍須一次正常專用登入／同意，跨到期後的新對話驗收才算接通。
-
-精確帳號啟用及撤回範本：`enroll-approved.sql`、`revoke-approved.sql`；未執行，未核UUID的原樣範本必定拒絕。只新增／停用該已准身分的單列12scopes，不更新既有列或員工／業務資料。
-
-## 可回復與保留
-
-本輪正式無變更，可直接停候選。未來如啟用，只停該UUID grant、撤該client consent／平台連線、停MCP；保留全部業務、request/photo audit、舊價與歷史原圖。若已出現真實NULL待補價，不可填0或硬回NOT NULL。不得整庫覆蓋，也不改原備份排程。
-
-本輪離線回歸174／175過、1筆失敗，單次診斷重跑在同一tests/vendor-visibility.test.mjs:168等待貨件POST回應超時；未拉長時間、略過斷言或再重跑。此整套離線檢查尚未過，不可整份合併PR10。完整平台重建四模式success；同意頁／headless真Auth工作success。
+新函式目前就封閉，可保持停用；後續如已啟用先將本專用env enabled=false，撤唯一client同意/平台連線。僅移除本次三檔同意頁（先核未有後續編輯），其前main為91e8f76482af99c3609267ea18f8d153b28fd8f4。要停身分用已備revoke-approved.sql綁此UUID與原批准單列enabled=false，留request/photo audit。原政策結構、業務、舊價、歷史原圖與備份排程保留；不整庫覆蓋、不填0、不硬改NOT NULL。
