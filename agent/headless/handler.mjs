@@ -1,6 +1,8 @@
 // Undeployed stateless MCP candidate. No password, refresh-token store, SQL or service key.
 // OAuth tokens belong in the connecting platform's protected connection store.
 import {createHash} from 'node:crypto';
+import {selectedFileBytes,imageMime} from './files.mjs';
+import {toolDescriptors} from './schema.mjs';
 import {createScopedExecutor} from '../scoped/client.mjs';
 import {validateOperationEnvelope,ApiError,MAIN_PROJECT,MAIN_URL} from '../test-client.mjs';
 const entities=new Set(['vendors','products','vendor_prices','shipments','shipment_photos']);
@@ -14,7 +16,7 @@ export function createIsolatedFactoryMcpHandler(options){
  const u=new URL(options.base);if(u.protocol!=='http:'||!['localhost','127.0.0.1'].includes(u.hostname))throw Error('Disposable loopback only');
  return construct({...options,base:u.origin,project:'isolated'});
 }
-function construct({base,project,expectedUserId,publishableKey,approvalReference,enabled=false,oauthClientId,fetchImpl=fetch,resourceUrl}){
+function construct({base,project,expectedUserId,publishableKey,approvalReference,enabled=false,oauthClientId,fetchImpl=fetch,resourceUrl,fileDownloadOrigins=[],fileFetchImpl=fetch}){
  if(!uuid.test(expectedUserId||'')||!approvalReference?.trim()||typeof publishableKey!=='string'||/^(sb_secret_|service_role)/i.test(publishableKey))throw Error('Exact approved dedicated identity and publishable key required');
  if(!publishableKey.startsWith('sb_publishable_')){
   let claims;try{claims=JSON.parse(Buffer.from(publishableKey.split('.')[1],'base64url'))}catch{}
@@ -37,7 +39,7 @@ function construct({base,project,expectedUserId,publishableKey,approvalReference
   if(!Array.isArray(profiles)||profiles.length)throw Object.assign(Error(),{status:403});
   const status=await request('/rest/v1/rpc/factory_agent_status',{method:'POST',body:{}});
   if(status?.enabled!==true||!Array.isArray(status.scopes))throw Object.assign(Error(),{status:403});
-  return {request,scopes:status.scopes};
+  return {request,scopes:status.scopes,profile:{user_id:user.id,email:user.email||null,identity_mode:'dedicated-scoped',scopes:status.scopes,access_issued_at:claims.iat??null,access_expires_at:claims.exp??null,checked_at:new Date().toISOString()}};
  }
  async function execute(op,{request,scopes}){
   validateOperationEnvelope(op);
@@ -82,13 +84,23 @@ function construct({base,project,expectedUserId,publishableKey,approvalReference
    const message=JSON.parse(text);id=message.id??null;if(message.jsonrpc!=='2.0')throw Error('JSON-RPC required');
    const actor=await authorized(match[1]);
    if(message.method==='notifications/initialized')return new Response(null,{status:202});
-   if(message.method==='initialize')return json({jsonrpc:'2.0',id,result:{protocolVersion:'2025-03-26',capabilities:{tools:{}},serverInfo:{name:'factory-dedicated-candidate',version:'0.1.0'}}});
-   if(message.method==='tools/list')return json({jsonrpc:'2.0',id,result:{tools:[{name:'factory_operation',description:'Approved factory read/create/update/photo operations; no deletion or account administration.',inputSchema:{type:'object',properties:{operation:{type:'object'}},required:['operation'],additionalProperties:false}},{name:'factory_month',description:'Taipei monthly shipment page; unknown amounts remain pending and excluded from known subtotal.',inputSchema:{type:'object',properties:{year:{type:'integer'},month:{type:'integer'},cursor:{type:'string'}},required:['year','month'],additionalProperties:false}}]}});
+   if(message.method==='initialize')return json({jsonrpc:'2.0',id,result:{protocolVersion:'2025-03-26',capabilities:{tools:{}},serverInfo:{name:'factory-dedicated-candidate',version:'0.1.0'},instructions:'Verify factory_profile first. Keep mutation request_id unchanged after an uncertain outcome. Use selected original files for photos; never reconstruct image bytes. Monthly page_known_amount excludes pending records.'}});
+   if(message.method==='tools/list')return json({jsonrpc:'2.0',id,result:{tools:toolDescriptors}});
    if(message.method!=='tools/call')throw Error('Unsupported method');
    const args=message.params?.arguments;let result;
    if(message.params?.name==='factory_operation'){if(!args||Object.keys(args).join(',')!=='operation')throw Error('Only operation accepted');result=await execute(args.operation,actor);}
+   else if(message.params?.name==='factory_photo_upload'){
+    if(!args||Object.keys(args).some(k=>!['operation','photo'].includes(k))||!args.photo||!args.operation)throw Error('Photo operation and host file required');
+    const op=args.operation;validateOperationEnvelope(op);if(op.action!=='photo.upload'||Object.hasOwn(op,'image_base64')||!['product','shipment'].includes(op.kind)||!uuid.test(op.id||'')||!uuid.test(op.request_id||''))throw Error('Explicit photo operation required');
+    if(!actor.scopes.includes('photo.'+op.kind+'.upload'))throw Object.assign(Error(),{status:403});
+    const file=await selectedFileBytes(args.photo,{origins:fileDownloadOrigins,isolated:project==='isolated',fetchImpl:fileFetchImpl});
+    if(op.content_type&&op.content_type!==file.mime)throw Error('Photo MIME changed');result=await execute({...op,content_type:file.mime,image_base64:file.bytes.toString('base64')},actor);
+   }
+   else if(message.params?.name==='factory_profile'){if(!args||Object.keys(args).length)throw Error('No profile arguments accepted');result=actor.profile;}
    else if(message.params?.name==='factory_month')result=await monthly(args,actor);else throw Error('Unsupported tool');
-   return json({jsonrpc:'2.0',id,result:{content:[{type:'text',text:JSON.stringify(clean(result))}],structuredContent:clean(result),isError:false}});
+   const visible=clean(result);let image;
+   if(message.params?.name==='factory_operation'&&args.operation.action==='photo.read'&&visible.image_base64){image={type:'image',data:visible.image_base64,mimeType:imageMime(Buffer.from(visible.image_base64,'base64'))};delete visible.image_base64;}
+   return json({jsonrpc:'2.0',id,result:{content:[{type:'text',text:JSON.stringify(visible)},...(image?[image]:[])],structuredContent:visible,isError:false}});
   }catch(e){const code=e.data?.code;const status=e.status===401?401:e.status===403||code==='42501'?403:code==='40001'?409:400;return json({jsonrpc:'2.0',id,error:{code:-32000,message:status===401?'Authentication required':status===403?'Dedicated action denied':status===409?'Record changed; reread same operation':'Operation rejected',data:{http_status:status,...(/^[A-Z0-9]{5}$/.test(code||'')?{sqlstate:code}:{})}}},status,status===401?challenge:{});}
  };
 }

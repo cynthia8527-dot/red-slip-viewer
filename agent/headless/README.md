@@ -32,9 +32,12 @@ OAuth 的 openid/email/profile scope 不是資料庫操作權限。資料庫權�
 
 `handler.mjs` 是未部署的 stateless MCP HTTP 候選，預設關閉，正式建構器固定原 main。驗證原Auth `/user`、確切專用UUID、零員工profile、server enabled/scopes；不接受任意SQL、目的URL、角色、密碼、refresh token或管理金鑰。
 
+- `factory_profile`：經官方Auth核實的專用身分、server scopes及非秘密iat/exp時間，供新對話確認身分與跨實際續期；不回傳token。
+- `factory_photo_upload`：官方宿主fileParams直接接已授權原圖，無需桌面或模型編碼；只下載正式部署明確核對過的HTTPS來源（預設空名單）、不重導、不帶工廠認證或cookie、10MiB上限／MIME魔術位元核對，臨時URL與file_id不進業務回條。
 - `factory_operation`：沿原白名單讀、增、改及商品／貨件私有照片交易；拒絕刪除／員工管理。
 - `factory_month`：台北月份的已出貨紀錄分頁，未知金額回NULL／待補，已知部分用十進位整數精確合計。`page_known_amount`只是此頁已知額；待補或有下一頁時 `amount_complete=false`，不冒充完整月結。
 - server不保存登入原憑證；OAuth刷新由受保護平台連線層負責，不把token傳給模型、存操作檔或回條。
+- `photo.read`以MCP image content回傳原位元組及雜湊，不把整張base64塞進模型文字，也不公開照片桶。
 - 照片沿原標準小圖上傳，immutable path、no-upsert、同request回條、失敗未掛暫存補償清理。這輪沒有大檔／斷線需求，不新增TUS。
 
 `agent/headless/edge/index.ts` 是未部署的原專案Edge轉接稿，放在候選目錄，不自動加入現有函式清單；只在拋棄式驗收複製至該平台的functions目錄。轉接稿；只讀公開key及非秘密UUID/client/approval設定，預設503。啟用必須同時具備明確 enabled、唯一專用UUID及唯一OAuth client。CI先驗可編譯且預設關閉；功能測試經同一handler，正式Edge閘道／OAuth完整連接仍須後續實驗，不冒充已驗。
@@ -69,7 +72,8 @@ OAuth 的 openid/email/profile scope 不是資料庫操作權限。資料庫權�
 2. 原專案若未啟用OAuth Server，啟用、固定受審authorization/consent path、只註冊指定平台client與精確redirect URI；dynamic registration保持關閉。這是新的正式接入設定，不能擅開。
 3. 需要在原專案部署受限、必須Auth的MCP資源及最小同意頁；不是另一個業務資料庫或外部雲端登入服務。新路由的OAuth metadata／401 challenge需可被平台發現，工具呼叫仍每次由官方Auth、固定UUID/client及server grant驗證；正式閘道設定必須與該流程一併實測及審核。部署／平台私有connector新增需正常平台核准，不繞過安全檢查；不利用舊被拒私人技能繞路。
 4. 本人一次以專用身分在正式同意頁連結平台；refresh token只能交平台受保護儲存，不能回聊天／檔案。OAuth Client_ID公開可比對，client secret不給模型或日常業務。
-5. 核實確切UUID後依原核准只啟用該一列12scopes。先從真的新Dot對話用新連線最小讀回與關聯原照，跨實際access到期後續讀；再等真正交辦的資料／照片做第一次正式寫入。不能拿現有DL-005或任何真記錄當假資料測試。
+5. 初次平台實際附件測試須核對宿主給的檔案來源origin再設固定白名單；不得讓工具參數改來源白名單。以合成原圖在真Dot新對話驗官方fileParams→同一專用入口→原頁→同入口原圖hash。現有CI的檔案來源仍是本機合成宿主，不能冒充真Dot附件。
+6. 核實確切UUID後依原核准只啟用該一列12scopes。先從真的新Dot對話用新連線最小讀回與關聯原照，跨實際access到期後續讀；再等真正交辦的資料／照片做第一次正式寫入。不能拿現有DL-005或任何真記錄當假資料測試。
 
 目前沒有可用持久工廠MCP連接器，也無Auth建帳工具，不能宣稱用管理連接器證明了免桌面操作。本輪不反覆叫舊瀏覽器，不使用任何使用者電腦。
 

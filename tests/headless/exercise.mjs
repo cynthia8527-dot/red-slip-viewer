@@ -1,8 +1,9 @@
 import assert from 'node:assert/strict';
 import {randomUUID,createHash} from 'node:crypto';
-export async function exercisePending({tool,inspect,checkpoint=async()=>{},image}){
+export async function exercisePending({tool,inspect,checkpoint=async()=>{},image,photo}){
+ const profile=await tool('factory_profile',{});assert.equal(profile.identity_mode,'dedicated-scoped');assert.ok(profile.user_id);assert.ok(profile.scopes.includes('read'));
  const op=(action,data,extra={})=>({action,data,request_id:randomUUID(),...extra});
- const exec=operation=>tool('factory_operation',{operation});
+ const exec=operation=>{if(operation.action==='photo.upload'&&photo){const {image_base64,...metadata}=operation;return tool('factory_photo_upload',{operation:metadata,photo});}return tool('factory_operation',{operation});};
  const date=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Taipei',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
  const tomorrow=new Date(new Date(date+'T00:00:00Z').getTime()+86400000).toISOString().slice(0,10);
  const vendor=(await exec(op('vendor.create',{short_name:'HEADLESS_SYNTHETIC',note:'isolated only'}))).record;
