@@ -1,3 +1,9 @@
+## 00:21 唯讀保存診斷／明早核對包
+
+本輪Save 0次、正式變更0、未重跑測試。現有官方頁可用且無登入牆，off/Save disabled，沒有可見等待或錯誤。正式15:55–16:16Z project logs無configuration回應，只見Auth discovery404 feature_disabled；無紀錄不代表管理後端沒收到。health complete且無告警，不等於保存正常。現有console的enableScopedOAuthPublish缺org-slug警告屬Organization OAuth發布功能，沒有證據是本案權限不足；不改旗標。
+
+目前仍不能判定管理頁應用邏輯、傳輸、服務端欄位／授權何處失敗。沒有取憑證、自由文字日誌正文或攔截通信，也未用API。已備 `OAUTH_SAVE_REPRO.md`，由主線明早決定是否需本人看**同一官方頁一次Save的通知文字**；今晚不叫本人重登、重複批准或手動繞過。去敏回條 `../evidence/oauth-save-readonly-20270102.json`。MCP封閉、OAuth off，其他階段停。
+
 ## 00:15 新增唯讀路徑診斷（覆蓋先前僅以組合邏輯判斷的部分）
 
 實際GET：單／雙斜線頁皆200、3854bytes且同hash，但沒有301/302；雙斜線原URL保留。依瀏覽器URL規則解析原相對import後，單斜線三模組皆200，雙斜線三模組皆404。原雲端Chrome亦見單斜線進「連線尚未就緒」，雙斜線卡「正在確認連線…」。因此直接開雙斜線預覽確實有模組故障，不能以首頁200說沒問題。

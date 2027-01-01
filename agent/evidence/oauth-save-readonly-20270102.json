@@ -1,0 +1,112 @@
+{
+  "checked_at": "2027-01-01T16:21:21Z",
+  "mode": "read-only diagnosis; no submission or retry in this turn",
+  "project": "icqdmzndjmxffnlciijs",
+  "visible_page": {
+    "tab": "1347404133",
+    "url": "https://supabase.com/dashboard/project/icqdmzndjmxffnlciijs/auth/oauth-server",
+    "project_label": "factory-board main PRODUCTION",
+    "management_identity_label": "cynthia8527-dot",
+    "enabled": false,
+    "save_button_disabled": true,
+    "visible_spinner_or_waiting": false,
+    "visible_error": null,
+    "login_wall": false
+  },
+  "existing_console": {
+    "filter": "OAuth, warning/error only",
+    "messages": [
+      "ConfigCat cannot evaluate User.organization_slug targeting for enableScopedOAuthPublish; organization_slug attribute is missing"
+    ],
+    "source_search": "https://github.com/supabase/supabase/blob/eebd1f8a849a7c3f8a40cc25d9096982f5e527ed/apps/studio/components/interfaces/Organization/OAuthApps/PublishAppSidePanel/index.tsx",
+    "causal_relevance": "Unproven; flag is used by organization OAuth app publishing, not evidence of denial of project Auth configuration"
+  },
+  "health": {
+    "issues": [],
+    "coverage": "health check complete; does not assess management request response"
+  },
+  "log_window": {
+    "start": "2027-01-01T15:55:00Z",
+    "end": "2027-01-01T16:16:00Z"
+  },
+  "log_sources": [
+    {
+      "source": "edge_logs",
+      "entries": 11
+    },
+    {
+      "source": "function_edge_logs",
+      "entries": 3
+    },
+    {
+      "source": "postgres_logs",
+      "entries": 2
+    },
+    {
+      "source": "function_logs",
+      "entries": 2
+    },
+    {
+      "source": "auth_logs",
+      "entries": 1
+    }
+  ],
+  "safe_log_summary": [
+    {
+      "source": "auth_logs",
+      "method": "GET",
+      "route": "oauth-public-discovery",
+      "status": "404",
+      "error_code": "feature_disabled",
+      "entries": 1
+    },
+    {
+      "source": "edge_logs",
+      "method": "GET",
+      "route": "oauth-public-discovery",
+      "status": "404",
+      "entries": 1
+    },
+    {
+      "source": "edge_logs",
+      "method": "GET",
+      "route": "other-project-route",
+      "status": "404",
+      "entries": 5
+    },
+    {
+      "source": "edge_logs",
+      "method": "POST",
+      "route": "other-project-route",
+      "status": "200",
+      "entries": 5
+    }
+  ],
+  "management_config_path_records_in_project_log_window": 0,
+  "log_caveat": "Absence in project logs does not establish that Studio did not submit or that management backend did not receive it; management-plane telemetry is not shown here. No configuration response body or status was obtained.",
+  "sensitive_log_values_read": false,
+  "excluded_log_values": [
+    "Authorization/api-key/signature values",
+    "request identifiers",
+    "IP addresses",
+    "headers",
+    "free-text msg/error bodies"
+  ],
+  "official_auth_config_read_tool_available": false,
+  "ordinary_browser_capability_result": "Current visible state and filtered console only; no saved management request response exposed by capabilities used. Did not intercept traffic, read hidden browser state, credentials, or keys.",
+  "conclusions": {
+    "visibly_waiting": "not observed",
+    "native_field_validation": "previous real DOM validity=true/no native error; no new submit",
+    "permission_denial": "no visible NoPermission/403 obtained; backend authorization unverified",
+    "backend_rejection": "unknown; no status/body",
+    "relative_path_platform_denial": "not observed in prior normal submit; do not conflate with old leading-path auto-review denial"
+  },
+  "formal_changes": 0,
+  "save_clicks": 0,
+  "company_or_home_pc_used": false,
+  "tests_rerun": 0,
+  "owner_prompted": false,
+  "mcp_state": "retained disabled; no deployment or environment changes",
+  "stages_2_to_4": "paused",
+  "next": "Morning parent decides whether one owner-visible ordinary Save observation is needed; exact no-secret reproduction prepared in OAUTH_SAVE_REPRO.md. No automatic retry."
+}
