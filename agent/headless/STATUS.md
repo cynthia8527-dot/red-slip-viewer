@@ -1,3 +1,7 @@
+## 新批准已核實，待回歸全過才執行
+
+本人23:34:55選「同意，測試通過後正式接通」Sentinel_8d86f4082f388191be9d64de2a69af91，回覆Sentinel_81ae36aa66308191a3f9b811992c1f9b。已以主對話原訊息核實新增官方登入同意頁、OAuth Server、必須認證MCP入口、只允許此一連線、不開放外人註冊、不改員工登入或營業資料。條件是先修完剩餘回歸並驗必要測試。尚未重試先前被拒的Save或部署；條件未完成不執行。
+
 ## OAuth新設定被平台擋住（未執行）
 
 平台 Add custom MCP server 的原草稿已給出精確 callback `https://chatgpt.com/connector/oauth/P8M_jDTQxKRs`；原ChatGPT本人session可用，不需重登。草稿URL固定原專案 `https://icqdmzndjmxffnlciijs.supabase.co/functions/v1/factory-agent-mcp`，OAuth模式，未勾風險確認、未建立plugin。分頁1347404137須保留，不重建以免callback變動。
