@@ -16,3 +16,8 @@ test('missing, wrong-issuer, wrong-user and unapproved OAuth-client credentials 
  assert.equal((await handler(req(token({sub:randomUUID()})))).status,403);
  assert.equal((await handler(req(token({client_id:'unapproved'})))).status,403);assert.equal(calls,0);
 });
+
+test('official Auth invalid-token responses become an OAuth refresh challenge, not a scope denial',async()=>{
+ const encode=v=>Buffer.from(JSON.stringify(v)).toString('base64url');const token=encode({alg:'none'})+'.'+encode({sub:id,iss:base+'/auth/v1',role:'authenticated'})+'.synthetic';
+ for(const status of [400,401,403]){let calls=0;const handler=createIsolatedFactoryMcpHandler({...options,enabled:true,fetchImpl:async url=>{calls++;assert.equal(url,base+'/auth/v1/user');return new Response(JSON.stringify({code:'bad_jwt'}),{status});}});const response=await handler(new Request(base+'/mcp',{method:'POST',headers:{Authorization:'Bearer '+token},body:JSON.stringify({jsonrpc:'2.0',id:1,method:'tools/list'})}));assert.equal(response.status,401);assert.match(response.headers.get('www-authenticate'),/resource_metadata/);assert.equal(calls,1);}
+});

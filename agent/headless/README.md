@@ -57,7 +57,7 @@ OAuth 的 openid/email/profile scope 不是資料庫操作權限。資料庫權�
 - `tests/headless/*.test.mjs`：本機 PGlite PostgreSQL／合成Auth及Storage適配器，驗許可／拒絕、空價→補價→圖文、舊價及原照、重送／下載hash。不是實際Auth／Storage。
 - `tests/headless/permissions.sql`：原CLI `supabase test db --local` 跑9筆pgTAP，只在新生成的空平台內以合成專用角色驗真資料庫權限。不能拿管理SQL結果當日常業務成功。
 - `tests/headless/platform.mjs`：原CLI2.118.0新生成一次性Supabase，正式Auth/REST/Storage服務；一般專用Auth登入，所有業務經同一MCP接口及獨立新程序；原產品頁／原台北月份篩選讀回。實際等待原access token到期及401拒絕，再由全新程序用官方SDK refreshSession，記錄iat/exp/觀察時間、同UUID及輪替證據，再讀寫／重送並驗撤權拒絕。
-- 該真平台測試是正常Auth refresh grant，不是正式OAuth client註冊／同意、平台token保管或真Dot新對話驗收，不能混稱。
+- 正常Auth refresh grant與新補的本機OAuth client／PKCE／client綁定／到期續期／撤銷分開記錄。兩者都不是正式OAuth設定、平台token保管或真Dot新對話驗收，不能混稱；以實際回條判斷有沒有跑到。
 
 原12/12日期／15筆價格測試證據保留。只補未定價、價格省略與續期缺口，不重做既有hosted TEST進貨照片驗收。CLI／Docker僅在既有原專案拋棄式CI用；本機無Docker時不聲稱已跑。
 

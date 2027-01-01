@@ -32,7 +32,7 @@ function construct({base,project,expectedUserId,publishableKey,approvalReference
    if(!response.ok)throw new ApiError(response.status,data);return data;
   };
   // The hint above is not authentication: official Auth validates the token on every call.
-  const user=await request('/auth/v1/user');if(user?.id!==expectedUserId)throw Object.assign(Error(),{status:403});
+  let user;try{user=await request('/auth/v1/user')}catch(e){if([400,401,403].includes(e.status))throw Object.assign(Error(),{status:401});throw e;}if(user?.id!==expectedUserId)throw Object.assign(Error(),{status:403});
   const profiles=await request('/rest/v1/profiles?select=user_id&user_id=eq.'+expectedUserId);
   if(!Array.isArray(profiles)||profiles.length)throw Object.assign(Error(),{status:403});
   const status=await request('/rest/v1/rpc/factory_agent_status',{method:'POST',body:{}});
