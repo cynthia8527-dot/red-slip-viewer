@@ -1,0 +1,36 @@
+name: Headless factory acceptance
+on: [pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  dedicated-expiry:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24.19.0'
+          package-manager-cache: false
+      - uses: pnpm/action-setup@v6
+        with:
+          version: 11.19.0
+          run_install: false
+      - run: pnpm install --frozen-lockfile
+      - name: Focused missing-price and MCP denial checks
+        run: node --test tests/headless/*.test.mjs
+      - name: Install official pinned CLI
+        run: npm install --prefix "$RUNNER_TEMP/headless-cli" --no-audit --no-fund supabase@2.118.0
+      - name: Actual expiry, refresh, pgTAP and original employee-page readback
+        env:
+          REBUILD_CLI: ${{ runner.temp }}/headless-cli/node_modules/.bin/supabase
+        run: node tests/headless/platform.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: headless-synthetic-and-real-receipts
+          path: tests/tmp/headless/
+          if-no-files-found: ignore
+          retention-days: 14

@@ -1,0 +1,17 @@
+begin;
+create extension if not exists pgtap with schema extensions;
+set local search_path=public,extensions;
+select plan(9);
+select has_table('private','factory_agent_access','server-owned grants exist');
+select has_table('private','factory_agent_requests','request ledger exists');
+select has_table('private','factory_agent_photos','photo ledger exists');
+select ok(not has_function_privilege('anon','public.factory_agent_execute(jsonb)','execute'),'anon cannot execute mutations');
+select ok((select is_nullable='YES' from information_schema.columns where table_schema='public' and table_name='vendor_prices' and column_name='unit_price'),'unknown quotation may remain NULL');
+select is((select count(*)::integer from public.profiles p join private.factory_agent_access a on a.user_id=p.user_id),0,'dedicated identity is not an employee');
+select set_config('request.jwt.claim.sub',(select user_id::text from private.factory_agent_access limit 1),true);
+set local role authenticated;
+select throws_ok('select * from private.factory_agent_requests','42501',NULL,'dedicated user cannot read private ledger directly');
+select throws_ok($$insert into public.vendors(short_name)values('DENIED_DIRECT')$$,'42501',NULL,'direct business insert is denied');
+select lives_ok('select public.factory_agent_status()','status is available through the guarded RPC');
+select * from finish();
+rollback;

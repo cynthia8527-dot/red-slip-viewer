@@ -23,7 +23,7 @@ test('T016/T017/T021/T031 browser smoke: isolated pages and timeout retries', as
       response.end("export default {supabaseUrl:'http://127.0.0.1:54321',supabaseKey:'test-only',storageBucket:'factory-photos-test'}");
       return;
     }
-    const file = resolve(root, '.' + pathname);
+    const file = resolve(root, '.' + pathname + (pathname.endsWith('/') ? 'index.html' : ''));
     if (!file.startsWith(root + sep) && file !== root) { response.writeHead(403).end(); return; }
     try {
       await access(file);
@@ -281,6 +281,93 @@ test('T016/T017/T021/T031 browser smoke: isolated pages and timeout retries', as
       assert.equal(await productPage.evaluate(key => sessionStorage.getItem(key), pendingKey), null);
       assert.deepEqual(productErrors, []);
       await productContext.close();
+    }
+    // Exercise the original login form and its real destination pages with isolated Auth.
+    // No email is sent and every network request is either local or intercepted.
+    const loginCases = [
+      {email:'s858513@gmail.com',mode:'password',destination:'calculator'},
+      {email:'y09120315@gmail.com',mode:'password',destination:'calculator'},
+      {email:'S858513@GMAIL.COM',mode:'password',destination:'calculator'},
+      {email:'other-admin@example.invalid',mode:'password',destination:'board'},
+      {email:'s858513@gmail.com',mode:'password',active:false,destination:'login'},
+      {email:'y09120315@gmail.com',mode:'password',fail:true,destination:'login'},
+      {email:'s858513@gmail.com',mode:'magiclink',destination:'calculator'},
+      {email:'y09120315@gmail.com',mode:'magiclink',destination:'calculator'},
+      {email:'other-admin@example.invalid',mode:'magiclink',destination:'board'},
+      {email:'y09120315@gmail.com',mode:'code',destination:'calculator'},
+      {email:'s858513@gmail.com',mode:'recovery',destination:'account'},
+      {email:'y09120315@gmail.com',mode:'existing',destination:'board'},
+      {email:'s858513@gmail.com',mode:'send-link',destination:'login'},
+    ];
+    for (const scenario of loginCases) {
+      const loginContext = await browser.newContext();
+      const loginErrors = [], escapedRequests = [];
+      const signedIn = ['magiclink','code','recovery','existing'].includes(scenario.mode);
+      const loginClient = `export function createClient(){
+        if(!sessionStorage.getItem('offline-auth-ready')){
+          sessionStorage.setItem('offline-auth-ready','1');
+          ${signedIn ? `sessionStorage.setItem('offline-auth-email',${JSON.stringify(scenario.email)});` : ''}
+        }
+        const session=()=>{const email=sessionStorage.getItem('offline-auth-email');return email?{user:{id:'offline-login-user',email},access_token:'offline-only'}:null};
+        const profile=()=>({email:session()?.user.email,role:'admin',active:${scenario.active !== false}});
+        return {
+          auth:{getSession:async()=>({data:{session:session()}}),getUser:async()=>({data:{user:session()?.user}}),
+            signInWithPassword:async({email})=>{${scenario.fail ? "return {error:new Error('offline rejection')}" : "sessionStorage.setItem('offline-auth-email',email);return {error:null}"}},
+            signInWithOtp:async()=>({error:null}),
+            signOut:async()=>{sessionStorage.removeItem('offline-auth-email');return {error:null}},onAuthStateChange:()=>({})},
+          from(){const q={select:()=>q,eq:()=>q,order:()=>q,limit:()=>q,gt:()=>q,
+            then:resolve=>resolve({data:[],error:null}),maybeSingle:async()=>({data:profile(),error:null})};return q}
+        }
+      }`;
+      await loginContext.route('**/*', route => {
+        const url=new URL(route.request().url());
+        if(url.hostname==='esm.sh')return route.fulfill({status:200,contentType:'text/javascript',body:loginClient});
+        if(url.hostname==='127.0.0.1'&&url.port===String(port))return route.continue();
+        if(url.hostname==='127.0.0.1'&&url.port==='54321'&&url.pathname==='/functions/v1/shipments'){
+          const headers={'access-control-allow-origin':'*','access-control-allow-headers':'authorization'};
+          if(route.request().method()==='OPTIONS')return route.fulfill({status:204,headers});
+          if(route.request().method()==='GET')return route.fulfill({status:200,contentType:'application/json',headers,body:'{"shipments":[]}'});
+        }
+        escapedRequests.push(url.origin+url.pathname);return route.abort();
+      });
+      const loginPage=await loginContext.newPage();
+      loginPage.on('pageerror',error=>loginErrors.push(error.message));
+      const suffix=scenario.mode==='magiclink'?'#access_token=offline-placeholder&type=magiclink':scenario.mode==='recovery'?'#access_token=offline-placeholder&type=recovery':scenario.mode==='code'?'?code=offline-placeholder':'';
+      await loginPage.goto(`http://127.0.0.1:${port}/board/${suffix}`);
+      if(['password','send-link'].includes(scenario.mode)){
+        await loginPage.locator('#authGate').waitFor({state:'visible'});
+        await loginPage.locator('#loginEmail').fill(scenario.email);
+        if(scenario.mode==='password'){
+          await loginPage.locator('#loginPassword').fill('synthetic-test-only');
+          await loginPage.locator('#loginBtn').click();
+        }else{
+          await loginPage.locator('#magicLinkBtn').click();
+          await loginPage.getByText('若此 Email 可登入，請到信箱開啟登入連結。',{exact:true}).waitFor();
+        }
+      }
+      if(scenario.destination==='calculator'){
+        await loginPage.waitForURL(`http://127.0.0.1:${port}/calculator/`);
+        await loginPage.locator('#app').waitFor({state:'visible'});
+        assert.match(await loginPage.locator('#roleBadge').innerText(),/管理員模式/);
+        await loginPage.getByRole('link',{name:'← 返回貨件進度',exact:true}).click();
+        await loginPage.locator('#appMain').waitFor({state:'visible'});
+        assert.equal(new URL(loginPage.url()).pathname,'/board/','returning to shipments must not loop back to products');
+      }else if(scenario.destination==='account'){
+        await loginPage.waitForURL(`http://127.0.0.1:${port}/account/`);
+        await loginPage.locator('#passwordForm').waitFor({state:'visible'});
+      }else if(scenario.destination==='board'){
+        await loginPage.locator('#appMain').waitFor({state:'visible'});
+        assert.equal(new URL(loginPage.url()).pathname,'/board/');
+      }else{
+        await loginPage.locator('#authGate').waitFor({state:'visible'});
+        if(scenario.active===false)await loginPage.getByText('這個 Email 尚未被授權使用工廠系統。',{exact:true}).waitFor();
+        if(scenario.fail)await loginPage.getByText('登入未成功，請確認 Email 與密碼，或使用登入連結／重設密碼。',{exact:true}).waitFor();
+        assert.equal(new URL(loginPage.url()).pathname,'/board/');
+        assert.equal(await loginPage.locator('#appMain').isVisible(),false);
+      }
+      assert.deepEqual(loginErrors,[],JSON.stringify(scenario));
+      assert.deepEqual(escapedRequests,[],JSON.stringify(scenario));
+      await loginContext.close();
     }
     assert.deepEqual(blocked, [], `Non-local request attempted: ${blocked.join(', ')}`);
     await context.close();
