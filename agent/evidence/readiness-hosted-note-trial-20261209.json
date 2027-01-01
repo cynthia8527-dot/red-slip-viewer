@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "kind": "actual_original_pc_hosted_test_note_trial",
+  "checked_on": "2026-12-09",
+  "source_commit": "28b93d2f3f986870ffa6927a74afffb7b95e5079",
+  "authorization": "Sentinel_486e0f7f1ca481918bdb26aa944aa758",
+  "project_id": "zfcsuxihpakrsohvcwlr",
+  "user_id": "955fcdd0-40e6-4d9a-b4f6-ac5d11e9ade0",
+  "vendor_id": "d31a0dc7-d0f5-47de-97ed-5960b65702d4",
+  "entry": {
+    "computer": "DESKTOP-TA98K94",
+    "windows_user": "original SYNNEX user",
+    "administrator_token": false,
+    "launcher": "tests/tmp/scoped-readiness/launch-once-login.cmd",
+    "business": "agent/invoke-test.ps1 -DedicatedScoped -CredentialFile <original private reference> -OperationFile <immutable saved operation>",
+    "credential_transport": "original-user DPAPI; no secret/ciphertext/token published"
+  },
+  "login": {
+    "password_prompt_count": 1,
+    "windows_user_match": true,
+    "fresh_processes": [
+      {
+        "process_id": 36724,
+        "login_verified": true,
+        "logout_confirmed": true
+      },
+      {
+        "process_id": 32088,
+        "login_verified": true,
+        "logout_confirmed": true
+      }
+    ],
+    "distinct_processes": true,
+    "real_hosted_auth": true,
+    "mocked": false,
+    "reboot_tested": false
+  },
+  "guard": {
+    "scope": [
+      "vendor.update"
+    ],
+    "read_scope_granted": false,
+    "read_visibility": "only the bound synthetic vendor",
+    "limit_order": "limit first; access disabled; then enable exact user",
+    "allowed_physical_writes": 2,
+    "phase_final": "restored",
+    "access_enabled_final": false
+  },
+  "operations": {
+    "original": {
+      "note": "Synthetic test-only direct entry acceptance",
+      "updated_at": "2026-12-09T00:09:59.039+00:00"
+    },
+    "write": {
+      "request_id": "c4678e8f-5335-4a1c-b7fc-4cbc6b144c90",
+      "note": "AGENTNOTE_e2daea15-d7aa-42a7-9c97-dbc3d0e0bbe4",
+      "updated_at": "2026-12-09T04:03:29.876323+00:00",
+      "replayed": false,
+      "readback_confirmed": true
+    },
+    "restore": {
+      "request_id": "7555b779-83fa-4725-bcda-3ed123d37cd7",
+      "note": "Synthetic test-only direct entry acceptance",
+      "updated_at": "2026-12-09T04:04:04.795641+00:00",
+      "replayed": false,
+      "readback_confirmed": true
+    },
+    "blocked_new_request": {
+      "request_id": "8fcb34fb-40c6-46a3-9163-1beea56818b7",
+      "actual_fixed_entry_denied": true,
+      "message": "Dedicated scoped entry is disabled on server",
+      "ledger_entries": 0
+    },
+    "server_replay_after_revocation": {
+      "request_id": "c4678e8f-5335-4a1c-b7fc-4cbc6b144c90",
+      "direct_rpc_using_same_dedicated_identity": true,
+      "http_status": 403,
+      "sqlstate": "42501",
+      "message": "Dedicated action not granted",
+      "logout_confirmed": true,
+      "checked_at": "2026-12-09T04:07:43.904Z",
+      "purpose": "Prove server denies even an old successful request; no new business mutation request is sent"
+    }
+  },
+  "verification": {
+    "committed_request_count": 2,
+    "committed_request_ids": [
+      "7555b779-83fa-4725-bcda-3ed123d37cd7",
+      "c4678e8f-5335-4a1c-b7fc-4cbc6b144c90"
+    ],
+    "dedicated_employee_profiles": 0,
+    "employee_fingerprint_before": "421c11b91a3c02f66a4b20fc55e3bc1f",
+    "employee_fingerprint_after": "421c11b91a3c02f66a4b20fc55e3bc1f",
+    "original_policy_fingerprint_before": "f685ba9e5d2a35839774e7fd226b0752",
+    "original_policy_fingerprint_after": "f685ba9e5d2a35839774e7fd226b0752",
+    "dacl_sha256_before": "caad8e6786a8a33a792465634b8a71c2f83c6354e9efcabcc467e559d890f9f2",
+    "dacl_sha256_after": "caad8e6786a8a33a792465634b8a71c2f83c6354e9efcabcc467e559d890f9f2"
+  },
+  "private_nonsecret_audit": "tests/tmp/hosted-note-trial-e2daea15-d7aa-42a7-9c97-dbc3d0e0bbe4",
+  "rollback": {
+    "performed": "original note restored and read back; exact dedicated access row disabled; normal sessions logged out",
+    "retained": "disabled dedicated account, immutable restored limit and two request receipts",
+    "do_not_repeat": "no re-arming, account recreation, new password prompt, broad grant, bulk deletion, employee change or main activation"
+  },
+  "boundaries": {
+    "production_touched": false,
+    "employee_page_changed": false,
+    "employee_permissions_changed": false,
+    "new_confirmation_mail_sent_by_trial": false,
+    "signup_repeated": false,
+    "previous_hosted_intake_or_photo_tests_repeated": false,
+    "broader_hosted_test_writes_enabled": false,
+    "production_writes_enabled": false,
+    "employee_browser_ui_checked_this_trial": false
+  },
+  "unverified": [
+    "reboot persistence (no company reboot performed)",
+    "current note visible through employee browser UI (this trial used actual dedicated entry and direct stored-record readback)",
+    "broader hosted TEST dedicated scopes and production dedicated login/writes; prior isolated proofs remain separate"
+  ],
+  "prior_proof": {
+    "focused_ci": "https://github.com/cynthia8527-dot/red-slip-viewer/actions/runs/48218868206",
+    "image_ci": "https://github.com/cynthia8527-dot/red-slip-viewer/actions/runs/48218868150",
+    "full_offline_baseline": "https://github.com/cynthia8527-dot/red-slip-viewer/actions/runs/48212794194",
+    "full_platform_baseline": "https://github.com/cynthia8527-dot/red-slip-viewer/actions/runs/48212794204"
+  }
+}

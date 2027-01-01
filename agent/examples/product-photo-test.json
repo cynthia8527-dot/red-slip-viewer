@@ -1,0 +1,9 @@
+{
+  "action": "photo.upload",
+  "kind": "product",
+  "id": "b8785b5d-92a8-4d0d-8cae-fa8002e65007",
+  "request_id": "16fa5f2a-f72e-49f4-acda-8c2faa85f58b",
+  "image_base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jRZkAAAAASUVORK5CYII=",
+  "content_type": "image/png",
+  "previous_storage_path": null
+}

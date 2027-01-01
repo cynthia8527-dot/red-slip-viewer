@@ -1,0 +1,131 @@
+{
+  "source_commit": "8186746a7b3a7708ffeb2c54c249d4aace0e1832",
+  "parent_snapshot": "306421d0d888fe4c350aeebc5070112b31f41659",
+  "verification": "pure synthetic isolated supplement; no production/company/home computer access",
+  "ci": "https://github.com/cynthia8527-dot/red-slip-viewer/actions/runs/48895985520",
+  "ci_result": {
+    "tests": 15,
+    "passed": 15,
+    "failed": 0,
+    "original_full_platform_and_image_jobs": "skipped"
+  },
+  "actual": {
+    "suite": "synthetic price periods and original employee history",
+    "platform": "PGlite PostgreSQL with synthetic Auth/REST adapter",
+    "remote_requests": 0,
+    "hosted_or_production_connections": 0,
+    "company_or_home_computer_used": false,
+    "cases": [
+      {
+        "label": "month boundary",
+        "rows": [
+          {
+            "id": "20f22e0a-4e20-418d-951d-139a7c2ee09b",
+            "unit_price": 70,
+            "unit": "kg",
+            "effective_date": "2026-11-15",
+            "end_date": "2026-11-30"
+          },
+          {
+            "id": "2ec8aa62-07e1-4fb7-9c4c-57a39aacef27",
+            "unit_price": 71,
+            "unit": "kg",
+            "effective_date": "2026-12-01",
+            "end_date": null
+          }
+        ],
+        "old_stop_is_new_start_minus_one": true,
+        "one_price_on_each_boundary": true
+      },
+      {
+        "label": "leap day",
+        "rows": [
+          {
+            "id": "4ca8df99-3b03-47d0-ae68-c1c227cd5c27",
+            "unit_price": 80,
+            "unit": "kg",
+            "effective_date": "2024-02-01",
+            "end_date": "2024-02-29"
+          },
+          {
+            "id": "a991d5f5-f048-4df0-ae83-2fb6de289aa3",
+            "unit_price": 82,
+            "unit": "kg",
+            "effective_date": "2024-03-01",
+            "end_date": null
+          }
+        ],
+        "old_stop_is_new_start_minus_one": true,
+        "one_price_on_each_boundary": true
+      },
+      {
+        "label": "year boundary",
+        "rows": [
+          {
+            "id": "c4b46ce5-0d5a-4b53-afb2-b39f78ff169e",
+            "unit_price": 90,
+            "unit": "kg",
+            "effective_date": "2026-11-01",
+            "end_date": "2026-12-31"
+          },
+          {
+            "id": "3cdedf70-6ded-4511-970d-657988476df6",
+            "unit_price": 93,
+            "unit": "kg",
+            "effective_date": "2027-01-01",
+            "end_date": null
+          }
+        ],
+        "old_stop_is_new_start_minus_one": true,
+        "one_price_on_each_boundary": true
+      }
+    ],
+    "employee_ui": {
+      "original_page_unchanged": true,
+      "synthetic_auth_rest_adapter": true,
+      "real_hosted_auth_tested": false,
+      "frozen_taipei_date": "2026-12-11",
+      "rows": [
+        {
+          "amount": "NT$ 71 / kg",
+          "range": "2026-12-01 ～ 現在",
+          "state": "目前使用"
+        },
+        {
+          "amount": "NT$ 70 / kg",
+          "range": "2026-11-15 ～ 2026-11-30",
+          "state": "已停用"
+        }
+      ],
+      "current_detail": {
+        "unit_price": 71,
+        "unit": "kg",
+        "effective_date": "2026-12-01"
+      },
+      "row_price_dates_matched": true,
+      "source_sha256": "8ea0b44e7fb58abda0482a94dfe8b6713042354155e1af38927620a813293ba0",
+      "screenshot_sha256": "e5d0b3a802034b4bb7532307e6c988d2efdcdfa5758b43652543e84462eb3152",
+      "api_get_paths": [
+        "/rest/v1/profiles",
+        "/rest/v1/products",
+        "/rest/v1/vendor_prices",
+        "/rest/v1/vendors"
+      ]
+    },
+    "completed_at": "2026-12-11T23:14:15.012Z"
+  },
+  "cleanup": "Passing test completed its finally block: browser, localhost server and PGlite DB closed",
+  "business_source_changes": 0,
+  "employee_page_changes": 0,
+  "hosted_sql_or_data_changes": 0,
+  "earlier_attempts": {
+    "local_browser": "Cloud Chromium launcher lacked its executable; no local UI pass claimed",
+    "first_ci": "Synthetic read adapter omitted original UUID cursor pagination and UI did not load; adapter fixed, original UI/business SQL untouched",
+    "first_ci_url": "https://github.com/cynthia8527-dot/red-slip-viewer/actions/runs/48895485600"
+  },
+  "limits": [
+    "Auth and REST are synthetic adapters; this is not real hosted Auth/PostgREST or company browser acceptance",
+    "Month-boundary main case was checked on both employee history rows; leap/year cases were checked in PostgreSQL and the shared effective-price selector",
+    "Company reboot work remains in the separately scheduled Monday task; no machine was started or rebooted"
+  ]
+}

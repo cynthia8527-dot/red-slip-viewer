@@ -1,0 +1,14 @@
+{
+  "mode": "test-only",
+  "project_id": "zfcsuxihpakrsohvcwlr",
+  "credential_reference_only": true,
+  "text_normalization": "utf8-no-bom-lf",
+  "sha256": {
+    "agent/test-client.mjs": "7c042815ced8b821dc523054f0483a98b1fdb29dc0f95c47447ffddbe219af53",
+    "agent/test-session.mjs": "16789111fd8526445597fb2b8e14e7e78f0239f5430ee92414716d76aa3d70db",
+    "agent/run-test.mjs": "a3cb7b5fae39b665cf6f62b57f6dad4368261891f1a9f63af3886560ab8be740",
+    "agent/invoke-test.ps1": "b0c4c6b4fcaeddff747e60cef0da2c11eadb8065d2d53a2efe15393c8ab79a54",
+    "agent/probe-caller.ps1": "7c59aa21c62659e3bcfbc1aac83a5b99f24433734570365e504b6ee41068d42e",
+    "agent/scoped/client.mjs": "97531d4258ab106d05e7fc3aebcf926734ad40b74985e6882c5d0b98b0223508"
+  }
+}

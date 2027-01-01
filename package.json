@@ -8,7 +8,9 @@
     "test:cloud": "node tests/cloud/authenticated-smoke.mjs",
     "test:cloud:photos": "node tests/cloud/authenticated-product-photos.mjs",
     "test:cloud:shipment-photos": "node tests/cloud/authenticated-shipment-photos.mjs",
-    "test:rebuild": "node --test --test-reporter=tap tests/rebuild.test.mjs"
+    "test:rebuild": "node --test --test-reporter=tap tests/rebuild.test.mjs",
+    "test:agent-entry": "node --test --test-reporter=tap tests/agent-entry.test.mjs",
+    "agent:test": "node agent/run-test.mjs"
   },
   "engines": {
     "node": ">=22.13.0"

@@ -1,0 +1,57 @@
+{
+  "checked_at": "2026-12-09T01:47:46Z",
+  "project_ref": "zfcsuxihpakrsohvcwlr",
+  "base_commit": "9b19868a634cd0580e0504d5fe958a47436ee453",
+  "authorization": "Sentinel_486e0f7f1ca481918bdb26aa944aa758",
+  "authorization_scope": "One dedicated nonemployee TEST Auth account; only retained synthetic vendor note change, readback, restoration, revocation. No employee/main changes.",
+  "base_sql_sha256": "583813258b40b2a3ca713370b6777ff76cbdcedcb2f243d6923d5527995258dc",
+  "narrow_sql_sha256": "fed6f911aa1091ee66ca441d4a12f91ce7192c0072a75793c51e46a6b3ae8eeb",
+  "migrations": [
+    {
+      "version": "20261209014405",
+      "name": "install_factory_scoped_test_trial_base",
+      "success": true
+    },
+    {
+      "version": "20261209014410",
+      "name": "restrict_factory_test_trial_to_one_vendor_note",
+      "success": true
+    }
+  ],
+  "post_install": {
+    "grants": 0,
+    "limits": 0,
+    "employee_fingerprint_before_and_after": "421c11b91a3c02f66a4b20fc55e3bc1f",
+    "original_policy_fingerprint_before_and_after": "f685ba9e5d2a35839774e7fd226b0752",
+    "original_policy_filter": "public/storage policies excluding factory_agent_% and factory_note_trial_read",
+    "vendor_id": "d31a0dc7-d0f5-47de-97ed-5960b65702d4",
+    "note": "Synthetic test-only direct entry acceptance",
+    "business_note_changed": false
+  },
+  "original_pc": {
+    "computer": "DESKTOP-TA98K94",
+    "dedicated_credential_exists": false,
+    "official_url": "https://supabase.com/dashboard/sign-in?returnTo=%2Fproject%2Fzfcsuxihpakrsohvcwlr%2Fauth%2Fusers",
+    "visible_login_methods": [
+      "GitHub",
+      "ChatGPT",
+      "SSO",
+      "email/password"
+    ],
+    "dashboard_authenticated": false,
+    "auth_creation": "not_attempted_login_required",
+    "dedicated_login_write_restore_revoke": "not_verified"
+  },
+  "production": {
+    "mutations": 0,
+    "auth_changes": 0,
+    "deployment_changes": 0
+  },
+  "disposable_test": "One targeted PGlite test passed before installation; focused CI exercises the final test with rollback injection. Not a hosted dedicated identity acceptance.",
+  "remaining": [
+    "Owner completes official management sign-in as authorized cynthia identity; no Google option currently visible.",
+    "Official Auth account creation, exact UUID/no-profile verification, protected original-PC login.",
+    "Bind immutable target/original/trial note before granting only vendor.update; never add read scope.",
+    "Actual fixed-entry change/readback/restore, disable exact grant, reject same-identity write and replay."
+  ]
+}

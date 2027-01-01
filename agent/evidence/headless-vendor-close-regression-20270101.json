@@ -1,0 +1,43 @@
+{
+  "scope": "isolated synthetic vendor-picker regression only",
+  "production_changes": false,
+  "desktop_used": false,
+  "root_cause": "Native dialog close event queued after the next edit restored stale focus and scroll; a previous close could also clean a newly reopened picker.",
+  "red": {
+    "source": "713c01391ae38058d887d31090afbcd88778795b",
+    "run_id": 53160573304,
+    "job_id": 164620076917,
+    "assertion": "queued picker cleanup must not steal focus from the next edit",
+    "expected": "fItem",
+    "actual": "fVendor",
+    "observed_at": "2027-01-01T15:44:09.512Z"
+  },
+  "fix": {
+    "source": "a99828378bbfa8c43b8968736fbca2971076d99d",
+    "behavior": "Restore and clear close state synchronously before returning from selection/cancel/Escape; ignore late events when already cleaned or reopened.",
+    "timeouts_increased": false,
+    "assertions_removed": false,
+    "debug_removed": true
+  },
+  "green": {
+    "run_id": 53161226556,
+    "job_id": 164622092174,
+    "tests": 177,
+    "pass": 177,
+    "fail": 0,
+    "skipped": 0,
+    "original_case_passed": true,
+    "focus_regression_passed": true,
+    "immediate_reopen_regression_passed": true,
+    "real_auth_mail_postgrest_checks": "success",
+    "observed_at": "2027-01-01T15:51:28.761Z",
+    "full_rebuild": {
+      "run_id": 53161226557,
+      "fresh": "success",
+      "upgrade": "success",
+      "volume": "success",
+      "recovery": "success"
+    }
+  },
+  "formal_deployment": "Not deployed; OAuth rollout excludes existing employee HTML."
+}

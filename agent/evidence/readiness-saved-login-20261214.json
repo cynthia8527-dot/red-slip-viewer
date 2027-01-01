@@ -1,0 +1,78 @@
+{
+  "checked_at": "2026-12-14T00:14:36.600678Z",
+  "source_commit": "8cc4551dd13bf5421d9c0d093657475e634bd866",
+  "computer": "DESKTOP-TA98K94",
+  "original_windows_user_verified": true,
+  "administrator_token": false,
+  "restart_manifest_verified": true,
+  "observed_boot_utc": "2026-11-05T22:48:33.875962Z",
+  "original_saved_receipt_utc": "2026-12-09T03:57:09.5409551Z",
+  "protected_reference_last_write_utc": "2026-12-09T03:57:06.2780905Z",
+  "restart_boundary": {
+    "project_id": "zfcsuxihpakrsohvcwlr",
+    "observed_boot_utc": "2026-11-05T22:48:33.875962Z",
+    "saved_receipt_utc": "2026-12-09T03:57:09.5409551Z",
+    "password_prompt_count": 0,
+    "business_requests": 0,
+    "grant_changes": 0,
+    "status": "awaiting_normal_restart",
+    "restart_observed": false,
+    "login_tested": false,
+    "interpretation": "OS-reported boot precedes the original save; natural availability cannot be called a verified OS restart",
+    "private_receipt": "restart-receipt-b8f2e21a-80f6-4e96-bc6c-6e2b6cf64604.json"
+  },
+  "saved_login_reuse": {
+    "login": {
+      "project_id": "zfcsuxihpakrsohvcwlr",
+      "user_id": "955fcdd0-40e6-4d9a-b4f6-ac5d11e9ade0",
+      "login_verified": true,
+      "logout_confirmed": true,
+      "process_id": 12476
+    },
+    "business_requests": 0,
+    "project_id": "zfcsuxihpakrsohvcwlr",
+    "source_commit": "8cc4551dd13bf5421d9c0d093657475e634bd866",
+    "windows_user_match": true,
+    "password_prompt_count": 0,
+    "checked_at": "2026-12-14T00:14:36.600678Z",
+    "grant_changes": 0,
+    "test": "saved_TEST_login_reuse_without_observed_restart",
+    "computer": "DESKTOP-TA98K94",
+    "restart_verified": false,
+    "administrator_token": false,
+    "started_at": "2026-12-14T00:14:31.8489882Z",
+    "probe_exit_code": 0,
+    "private_dacl_unchanged": true,
+    "private_receipt": "reuse-receipt-67293a37-9b69-4529-9a0a-de086fc3614b.json",
+    "interpretation": "Existing original-user DPAPI reference successfully reused by a fresh process today; this is not reboot acceptance"
+  },
+  "protection": {
+    "dacl_sha256": "caad8e6786a8a33a792465634b8a71c2f83c6354e9efcabcc467e559d890f9f2",
+    "matches_20261209_dacl": true,
+    "dacl_unchanged_during_probe": true,
+    "protected_reference_not_rewritten": true,
+    "no_password_ciphertext_or_token_in_report": true
+  },
+  "boundaries": {
+    "new_password_prompts": 0,
+    "new_visible_windows_requested": 0,
+    "computer_restart_requested": false,
+    "foreground_control": false,
+    "business_requests": 0,
+    "grant_changes": 0,
+    "production_requests": 0,
+    "employee_page_changes": 0,
+    "credential_migration": false,
+    "new_main_account_or_activation": false
+  },
+  "transport_recovery": {
+    "exec_server_transport_interrupted_before_probe_receipts_existed": true,
+    "strict_match_reattached_same_original_machine": true,
+    "destination_checked_before_retry": true,
+    "subsequent_actual_probes_completed": true
+  },
+  "remaining": [
+    "Actual original Windows reboot persistence: not verified because OS boot timestamp predates save; do not force a restart",
+    "No business read/write/photo or production activation was tested in this background Auth-only check"
+  ]
+}

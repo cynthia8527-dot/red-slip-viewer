@@ -1,0 +1,103 @@
+{
+  "source_commit": "3c029e7067ef3a983543a8958fe41d47f90273c4",
+  "workflow_run": 48203742739,
+  "job_id": 147962457440,
+  "source_checks_run": 48203742662,
+  "previous_full_baseline": "d22ec38eacc5a9af6de32f0ab26c8b54efdaac04",
+  "previous_full_cases_rerun": false,
+  "receipt": {
+    "suite": "focused image readiness",
+    "previous_cases_rerun": false,
+    "remote_connections": 0,
+    "cases": [
+      {
+        "label": "normal-format",
+        "kind": "product",
+        "type": "image/jpeg",
+        "bytes": 15505,
+        "sha256": "2473e58e259dc4dce1327a9530d040216ff676641acdfe94f67ce75db0034bcf",
+        "upload": true,
+        "replay_single_object": true,
+        "private_download": true,
+        "browser_decode": true
+      },
+      {
+        "label": "normal-format",
+        "kind": "shipment",
+        "type": "image/jpeg",
+        "bytes": 15505,
+        "sha256": "2473e58e259dc4dce1327a9530d040216ff676641acdfe94f67ce75db0034bcf",
+        "upload": true,
+        "replay_single_object": true,
+        "private_download": true,
+        "browser_decode": true
+      },
+      {
+        "label": "normal-format",
+        "kind": "product",
+        "type": "image/webp",
+        "bytes": 8532,
+        "sha256": "fac7b004d567a2bb72c00b7a36d42a83c98b529205b8029fc15ffc10bfe6b18d",
+        "upload": true,
+        "replay_single_object": true,
+        "private_download": true,
+        "browser_decode": true
+      },
+      {
+        "label": "normal-format",
+        "kind": "shipment",
+        "type": "image/webp",
+        "bytes": 8532,
+        "sha256": "fac7b004d567a2bb72c00b7a36d42a83c98b529205b8029fc15ffc10bfe6b18d",
+        "upload": true,
+        "replay_single_object": true,
+        "private_download": true,
+        "browser_decode": true
+      },
+      {
+        "label": "size-boundary",
+        "kind": "shipment",
+        "type": "image/png",
+        "bytes": 10485759,
+        "sha256": "461050eba1ff9a93ef02e21febc51ca614f23b202d65eedd8e0dac70fdded56e",
+        "upload": true,
+        "replay_single_object": true,
+        "private_download": true,
+        "browser_decode": true
+      },
+      {
+        "label": "size-boundary",
+        "kind": "shipment",
+        "type": "image/png",
+        "bytes": 10485760,
+        "sha256": "ac31a24ffb88882537721495cd504617826ab7b61f3cb86ef5ae239ca372c41a",
+        "upload": true,
+        "replay_single_object": true,
+        "private_download": true,
+        "browser_decode": true
+      }
+    ],
+    "test_sql_sha256": "583813258b40b2a3ca713370b6777ff76cbdcedcb2f243d6923d5527995258dc",
+    "dedicated_normal_auth": true,
+    "browser": "158.0.8127.0",
+    "client_above_limit": {
+      "bytes": 10485761,
+      "rejected_before_rpc_and_storage": true
+    },
+    "server_above_limit": {
+      "bytes": 10485761,
+      "http_status": 400,
+      "no_object_or_link": true,
+      "stage_retired": true
+    },
+    "cleanup_zero": true,
+    "completed_at": "2026-12-09T01:21:14.597Z"
+  },
+  "hosted_test_mutations": 0,
+  "main_mutations": 0,
+  "company_dedicated_login_write_revoke": "not verified; blocked by absent dedicated hosted TEST identity and scoped permissions; no authority added",
+  "limits": [
+    "JPEG/WebP normal 640x480 each for both kinds; byte boundary tested with valid padded PNG.",
+    "The existing scoped executor was used against a disposable real platform; original-PC hosted dedicated login remains a separate acceptance."
+  ]
+}

@@ -1,3 +1,4 @@
+import {verifyScopedPlatform} from './scoped-platform.mjs';
 // Only a newly created local Docker platform; no remote URL or credentials accepted.
 import { spawn, spawnSync } from 'node:child_process';
 import { mkdtempSync, readFileSync, rmSync, cpSync, writeFileSync } from 'node:fs';
@@ -124,6 +125,7 @@ try {
     await runVolume({api,sql,status,token,session:login});
   }
   if(recoveryMode) await runRecovery({api,sql,token,container,accountId:account.id});
+  await verifyScopedPlatform({api,sql,status,employeeToken:token});
   await api('/auth/v1/logout?scope=global',{token,method:'POST'});
   await api('/auth/v1/admin/users/'+account.id,{method:'DELETE'});
   sql(read('tests/longevity/cleanup.sql'));

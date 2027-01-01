@@ -1,0 +1,20 @@
+{
+  "enabled": false,
+  "identity_mode": "dedicated-scoped",
+  "project_id": "icqdmzndjmxffnlciijs",
+  "expected_user_id": "",
+  "authorization_reference": "",
+  "allowed_actions": [
+    "read",
+    "photo.read",
+    "vendor.create",
+    "vendor.update",
+    "product.create",
+    "product.update",
+    "price.create",
+    "price.replace",
+    "shipment.create",
+    "shipment.update",
+    "photo.upload"
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "approval_message": "Sentinel_2eb07ccbef94819180e54b3c8e51eedd",
+  "main_test_caller_nonce_from_parent": "majiu-main-1796703780733-557655",
+  "offline_full": {
+    "passed": 172,
+    "failed": 0,
+    "skipped": 0,
+    "production_connections": 0
+  },
+  "focused": {
+    "passed": 20,
+    "failed": 0
+  },
+  "test_permission_schema_applied": true,
+  "test_enabled_readers": 0,
+  "cloud_negative_probe": "aborted after Supabase destructive-SQL confirmation; not retried",
+  "cloud_probe_passed": false,
+  "post_interrupt_check": {
+    "temporary_auth_users": 0,
+    "authorization_rows": 0,
+    "fixture_shipments": 1,
+    "fixture_photo_links": 1,
+    "original_note_restored": true
+  },
+  "production": {
+    "permission_schema_applied": false,
+    "dedicated_auth_exists": false,
+    "session_login_attempted": false,
+    "business_records_read": false,
+    "business_records_written": false,
+    "employee_permissions_changed": false,
+    "permission_structure_confirmation_required": true,
+    "auth_creation_pending_structure_confirmation": true
+  },
+  "private_skill_installed": false
+}

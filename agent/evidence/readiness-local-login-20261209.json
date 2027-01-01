@@ -1,0 +1,46 @@
+{
+  "checked_at": "2026-12-09T02:35:27.988Z",
+  "original_windows_user": true,
+  "fixture": "noncredential synthetic marker only",
+  "real_dpapi": true,
+  "fresh_successful_processes": 2,
+  "distinct_processes": true,
+  "mocked_auth_login_logout_each": 1,
+  "mismatched_uuid_denied_and_logged_out": true,
+  "no_marker_ciphertext_or_token_in_output": true,
+  "real_auth_requests": 0,
+  "real_credential_files_read": 0,
+  "grant_changes": 0,
+  "business_writes": 0,
+  "reboot_tested": false,
+  "hosted_dedicated_login_verified": false,
+  "account_metadata": {
+    "created_by_owner": true,
+    "email_confirmed": true,
+    "confirmation_sent_at": null,
+    "employee_profiles": 0,
+    "employee_allowlist_matches": 0,
+    "grants": 0,
+    "limits": 0
+  },
+  "original_policy_fingerprint": "f685ba9e5d2a35839774e7fd226b0752",
+  "employee_fingerprint": "421c11b91a3c02f66a4b20fc55e3bc1f",
+  "real_masked_prompt_launched": false,
+  "real_protected_login_file_created": false,
+  "full_baseline": {
+    "commit": "8439389166a2a8885f1be5685683e41e4611184d",
+    "offline_run": 48212794194,
+    "tests": 174,
+    "passed": 174,
+    "failed": 0,
+    "skipped": 0,
+    "platform_run": 48212794204,
+    "modes": [
+      "fresh",
+      "recovery",
+      "volume",
+      "upgrade"
+    ],
+    "all_success": true
+  }
+}

@@ -1,0 +1,716 @@
+{
+  "schema_version": 1,
+  "kind": "actual_original_pc_hosted_test_exact_actions",
+  "source_commit": "a4e2a35182f7db18b1e5426f13a5eca0274a6d99",
+  "checked_on": "2026-12-14",
+  "authorization": "Sentinel_03371ac33c9081919beda792afad7c20",
+  "project_id": "zfcsuxihpakrsohvcwlr",
+  "dedicated_user_id": "955fcdd0-40e6-4d9a-b4f6-ac5d11e9ade0",
+  "prefix": "AGENTACTION_dc8e4822b83f",
+  "entry": {
+    "computer": "DESKTOP-TA98K94",
+    "original_windows_user": true,
+    "administrator_token": false,
+    "background_only": true,
+    "invoke": "agent/invoke-test.ps1 -DedicatedScoped -CredentialFile <original protected reference> -OperationFile <immutable saved operation>",
+    "new_password_prompts": 0,
+    "new_accounts": 0,
+    "credentials_moved_or_published": false,
+    "business_writer": "normal dedicated nonemployee Auth; no admin/service business calls"
+  },
+  "guard": {
+    "exact_permits": 10,
+    "only_newly_created_owned_synthetic_records": true,
+    "resting_scopes": [
+      "vendor.update"
+    ],
+    "scopes_temporarily_changed_inside_each_transaction": true,
+    "context_rows_final": 0,
+    "dedicated_employee_profile_count": 0,
+    "old_note_trial_phase": "restored",
+    "old_note_unchanged": true,
+    "enabled_final": false,
+    "trial_enabled_final": false,
+    "ledger_before": 2,
+    "ledger_after": 12
+  },
+  "operations": [
+    {
+      "stage": "vendor-create",
+      "operation": {
+        "action": "vendor.create",
+        "request_id": "2a9c00a1-36df-4554-993c-7125e1c4ec26",
+        "data": {
+          "short_name": "AGENTACTION_dc8e4822b83f:MINIMUM_SYNTHETIC",
+          "note": "new TEST vendor before edit"
+        }
+      },
+      "result": {
+        "project_id": "zfcsuxihpakrsohvcwlr",
+        "record": {
+          "id": "2a9c00a1-36df-4554-993c-7125e1c4ec26",
+          "fax": null,
+          "code": null,
+          "note": "new TEST vendor before edit",
+          "email": null,
+          "phone": null,
+          "tax_id": null,
+          "address": null,
+          "is_active": true,
+          "is_hidden": false,
+          "created_at": "2026-12-14T00:46:12.304947+00:00",
+          "short_name": "AGENTACTION_dc8e4822b83f:MINIMUM_SYNTHETIC",
+          "updated_at": "2026-12-14T00:46:12.304947+00:00",
+          "source_note": null,
+          "billing_mode": null,
+          "contact_name": null,
+          "invoice_title": null,
+          "billing_address": null
+        },
+        "replayed": false
+      }
+    },
+    {
+      "stage": "vendor-update",
+      "operation": {
+        "action": "vendor.update",
+        "id": "2a9c00a1-36df-4554-993c-7125e1c4ec26",
+        "expected_updated_at": "2026-12-14T00:46:12.304947+00:00",
+        "request_id": "66594b33-5c8f-45d9-9a25-a090f0e9542f",
+        "data": {
+          "note": "MINIMUM_ENTRY_UI_READBACK AGENTACTION_dc8e4822b83f"
+        }
+      },
+      "result": {
+        "project_id": "zfcsuxihpakrsohvcwlr",
+        "record": {
+          "id": "2a9c00a1-36df-4554-993c-7125e1c4ec26",
+          "fax": null,
+          "code": null,
+          "note": "MINIMUM_ENTRY_UI_READBACK AGENTACTION_dc8e4822b83f",
+          "email": null,
+          "phone": null,
+          "tax_id": null,
+          "address": null,
+          "is_active": true,
+          "is_hidden": false,
+          "created_at": "2026-12-14T00:46:12.304947+00:00",
+          "short_name": "AGENTACTION_dc8e4822b83f:MINIMUM_SYNTHETIC",
+          "updated_at": "2026-12-14T00:48:11.279052+00:00",
+          "source_note": null,
+          "billing_mode": null,
+          "contact_name": null,
+          "invoice_title": null,
+          "billing_address": null
+        },
+        "replayed": false
+      }
+    },
+    {
+      "stage": "product-create",
+      "operation": {
+        "action": "product.create",
+        "request_id": "675fee10-02e5-4d35-ac40-88c2976a7022",
+        "data": {
+          "name": "AGENTACTION_dc8e4822b83f:MINIMUM_ITEM",
+          "material": "SYNTHETIC_STEEL",
+          "vendor_id": "2a9c00a1-36df-4554-993c-7125e1c4ec26",
+          "unit_price": 70,
+          "unit": "kg",
+          "effective_date": "2026-12-07",
+          "price_note": "AGENTACTION_dc8e4822b83f initial price"
+        }
+      },
+      "result": {
+        "project_id": "zfcsuxihpakrsohvcwlr",
+        "price": {
+          "id": "3aa9cc18-5e96-462d-9933-073d35b95e33",
+          "note": "AGENTACTION_dc8e4822b83f initial price",
+          "unit": "kg",
+          "end_date": null,
+          "vendor_id": "2a9c00a1-36df-4554-993c-7125e1c4ec26",
+          "created_at": "2026-12-14T00:48:15.536499+00:00",
+          "product_id": "675fee10-02e5-4d35-ac40-88c2976a7022",
+          "unit_price": 70,
+          "updated_at": "2026-12-14T00:48:15.536499+00:00",
+          "vendor_name": "AGENTACTION_dc8e4822b83f:MINIMUM_SYNTHETIC",
+          "process_name": null,
+          "effective_date": "2026-12-07",
+          "minimum_charge": null
+        },
+        "product": {
+          "id": "675fee10-02e5-4d35-ac40-88c2976a7022",
+          "name": "AGENTACTION_dc8e4822b83f:MINIMUM_ITEM",
+          "material": "SYNTHETIC_STEEL",
+          "is_active": true,
+          "created_at": "2026-12-14T00:48:15.536499+00:00",
+          "updated_at": "2026-12-14T00:48:15.536499+00:00",
+          "process_notes": null,
+          "standard_process": null,
+          "reference_photo_path": null,
+          "quick_create_request_id": null,
+          "quick_create_request_fingerprint": null
+        },
+        "replayed": false
+      }
+    },
+    {
+      "stage": "price-replace",
+      "operation": {
+        "action": "price.replace",
+        "id": "3aa9cc18-5e96-462d-9933-073d35b95e33",
+        "expected_updated_at": "2026-12-14T00:48:15.536499+00:00",
+        "request_id": "70fec6cb-38f1-4f12-8f02-9d39b4e07848",
+        "data": {
+          "unit_price": 71,
+          "effective_date": "2026-12-14",
+          "note": "AGENTACTION_dc8e4822b83f replacement"
+        }
+      },
+      "result": {
+        "project_id": "zfcsuxihpakrsohvcwlr",
+        "record": {
+          "id": "6364bd7b-ff2c-4714-a0e7-885e46f060f6",
+          "note": "AGENTACTION_dc8e4822b83f replacement",
+          "unit": "kg",
+          "end_date": null,
+          "vendor_id": "2a9c00a1-36df-4554-993c-7125e1c4ec26",
+          "created_at": "2026-12-14T00:49:23.93762+00:00",
+          "product_id": "675fee10-02e5-4d35-ac40-88c2976a7022",
+          "unit_price": 71,
+          "updated_at": "2026-12-14T00:49:23.93762+00:00",
+          "vendor_name": "AGENTACTION_dc8e4822b83f:MINIMUM_SYNTHETIC",
+          "process_name": null,
+          "effective_date": "2026-12-14",
+          "minimum_charge": null
+        },
+        "replayed": false
+      }
+    },
+    {
+      "stage": "vendor-second",
+      "operation": {
+        "action": "vendor.create",
+        "request_id": "958b732c-fb29-42c8-95cb-db0eb25657ff",
+        "data": {
+          "short_name": "AGENTACTION_dc8e4822b83f:SECOND",
+          "note": "second synthetic vendor for initial price route"
+        }
+      },
+      "result": {
+        "project_id": "zfcsuxihpakrsohvcwlr",
+        "record": {
+          "id": "958b732c-fb29-42c8-95cb-db0eb25657ff",
+          "fax": null,
+          "code": null,
+          "note": "second synthetic vendor for initial price route",
+          "email": null,
+          "phone": null,
+          "tax_id": null,
+          "address": null,
+          "is_active": true,
+          "is_hidden": false,
+          "created_at": "2026-12-14T00:49:28.540175+00:00",
+          "short_name": "AGENTACTION_dc8e4822b83f:SECOND",
+          "updated_at": "2026-12-14T00:49:28.540175+00:00",
+          "source_note": null,
+          "billing_mode": null,
+          "contact_name": null,
+          "invoice_title": null,
+          "billing_address": null
+        },
+        "replayed": false
+      }
+    },
+    {
+      "stage": "price-create",
+      "operation": {
+        "action": "price.create",
+        "request_id": "093e0ef3-3b6e-4fbf-9254-2b1addaa7435",
+        "data": {
+          "vendor_id": "958b732c-fb29-42c8-95cb-db0eb25657ff",
+          "product_id": "675fee10-02e5-4d35-ac40-88c2976a7022",
+          "unit_price": 80,
+          "unit": "kg",
+          "effective_date": "2026-12-14",
+          "note": "AGENTACTION_dc8e4822b83f independent initial price"
+        }
+      },
+      "result": {
+        "project_id": "zfcsuxihpakrsohvcwlr",
+        "record": {
+          "id": "56d2f001-9bf6-4d94-8389-522a6c65e36d",
+          "note": "AGENTACTION_dc8e4822b83f independent initial price",
+          "unit": "kg",
+          "end_date": null,
+          "vendor_id": "958b732c-fb29-42c8-95cb-db0eb25657ff",
+          "created_at": "2026-12-14T00:50:47.603435+00:00",
+          "product_id": "675fee10-02e5-4d35-ac40-88c2976a7022",
+          "unit_price": 80,
+          "updated_at": "2026-12-14T00:50:47.603435+00:00",
+          "vendor_name": "AGENTACTION_dc8e4822b83f:SECOND",
+          "process_name": null,
+          "effective_date": "2026-12-14",
+          "minimum_charge": null
+        },
+        "replayed": false
+      }
+    },
+    {
+      "stage": "shipment-create",
+      "operation": {
+        "action": "shipment.create",
+        "request_id": "00e86f5e-5823-41c5-b50d-843d44be0cdf",
+        "data": {
+          "vendor_id": "2a9c00a1-36df-4554-993c-7125e1c4ec26",
+          "product_id": "675fee10-02e5-4d35-ac40-88c2976a7022",
+          "weight_kg": 3,
+          "intake_group_label": "AGENTACTION_dc8e4822b83f intake",
+          "received_date": "2026-12-14",
+          "note": "AGENTACTION_dc8e4822b83f new intake"
+        }
+      },
+      "result": {
+        "project_id": "zfcsuxihpakrsohvcwlr",
+        "replayed": false,
+        "shipment": {
+          "id": "af02147e-e169-4bfe-9148-cca4c59d37ce",
+          "note": "AGENTACTION_dc8e4822b83f new intake",
+          "boxes": null,
+          "status": "未開始",
+          "urgent": false,
+          "is_demo": false,
+          "process": null,
+          "due_date": null,
+          "location": "蘆洲",
+          "material": null,
+          "weigh_at": null,
+          "item_name": "AGENTACTION_dc8e4822b83f:MINIMUM_ITEM",
+          "vendor_id": "2a9c00a1-36df-4554-993c-7125e1c4ec26",
+          "voided_at": null,
+          "voided_by": null,
+          "weight_kg": 3,
+          "cannot_mix": false,
+          "created_at": "2026-12-14T00:50:49.90971+00:00",
+          "product_id": "675fee10-02e5-4d35-ac40-88c2976a7022",
+          "shipped_at": null,
+          "updated_at": "2026-12-14T00:50:49.90971+00:00",
+          "batch_label": null,
+          "vendor_name": "AGENTACTION_dc8e4822b83f:MINIMUM_SYNTHETIC",
+          "void_reason": null,
+          "intake_groups": {
+            "id": "3e46eb99-3cec-4d16-a3c4-98adcdbdfb4e",
+            "label": "AGENTACTION_dc8e4822b83f intake",
+            "received_date": "2026-12-14"
+          },
+          "unit_snapshot": null,
+          "intake_group_id": "3e46eb99-3cec-4d16-a3c4-98adcdbdfb4e",
+          "create_request_id": "00e86f5e-5823-41c5-b50d-843d44be0cdf",
+          "unit_price_snapshot": null,
+          "minimum_charge_snapshot": null,
+          "calculated_amount_snapshot": null,
+          "create_request_fingerprint": "6e211fb76620a258b2c8ba9ecb5538f16e6b1cb33b9542408a1833920e056fc4"
+        }
+      }
+    },
+    {
+      "stage": "shipment-ship",
+      "operation": {
+        "action": "shipment.update",
+        "id": "af02147e-e169-4bfe-9148-cca4c59d37ce",
+        "expected_updated_at": "2026-12-14T00:50:49.90971+00:00",
+        "request_id": "7e67a817-2ec3-4a1f-b098-498a2190629d",
+        "data": {
+          "status": "已出貨",
+          "note": "MINIMUM_SHIPMENT_READBACK AGENTACTION_dc8e4822b83f"
+        }
+      },
+      "result": {
+        "project_id": "zfcsuxihpakrsohvcwlr",
+        "replayed": false,
+        "shipment": {
+          "id": "af02147e-e169-4bfe-9148-cca4c59d37ce",
+          "note": "MINIMUM_SHIPMENT_READBACK AGENTACTION_dc8e4822b83f",
+          "boxes": null,
+          "status": "已出貨",
+          "urgent": false,
+          "is_demo": false,
+          "process": null,
+          "due_date": null,
+          "location": "蘆洲",
+          "material": null,
+          "weigh_at": null,
+          "item_name": "AGENTACTION_dc8e4822b83f:MINIMUM_ITEM",
+          "vendor_id": "2a9c00a1-36df-4554-993c-7125e1c4ec26",
+          "voided_at": null,
+          "voided_by": null,
+          "weight_kg": 3,
+          "cannot_mix": false,
+          "created_at": "2026-12-14T00:50:49.90971+00:00",
+          "product_id": "675fee10-02e5-4d35-ac40-88c2976a7022",
+          "shipped_at": "2026-12-14T00:52:05.265711+00:00",
+          "updated_at": "2026-12-14T00:52:05.265797+00:00",
+          "batch_label": null,
+          "vendor_name": "AGENTACTION_dc8e4822b83f:MINIMUM_SYNTHETIC",
+          "void_reason": null,
+          "intake_groups": {
+            "id": "3e46eb99-3cec-4d16-a3c4-98adcdbdfb4e",
+            "label": "AGENTACTION_dc8e4822b83f intake",
+            "received_date": "2026-12-14"
+          },
+          "unit_snapshot": "kg",
+          "intake_group_id": "3e46eb99-3cec-4d16-a3c4-98adcdbdfb4e",
+          "create_request_id": "00e86f5e-5823-41c5-b50d-843d44be0cdf",
+          "unit_price_snapshot": 71,
+          "minimum_charge_snapshot": null,
+          "calculated_amount_snapshot": 213,
+          "create_request_fingerprint": "6e211fb76620a258b2c8ba9ecb5538f16e6b1cb33b9542408a1833920e056fc4"
+        }
+      }
+    },
+    {
+      "stage": "product-photo",
+      "operation": {
+        "action": "photo.upload",
+        "kind": "product",
+        "id": "675fee10-02e5-4d35-ac40-88c2976a7022",
+        "request_id": "d97ef688-c72c-43e9-983a-535582706115",
+        "content_type": "image/png",
+        "previous_storage_path": null,
+        "sha256": "76bbb937891e3fa08b97d1c75d963b9c50ee28a70a428694c0ad252b49ce0723"
+      },
+      "result": {
+        "project_id": "zfcsuxihpakrsohvcwlr",
+        "product": {
+          "id": "675fee10-02e5-4d35-ac40-88c2976a7022",
+          "name": "AGENTACTION_dc8e4822b83f:MINIMUM_ITEM",
+          "material": "SYNTHETIC_STEEL",
+          "is_active": true,
+          "created_at": "2026-12-14T00:48:15.536499+00:00",
+          "updated_at": "2026-12-14T00:52:10.993945+00:00",
+          "process_notes": null,
+          "standard_process": null,
+          "reference_photo_path": "products/675fee10-02e5-4d35-ac40-88c2976a7022/agent-d97ef688-c72c-43e9-983a-535582706115-76bbb937891e3fa08b97d1c75d963b9c50ee28a70a428694c0ad252b49ce0723.png",
+          "quick_create_request_id": null,
+          "quick_create_request_fingerprint": null
+        },
+        "replayed": false,
+        "storage_path": "products/675fee10-02e5-4d35-ac40-88c2976a7022/agent-d97ef688-c72c-43e9-983a-535582706115-76bbb937891e3fa08b97d1c75d963b9c50ee28a70a428694c0ad252b49ce0723.png",
+        "sha256": "76bbb937891e3fa08b97d1c75d963b9c50ee28a70a428694c0ad252b49ce0723"
+      }
+    },
+    {
+      "stage": "shipment-photo",
+      "operation": {
+        "action": "photo.upload",
+        "kind": "shipment",
+        "id": "af02147e-e169-4bfe-9148-cca4c59d37ce",
+        "request_id": "69349502-e2f4-4e11-8e2b-bcb79702ba89",
+        "content_type": "image/png",
+        "sha256": "76bbb937891e3fa08b97d1c75d963b9c50ee28a70a428694c0ad252b49ce0723"
+      },
+      "result": {
+        "project_id": "zfcsuxihpakrsohvcwlr",
+        "photo": {
+          "id": "54bab4d8-6ace-4c3c-9087-64a33eb17ff4",
+          "caption": null,
+          "created_at": "2026-12-14T00:55:25.911161+00:00",
+          "shipment_id": "af02147e-e169-4bfe-9148-cca4c59d37ce",
+          "storage_path": "shipments/af02147e-e169-4bfe-9148-cca4c59d37ce/agent-69349502-e2f4-4e11-8e2b-bcb79702ba89-76bbb937891e3fa08b97d1c75d963b9c50ee28a70a428694c0ad252b49ce0723.png"
+        },
+        "replayed": false,
+        "storage_path": "shipments/af02147e-e169-4bfe-9148-cca4c59d37ce/agent-69349502-e2f4-4e11-8e2b-bcb79702ba89-76bbb937891e3fa08b97d1c75d963b9c50ee28a70a428694c0ad252b49ce0723.png",
+        "sha256": "76bbb937891e3fa08b97d1c75d963b9c50ee28a70a428694c0ad252b49ce0723"
+      }
+    }
+  ],
+  "readback": {
+    "vendor": {
+      "project_id": "zfcsuxihpakrsohvcwlr",
+      "record": {
+        "id": "2a9c00a1-36df-4554-993c-7125e1c4ec26",
+        "code": null,
+        "short_name": "AGENTACTION_dc8e4822b83f:MINIMUM_SYNTHETIC",
+        "invoice_title": null,
+        "billing_mode": null,
+        "tax_id": null,
+        "contact_name": null,
+        "phone": null,
+        "fax": null,
+        "address": null,
+        "email": null,
+        "billing_address": null,
+        "note": "MINIMUM_ENTRY_UI_READBACK AGENTACTION_dc8e4822b83f",
+        "source_note": null,
+        "is_active": true,
+        "created_at": "2026-12-14T00:46:12.304947+00:00",
+        "updated_at": "2026-12-14T00:48:11.279052+00:00",
+        "is_hidden": false
+      }
+    },
+    "prices": {
+      "project_id": "zfcsuxihpakrsohvcwlr",
+      "records": [
+        {
+          "id": "3aa9cc18-5e96-462d-9933-073d35b95e33",
+          "vendor_name": "AGENTACTION_dc8e4822b83f:MINIMUM_SYNTHETIC",
+          "product_id": "675fee10-02e5-4d35-ac40-88c2976a7022",
+          "process_name": null,
+          "unit": "kg",
+          "unit_price": 70,
+          "effective_date": "2026-12-07",
+          "note": "AGENTACTION_dc8e4822b83f initial price",
+          "created_at": "2026-12-14T00:48:15.536499+00:00",
+          "updated_at": "2026-12-14T00:49:23.93762+00:00",
+          "minimum_charge": null,
+          "vendor_id": "2a9c00a1-36df-4554-993c-7125e1c4ec26",
+          "end_date": "2026-12-13"
+        },
+        {
+          "id": "56d2f001-9bf6-4d94-8389-522a6c65e36d",
+          "vendor_name": "AGENTACTION_dc8e4822b83f:SECOND",
+          "product_id": "675fee10-02e5-4d35-ac40-88c2976a7022",
+          "process_name": null,
+          "unit": "kg",
+          "unit_price": 80,
+          "effective_date": "2026-12-14",
+          "note": "AGENTACTION_dc8e4822b83f independent initial price",
+          "created_at": "2026-12-14T00:50:47.603435+00:00",
+          "updated_at": "2026-12-14T00:50:47.603435+00:00",
+          "minimum_charge": null,
+          "vendor_id": "958b732c-fb29-42c8-95cb-db0eb25657ff",
+          "end_date": null
+        },
+        {
+          "id": "6364bd7b-ff2c-4714-a0e7-885e46f060f6",
+          "vendor_name": "AGENTACTION_dc8e4822b83f:MINIMUM_SYNTHETIC",
+          "product_id": "675fee10-02e5-4d35-ac40-88c2976a7022",
+          "process_name": null,
+          "unit": "kg",
+          "unit_price": 71,
+          "effective_date": "2026-12-14",
+          "note": "AGENTACTION_dc8e4822b83f replacement",
+          "created_at": "2026-12-14T00:49:23.93762+00:00",
+          "updated_at": "2026-12-14T00:49:23.93762+00:00",
+          "minimum_charge": null,
+          "vendor_id": "2a9c00a1-36df-4554-993c-7125e1c4ec26",
+          "end_date": null
+        }
+      ],
+      "next_cursor": null
+    },
+    "shipment": {
+      "project_id": "zfcsuxihpakrsohvcwlr",
+      "record": {
+        "id": "af02147e-e169-4bfe-9148-cca4c59d37ce",
+        "vendor_name": "AGENTACTION_dc8e4822b83f:MINIMUM_SYNTHETIC",
+        "item_name": "AGENTACTION_dc8e4822b83f:MINIMUM_ITEM",
+        "product_id": "675fee10-02e5-4d35-ac40-88c2976a7022",
+        "material": null,
+        "process": null,
+        "boxes": null,
+        "weight_kg": 3,
+        "weigh_at": null,
+        "location": "蘆洲",
+        "status": "已出貨",
+        "due_date": null,
+        "urgent": false,
+        "note": "MINIMUM_SHIPMENT_READBACK AGENTACTION_dc8e4822b83f",
+        "shipped_at": "2026-12-14T00:52:05.265711+00:00",
+        "created_at": "2026-12-14T00:50:49.90971+00:00",
+        "updated_at": "2026-12-14T00:52:05.265797+00:00",
+        "is_demo": false,
+        "intake_group_id": "3e46eb99-3cec-4d16-a3c4-98adcdbdfb4e",
+        "batch_label": null,
+        "cannot_mix": false,
+        "voided_at": null,
+        "void_reason": null,
+        "voided_by": null,
+        "unit_price_snapshot": 71,
+        "unit_snapshot": "kg",
+        "minimum_charge_snapshot": null,
+        "calculated_amount_snapshot": 213,
+        "vendor_id": "2a9c00a1-36df-4554-993c-7125e1c4ec26",
+        "create_request_id": "00e86f5e-5823-41c5-b50d-843d44be0cdf",
+        "create_request_fingerprint": "6e211fb76620a258b2c8ba9ecb5538f16e6b1cb33b9542408a1833920e056fc4"
+      }
+    },
+    "photos": [
+      {
+        "kind": "product",
+        "bytes": 22480,
+        "download_sha256": "76bbb937891e3fa08b97d1c75d963b9c50ee28a70a428694c0ad252b49ce0723",
+        "replay": {
+          "project_id": "zfcsuxihpakrsohvcwlr",
+          "product": {
+            "id": "675fee10-02e5-4d35-ac40-88c2976a7022",
+            "name": "AGENTACTION_dc8e4822b83f:MINIMUM_ITEM",
+            "material": "SYNTHETIC_STEEL",
+            "is_active": true,
+            "created_at": "2026-12-14T00:48:15.536499+00:00",
+            "updated_at": "2026-12-14T00:52:10.993945+00:00",
+            "process_notes": null,
+            "standard_process": null,
+            "reference_photo_path": "products/675fee10-02e5-4d35-ac40-88c2976a7022/agent-d97ef688-c72c-43e9-983a-535582706115-76bbb937891e3fa08b97d1c75d963b9c50ee28a70a428694c0ad252b49ce0723.png",
+            "quick_create_request_id": null,
+            "quick_create_request_fingerprint": null
+          },
+          "replayed": true,
+          "storage_path": "products/675fee10-02e5-4d35-ac40-88c2976a7022/agent-d97ef688-c72c-43e9-983a-535582706115-76bbb937891e3fa08b97d1c75d963b9c50ee28a70a428694c0ad252b49ce0723.png",
+          "sha256": "76bbb937891e3fa08b97d1c75d963b9c50ee28a70a428694c0ad252b49ce0723"
+        },
+        "association_count": 1
+      },
+      {
+        "kind": "shipment",
+        "bytes": 22480,
+        "download_sha256": "76bbb937891e3fa08b97d1c75d963b9c50ee28a70a428694c0ad252b49ce0723",
+        "replay": {
+          "project_id": "zfcsuxihpakrsohvcwlr",
+          "photo": {
+            "id": "54bab4d8-6ace-4c3c-9087-64a33eb17ff4",
+            "caption": null,
+            "created_at": "2026-12-14T00:55:25.911161+00:00",
+            "shipment_id": "af02147e-e169-4bfe-9148-cca4c59d37ce",
+            "storage_path": "shipments/af02147e-e169-4bfe-9148-cca4c59d37ce/agent-69349502-e2f4-4e11-8e2b-bcb79702ba89-76bbb937891e3fa08b97d1c75d963b9c50ee28a70a428694c0ad252b49ce0723.png"
+          },
+          "replayed": true,
+          "storage_path": "shipments/af02147e-e169-4bfe-9148-cca4c59d37ce/agent-69349502-e2f4-4e11-8e2b-bcb79702ba89-76bbb937891e3fa08b97d1c75d963b9c50ee28a70a428694c0ad252b49ce0723.png",
+          "sha256": "76bbb937891e3fa08b97d1c75d963b9c50ee28a70a428694c0ad252b49ce0723"
+        },
+        "association_count": 1
+      }
+    ]
+  },
+  "revoked_server_replay": {
+    "project_id": "zfcsuxihpakrsohvcwlr",
+    "same_committed_request_id": "2a9c00a1-36df-4554-993c-7125e1c4ec26",
+    "http_status": 403,
+    "sqlstate": "42501",
+    "message": "Exact TEST action trial is disabled or expired",
+    "checked_at": "2026-12-14T00:58:43.474Z",
+    "logout_confirmed": true
+  },
+  "employee_ui": {
+    "project_id": "zfcsuxihpakrsohvcwlr",
+    "mode": "real hosted TEST data; original employee page source; headless original PC",
+    "writer_identity_mode": "separate normal dedicated account",
+    "ui_reader_role": "admin",
+    "ui_business_writes": 0,
+    "api_response_mocks": 0,
+    "headless": true,
+    "sdk_package": "supabase-browser-sdk@2.116.0 (lock-integrity verified isolated tarball)",
+    "pages": {
+      "vendor_note_visible": true,
+      "price_dates_and_product_photo_visible": true,
+      "shipped_amount_note_and_photo_visible": true
+    },
+    "screenshots": [
+      {
+        "file": "employee-vendor.png",
+        "sha256": "5142b077ae7e54f8dbe67d621309f8ef3aa4749ad10ee878386b2becdd85aaae"
+      },
+      {
+        "file": "employee-price-product.png",
+        "sha256": "487d151c7cb345e76f9fe58a2e9cfe9428e73b06491b899ece456c0e5945c7b3"
+      },
+      {
+        "file": "employee-shipment-photo.png",
+        "sha256": "17bc2559c332a278fdaa5b9963ee0f853d8b1b940550d0eca292b07d3531b7df"
+      }
+    ],
+    "price_history_rows": [
+      {
+        "amount": "NT$ 71 / kg",
+        "range": "2026-12-14 ～ 現在"
+      },
+      {
+        "amount": "NT$ 70 / kg",
+        "range": "2026-12-07 ～ 2026-12-13"
+      }
+    ],
+    "completed_at": "2026-12-14T00:59:52.159Z",
+    "reader_logout_confirmed": true
+  },
+  "page_sources": {
+    "vendors/index.html": {
+      "normalized_sha256": "0fc272b659ce7b871c7274eaa3b0dc9219292db4252a1b2b17dca116d16e7060",
+      "matches_main_ignoring_line_endings": true,
+      "matches_employee_checkout_ignoring_line_endings": false
+    },
+    "calculator/index.html": {
+      "normalized_sha256": "8ea0b44e7fb58abda0482a94dfe8b6713042354155e1af38927620a813293ba0",
+      "matches_main_ignoring_line_endings": true,
+      "matches_employee_checkout_ignoring_line_endings": false
+    },
+    "board/index.html": {
+      "normalized_sha256": "97b914d734ad1fe49803ccb7ede90d2797dbb599c349a8d4a7b741727d1bbfda",
+      "matches_main_ignoring_line_endings": true,
+      "matches_employee_checkout_ignoring_line_endings": false
+    }
+  },
+  "migration_status": {
+    "installed": true,
+    "version": "20261214004136",
+    "name": "restrict_dedicated_test_actions_to_exact_saved_requests",
+    "target": "hosted TEST only",
+    "source_and_stored_sql_sha256": "50e49eaa16332503e3fff3c79be0a0f27909141d1d76738b395acbddc33d7ccf",
+    "parent_stop_received_after_install": true,
+    "retried_after_stop": false,
+    "drop_statements": 0,
+    "truncate_statements": 0,
+    "delete_statement": "line 103 removes only private.factory_action_trial_context for current backend + transaction + dedicated UUID",
+    "update_statements": "lines 92/102 temporarily set/restore scopes for WHERE user_id=uid inside guarded exact permitted transaction",
+    "audit_delete_tokens": "lines 39/43/44 reject deleting run/permit audit",
+    "business_row_delete_or_reset": false,
+    "rollback_now": "both exact-user enable flags false; no schema removal, bulk deletion or re-arming performed"
+  },
+  "employee_profile_fingerprint": "421c11b91a3c02f66a4b20fc55e3bc1f",
+  "employee_profile_matches_prior": true,
+  "current_original_policy_canonical_fingerprint": {
+    "algorithm": "md5(string_agg(to_jsonb(pg_policies_row)::text, comma order by schemaname,tablename,policyname)); excludes factory_agent_% and factory_note_trial_read",
+    "value": "4167e091a689a35a24d7146f37e16f07",
+    "comparison_to_older_different_formula": "not asserted"
+  },
+  "ci": {
+    "real_disposable": "https://github.com/cynthia8527-dot/red-slip-viewer/actions/runs/49186284198",
+    "exact_action_job": 151310715578,
+    "minimum_scopes_job": 151310715557,
+    "conclusion": "success",
+    "source": "https://github.com/cynthia8527-dot/red-slip-viewer/actions/runs/49186284201",
+    "mock_results_not_substituted_for_this_hosted_receipt": true
+  },
+  "attempt_history": [
+    {
+      "stage": "employee-ui",
+      "issue": "missing local pinned SDK, before reader login",
+      "resolution": "isolated public npm 2.116.0 tarball verified against committed lock SHA512; no dependency lock changes"
+    },
+    {
+      "stage": "prices-final",
+      "issue": "unsupported read action rejected client-side",
+      "resolution": "new correctly typed read stage final-prices; no business write sent"
+    },
+    {
+      "stage": "local-readiness-unit",
+      "issue": "local @electric-sql/pglite dependency absent; suite did not execute",
+      "resolution": "no pass claimed locally; complete source and platform checks passed on a4e2a35 CI, and evidence commit source CI must run"
+    }
+  ],
+  "retained": "new clearly prefixed fake records, both photos, exact permits and request audit retained for review; no cleanup deletion",
+  "private_nonsecret_case": "tests/tmp/hosted-actions-dc8e4822b83f",
+  "boundaries": {
+    "production_requests": 0,
+    "production_deployment": false,
+    "employee_html_changed": false,
+    "employee_roles_changed": false,
+    "browser_foreground_taken": false,
+    "company_reboot_performed": false
+  },
+  "unverified": [
+    "Public hosted TEST frontend URL/deployed assets not independently opened; unchanged main employee source served locally against actual hosted TEST with isolated config",
+    "Sibling older employee checkout 503a0ada differs from main; it was not changed or used as a substitute for current main",
+    "Production dedicated writer remains unactivated; no production business mutation",
+    "Original Windows reboot persistence still awaiting a boot after credential save; fresh process login is not reboot proof"
+  ]
+}
