@@ -1,0 +1,253 @@
+{
+  "checked_at": "2027-01-01T16:11:11.837680+00:00",
+  "mode": "public GET only; no credentials, cookies, Auth sessions or config writes",
+  "pages": [
+    {
+      "chain": [
+        {
+          "url": "https://cynthia8527-dot.github.io/red-slip-viewer/board/oauth/consent/",
+          "status": 200,
+          "location": null,
+          "content_type": "text/html; charset=utf-8",
+          "bytes": 3854,
+          "sha256": "76b0061f31b33b88b429c29f2e2b12f957d48b74948416f78de6620b8725ee57",
+          "title": "麻啾專用連線｜工廠程式"
+        }
+      ],
+      "final_url": "https://cynthia8527-dot.github.io/red-slip-viewer/board/oauth/consent/",
+      "final_status": 200
+    },
+    {
+      "chain": [
+        {
+          "url": "https://cynthia8527-dot.github.io/red-slip-viewer/board//oauth/consent/",
+          "status": 200,
+          "location": null,
+          "content_type": "text/html; charset=utf-8",
+          "bytes": 3854,
+          "sha256": "76b0061f31b33b88b429c29f2e2b12f957d48b74948416f78de6620b8725ee57",
+          "title": "麻啾專用連線｜工廠程式"
+        }
+      ],
+      "final_url": "https://cynthia8527-dot.github.io/red-slip-viewer/board//oauth/consent/",
+      "final_status": 200
+    },
+    {
+      "chain": [
+        {
+          "url": "https://cynthia8527-dot.github.io/red-slip-viewer/board/oauth/consent/?authorization_id=synthetic-path-only",
+          "status": 200,
+          "location": null,
+          "content_type": "text/html; charset=utf-8",
+          "bytes": 3854,
+          "sha256": "76b0061f31b33b88b429c29f2e2b12f957d48b74948416f78de6620b8725ee57",
+          "title": "麻啾專用連線｜工廠程式"
+        }
+      ],
+      "final_url": "https://cynthia8527-dot.github.io/red-slip-viewer/board/oauth/consent/?authorization_id=synthetic-path-only",
+      "final_status": 200
+    },
+    {
+      "chain": [
+        {
+          "url": "https://cynthia8527-dot.github.io/red-slip-viewer/board//oauth/consent/?authorization_id=synthetic-path-only",
+          "status": 200,
+          "location": null,
+          "content_type": "text/html; charset=utf-8",
+          "bytes": 3854,
+          "sha256": "76b0061f31b33b88b429c29f2e2b12f957d48b74948416f78de6620b8725ee57",
+          "title": "麻啾專用連線｜工廠程式"
+        }
+      ],
+      "final_url": "https://cynthia8527-dot.github.io/red-slip-viewer/board//oauth/consent/?authorization_id=synthetic-path-only",
+      "final_status": 200
+    }
+  ],
+  "browser_standard_module_resolution": [
+    {
+      "base": "https://cynthia8527-dot.github.io/red-slip-viewer/board/oauth/consent/",
+      "imports": [
+        {
+          "path": "../../../config.js",
+          "url": "https://cynthia8527-dot.github.io/red-slip-viewer/config.js"
+        },
+        {
+          "path": "../../../agent/headless/consent/config.mjs",
+          "url": "https://cynthia8527-dot.github.io/red-slip-viewer/agent/headless/consent/config.mjs"
+        },
+        {
+          "path": "../../../agent/headless/consent/controller.mjs",
+          "url": "https://cynthia8527-dot.github.io/red-slip-viewer/agent/headless/consent/controller.mjs"
+        }
+      ]
+    },
+    {
+      "base": "https://cynthia8527-dot.github.io/red-slip-viewer/board//oauth/consent/",
+      "imports": [
+        {
+          "path": "../../../config.js",
+          "url": "https://cynthia8527-dot.github.io/red-slip-viewer/board/config.js"
+        },
+        {
+          "path": "../../../agent/headless/consent/config.mjs",
+          "url": "https://cynthia8527-dot.github.io/red-slip-viewer/board/agent/headless/consent/config.mjs"
+        },
+        {
+          "path": "../../../agent/headless/consent/controller.mjs",
+          "url": "https://cynthia8527-dot.github.io/red-slip-viewer/board/agent/headless/consent/controller.mjs"
+        }
+      ]
+    }
+  ],
+  "module_http": [
+    {
+      "chain": [
+        {
+          "url": "https://cynthia8527-dot.github.io/red-slip-viewer/config.js",
+          "status": 200,
+          "location": null,
+          "content_type": "application/javascript; charset=utf-8",
+          "bytes": 1809,
+          "sha256": "a0e3f59c0b00e938b83ba738ba0bfd4847a11296c52ffa1ff9e03c82ace85079"
+        }
+      ],
+      "final_url": "https://cynthia8527-dot.github.io/red-slip-viewer/config.js",
+      "final_status": 200
+    },
+    {
+      "chain": [
+        {
+          "url": "https://cynthia8527-dot.github.io/red-slip-viewer/agent/headless/consent/config.mjs",
+          "status": 200,
+          "location": null,
+          "content_type": "text/javascript; charset=utf-8",
+          "bytes": 241,
+          "sha256": "a9968efaa8ac9cab71c15cc1806311e4fbabdf487e250f0acc7309c05bb788ae"
+        }
+      ],
+      "final_url": "https://cynthia8527-dot.github.io/red-slip-viewer/agent/headless/consent/config.mjs",
+      "final_status": 200
+    },
+    {
+      "chain": [
+        {
+          "url": "https://cynthia8527-dot.github.io/red-slip-viewer/agent/headless/consent/controller.mjs",
+          "status": 200,
+          "location": null,
+          "content_type": "text/javascript; charset=utf-8",
+          "bytes": 2386,
+          "sha256": "b3d3c727e9af7ebba90252d59ae7639a2a452db067d9706342bb93d849f88339"
+        }
+      ],
+      "final_url": "https://cynthia8527-dot.github.io/red-slip-viewer/agent/headless/consent/controller.mjs",
+      "final_status": 200
+    },
+    {
+      "chain": [
+        {
+          "url": "https://cynthia8527-dot.github.io/red-slip-viewer/board/config.js",
+          "status": 404,
+          "location": null,
+          "content_type": "text/html; charset=utf-8",
+          "bytes": 9379,
+          "sha256": "b620507312c5e97566a3c6cfaf99144fefc18a0da7d941401dfa0f5f58fb0368",
+          "title": "Page not found &middot; GitHub Pages"
+        }
+      ],
+      "final_url": "https://cynthia8527-dot.github.io/red-slip-viewer/board/config.js",
+      "final_status": 404
+    },
+    {
+      "chain": [
+        {
+          "url": "https://cynthia8527-dot.github.io/red-slip-viewer/board/agent/headless/consent/config.mjs",
+          "status": 404,
+          "location": null,
+          "content_type": "text/html; charset=utf-8",
+          "bytes": 9379,
+          "sha256": "b620507312c5e97566a3c6cfaf99144fefc18a0da7d941401dfa0f5f58fb0368",
+          "title": "Page not found &middot; GitHub Pages"
+        }
+      ],
+      "final_url": "https://cynthia8527-dot.github.io/red-slip-viewer/board/agent/headless/consent/config.mjs",
+      "final_status": 404
+    },
+    {
+      "chain": [
+        {
+          "url": "https://cynthia8527-dot.github.io/red-slip-viewer/board/agent/headless/consent/controller.mjs",
+          "status": 404,
+          "location": null,
+          "content_type": "text/html; charset=utf-8",
+          "bytes": 9379,
+          "sha256": "b620507312c5e97566a3c6cfaf99144fefc18a0da7d941401dfa0f5f58fb0368",
+          "title": "Page not found &middot; GitHub Pages"
+        }
+      ],
+      "final_url": "https://cynthia8527-dot.github.io/red-slip-viewer/board/agent/headless/consent/controller.mjs",
+      "final_status": 404
+    }
+  ],
+  "official_docs": "https://supabase.com/docs/guides/auth/oauth-server/getting-started",
+  "official_auth_source": "https://github.com/supabase/auth/blob/v2.196.0/internal/api/oauthserver/authorize.go",
+  "official_studio_source": "https://github.com/supabase/supabase/blob/eebd1f8a849a7c3f8a40cc25d9096982f5e527ed/apps/studio/components/interfaces/Auth/OAuthApps/OAuthServerSettingsForm.tsx",
+  "official_auth_join": {
+    "trim_trailing_site_slash": true,
+    "add_path_leading_slash_when_missing": true,
+    "both_path_spellings_result": "https://cynthia8527-dot.github.io/red-slip-viewer/board/oauth/consent/",
+    "hosted_auth_build_version_verified": false
+  },
+  "studio_preview": {
+    "raw_site_plus_path": true,
+    "leading_path_preview_has_double_slash": true,
+    "relative_path_preview_is_canonical": true
+  },
+  "actual_browser": {
+    "canonical_page_message": "連線尚未就緒。請從麻啾的私人平台連線入口開始。",
+    "double_slash_page_message": "正在確認連線…",
+    "double_slash_navigation_does_not_normalize": true,
+    "login_or_password_used": false
+  },
+  "live_relative_input": {
+    "value": "oauth/consent/",
+    "required": false,
+    "pattern": "",
+    "type": "text",
+    "valid": true,
+    "validation_message": "",
+    "aria_invalid": "false",
+    "save_button_enabled": true,
+    "save_button_type": "submit",
+    "save_button_has_form": true,
+    "all_native_form_elements_valid": true
+  },
+  "published_studio_validation": "Enabled OAuth requires only a nonempty trimmed authorization path; no slash regex in published form schema. This is source evidence, not a captured hosted management response.",
+  "callback": {
+    "url": "https://chatgpt.com/connector/oauth/P8M_jDTQxKRs",
+    "actual_existing_platform_draft_rechecked": true,
+    "registration": "User-Defined OAuth Client",
+    "token_endpoint_auth": "none",
+    "new_plugin_created": false
+  },
+  "prior_auto_review_denial": "雖已核准正式接通，但目前填入的 `/oauth/consent/` 會產生雙斜線預覽並可能中斷正式 OAuth 流程；應先改為已驗證的相對路徑 `oauth/consent/` 再儲存。",
+  "one_incremental_normal_submission": {
+    "path": "oauth/consent/",
+    "enabled": true,
+    "dynamic_registration": false,
+    "new_evidence": "Actual canonical/double-slash page and module HTTP, native validity, official pinned builder, owner approval reread",
+    "explicit_auto_review_denial_observed": false,
+    "waited_for_official_feedback_ms": 20000,
+    "official_success_or_error_message_observed": false,
+    "reloaded_enabled": false,
+    "outcome": "not persisted; exact failure layer unknown; no further submission",
+    "api_workaround": false
+  },
+  "limits": [
+    "No captured management HTTP status or response body",
+    "Cannot attribute non-persistence to frontend logic, transport, backend validation, or platform policy without response evidence",
+    "No real hosted OAuth redirect while server remains disabled",
+    "Actual dedicated OAuth, refresh/new Dot/attachment acceptance still not completed"
+  ],
+  "new_formal_deployments": 0,
+  "business_or_employee_data_writes": 0
+}
