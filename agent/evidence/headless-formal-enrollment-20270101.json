@@ -32,5 +32,14 @@
   "existing_oauth_apps": 0,
   "management_identity_not_daily_identity": true,
   "platform_callback_observed": "https://chatgpt.com/connector/oauth/P8M_jDTQxKRs",
-  "platform_form_created_plugin": false
+  "platform_form_created_plugin": false,
+  "oauth_save_status": "denied by auto-review; not executed; cancelled draft and observed disabled",
+  "oauth_save_denial_reason": "New OAuth configuration and callback/entry not explicitly approved; consent page not yet deployed",
+  "oauth_save_retried": false,
+  "consent_candidate_source": "4846cef54a0976bfd1a90414815f2d99705d0660",
+  "consent_ci_run": 53157899755,
+  "consent_ci_job": 164611574589,
+  "consent_ci_focused_checks": "success",
+  "full_current_platform_run": "in_progress",
+  "actual_Dot_attachment_tested": false
 }
