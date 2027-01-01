@@ -1,0 +1,35 @@
+name: Consent path regression
+on:
+  push:
+    paths: ['board/oauth/consent/**', 'agent/headless/consent/**', 'tests/headless/consent*.test.mjs', '.github/workflows/consent-paths.yml']
+  pull_request:
+    paths: ['board/oauth/consent/**', 'agent/headless/consent/**', 'tests/headless/consent*.test.mjs', '.github/workflows/consent-paths.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  consent-paths:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24.19.0'
+          package-manager-cache: false
+      - uses: pnpm/action-setup@v6
+        with:
+          version: 11.19.0
+          run_install: false
+      - run: pnpm install --frozen-lockfile
+      - run: sudo apt-get update -qq && sudo apt-get install -y fonts-noto-cjk
+      - name: Both path spellings, narrow phones and fixed consent security
+        run: node --test tests/headless/consent-paths.test.mjs tests/headless/consent.test.mjs tests/headless/consent-ui.test.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: consent-path-synthetic-review
+          path: tests/tmp/consent-paths/
+          retention-days: 14

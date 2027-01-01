@@ -6,9 +6,9 @@
 <section id="consent" hidden><h2 id="clientName"></h2><p>連接後可依交辦讀取、新增或修改廠商、商品、價格、進出貨及相關照片。不能刪除業務資料、已掛照片或歷史原圖，也不能管理員工帳號。</p><p id="scopes"></p><button id="approve">同意連接</button><button id="deny">拒絕並返回</button></section>
 </main><script type="module">
 import {createClient} from 'https://esm.sh/@supabase/supabase-js@2.117.2';
-import {resolveConfig} from '../../../config.js';
-import config from '../../../agent/headless/consent/config.mjs';
-import {createConsentController} from '../../../agent/headless/consent/controller.mjs';
+import {resolveConfig} from '/red-slip-viewer/config.js';
+import config from '/red-slip-viewer/agent/headless/consent/config.mjs';
+import {createConsentController} from '/red-slip-viewer/agent/headless/consent/controller.mjs';
 const $=id=>document.getElementById(id),authorizationId=new URL(location.href).searchParams.get('authorization_id');let busy=false;
 function message(s){$('message').textContent=s}function view(d){if(!d)return;$('login').hidden=true;$('consent').hidden=false;$('clientName').textContent='連接 '+d.clientName;$('scopes').textContent='登入資料範圍：'+d.scopes.join('、');message('請確認後選擇是否連接。')}
 function buttons(disabled){for(const b of document.querySelectorAll('button'))b.disabled=disabled}
