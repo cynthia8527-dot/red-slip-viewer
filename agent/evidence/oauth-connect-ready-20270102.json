@@ -1,0 +1,103 @@
+{
+  "phase_complete": false,
+  "owner_backend_error_message": "Sentinel_fc6a816fe3c88191a86a254fc516837b",
+  "error": "OAUTH_SERVER_AUTHORIZATION_PATH must be a valid URL path starting with \"/\"",
+  "consent_fix": {
+    "pr": 14,
+    "source": "02c4ab8fba3ea37c3975318a4e22a6a4155f13b9",
+    "main_merge": "7f1868f91a052d0564bc355a679d55abb427f526",
+    "ci_run": 53167058416,
+    "ci_job": 164640388490,
+    "tests": 5,
+    "passed": 5,
+    "failed": 0,
+    "skipped": 0,
+    "browser_cases": 6,
+    "widths": [
+      320,
+      360,
+      390
+    ],
+    "artifact": 18412656337,
+    "artifact_sha256": "3ac123d87db8a94c3773117ba5081855b49e023274d335613cd4c0ad81463cc1",
+    "production_single_and_double_browser_pass": true,
+    "authorization_id_preserved": true,
+    "unrelated_next_not_followed": true,
+    "both_html_sha256": "4ec1426893747d3b5478daadb93f9d6b2b83f6035943bb9667821e21f44ec310",
+    "fixed_imports": 3,
+    "all_three_modules_http": 200
+  },
+  "oauth": {
+    "enabled_saved_and_reloaded": true,
+    "authorization_path": "/oauth/consent/",
+    "dynamic_registration": false,
+    "site_url_unchanged": "https://cynthia8527-dot.github.io/red-slip-viewer/board/",
+    "public_discovery_status": 200,
+    "public_client_count": 1,
+    "public_client_id": "64d8adda-fb1e-4c76-bd4c-3c455d4be798",
+    "redirect_uri": "https://chatgpt.com/connector/oauth/P8M_jDTQxKRs",
+    "client_secret_created": false,
+    "registration": "Manual Public",
+    "normal_ui_only": true,
+    "not_api_workaround": true
+  },
+  "consent_public_binding": {
+    "main": "ac930a76370f5fe7bbe708a7c1c4703e7eae7a23",
+    "pages_run": 53168029338,
+    "pages_conclusion": "success",
+    "public_client_and_callback_http_readback": true
+  },
+  "identity_metadata": {
+    "checked_at": "2027-01-01T16:44:12.987707Z",
+    "user_id": "a6d5c633-501a-4e5d-9852-32098949997a",
+    "auth_role": "authenticated",
+    "email_confirmed": true,
+    "scope_count": 12,
+    "employee_profiles": 0,
+    "allowlist": 0,
+    "business_requests": 0,
+    "photo_stages": 0,
+    "management_check_not_daily_login": true
+  },
+  "mcp": {
+    "version": 1,
+    "new_environment_names": [
+      "FACTORY_AGENT_USER_ID",
+      "FACTORY_AGENT_APPROVAL_REFERENCE",
+      "FACTORY_AGENT_OAUTH_CLIENT_ID",
+      "FACTORY_AGENT_ENABLED"
+    ],
+    "bindings_saved_at": "2027-01-01T16:46:06Z",
+    "no_secret_credentials_stored_in_source": true,
+    "fixed_uuid_client_auth_required": true,
+    "metadata_get_http": 200,
+    "anonymous_post_http": 401,
+    "anonymous_post_error": "authentication_required",
+    "challenge_present": true,
+    "probe_credentials_sent": false,
+    "file_origin_allowlist": "empty; actual attachment origin not yet verified"
+  },
+  "platform": {
+    "plugin_id": "plugin_asdk_app_6b37d8d319fc81918253e80ec6081e46",
+    "name": "辰峯工廠專用後台",
+    "private_created": true,
+    "oauth_discovery_succeeded": true,
+    "client_auth_method": "none",
+    "base_scopes": [
+      "openid"
+    ],
+    "actual_dedicated_login_complete": false,
+    "current_stage": "Actual OAuth flow is at dedicated account masked password page, not management login",
+    "management_login_required_again": false
+  },
+  "not_verified": [
+    "actual dedicated OAuth consent/token issuance",
+    "platform protected refresh persistence",
+    "formal OAuth expiry/refresh",
+    "new Dot without desktop",
+    "actual Dot attachment upload/readback"
+  ],
+  "business_writes": 0,
+  "employee_changes": 0,
+  "stages_2_to_4": "paused"
+}

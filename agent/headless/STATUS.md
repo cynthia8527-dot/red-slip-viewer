@@ -1,3 +1,23 @@
+## 最新：OAuth已正常保存，單一client／平台入口已建，待專用登入
+
+本人畫面揭示相對path被後端拒絕，不再未知。PR14僅修已發布同意頁3個import至固定 `/red-slip-viewer/` 根路徑；5項相關測試0fail/0skip、單／雙路×320/360/390共6組，authorization_id、無關next拒絕、固定approve/deny回呼及員工storage不變全過。正式兩路實際Chrome與HTTP已驗，hash `4ec1426893747d3b5478daadb93f9d6b2b83f6035943bb9667821e21f44ec310`、必要模組200，不再破圖。source02c4ab8、merge7f1868f、CI53167058416、artifact18412656337。
+
+帶新證據走**同一官方UI正常審核**，`/oauth/consent/`已保存、reload仍enabled=true/DCR=false、SiteURL原值不變。公開OAuth discovery200。唯一public client `64d8adda-fb1e-4c76-bd4c-3c455d4be798`（未產secret），唯一URI仍 `https://chatgpt.com/connector/oauth/P8M_jDTQxKRs`，平台在恢復後重新讀出相同值，未猜URI。
+
+main ac930a7僅把公開client/callback綁到原config，Pages53168029338success／HTTP讀回正確。正式同意頁單一來源是 **board/oauth/consent/index.html@main**；PR10較早agent/headless/consent/index.html候選仍屬歷史，勿拿舊相對路徑覆蓋正式修正。
+
+16:44:12Z正式只讀核：原專用UUID非員工/allowlist0、authenticated/email confirmed、原12scopes enabled、business request/photo-stage0、OAuth client1。只新增4個本函式專用公開綁定env，未讀舊secret值。16:46:06Z已存，實際MCP metadata200，匿名POST401且有Bearer challenge，沒有任何匿名業務存取。這是**必認證受限入口**，不是開匿名寫入；沒有正式業務試寫。照片host名單仍空，真附件未驗。
+
+私人平台plugin `plugin_asdk_app_6b37d8d319fc81918253e80ec6081e46`已建，名「辰峯工廠專用後台」，normal OAuth discovery成功、public client none、base openid。Continue已真正導至原GitHub Pages專用OAuth頁，先前快取空config以正常reload一次後已顯示「專用密碼」遮罩欄位。現在待剛建立專用帳號的一次正常登入／明示同意，**不是再登入管理Supabase**。不讀或代填密碼、不保存token，refresh只歸平台。
+
+新證據 `../evidence/oauth-connect-ready-20270102.json`。還未實驗正式專用登入、真正新Dot／platform refresh保存及跨到期、真Dot附件，不可宣稱第1階段完成。原隔離續期／兩類照片已過證據不重跑，02–04仍停。回退：本函式FACTORY_AGENT_ENABLED=false即停，撤唯一client同意／平台連線；必要時OAuth off，僅此grant可單獨撤回，保留員工、業務、舊價與歷史照片。
+
+## 00:32 已取得正式後端明確錯誤（覆蓋下列未知／相對格式建議）
+
+本人實際畫面Sentinel_fc6a816fe3c88191a86a254fc516837b已核實回報：`Failed to update OAuth server settings: OAUTH_SERVER_AUTHORIZATION_PATH must be a valid URL path starting with "/"`。因此相對path雖原生valid，**正式後端拒絕缺首slash**，不再是未知，也不可再叫本人按相對格式。
+
+只修已批准新增同意頁的三個import為固定同origin `/red-slip-viewer/` 根路徑，令單／雙slash頁載入同一controller/config；不跳轉、不丟authorization_id，不接受next或改SiteURL／員工。最小PR14 source02c4ab8，匯入契約先red後green＋控制器4/4通過，6組合成瀏覽器增量CI進行中。測過及正式兩路驗證後，才用新證據按原23:34批准走正常審核保存必須的 `/oauth/consent/`。不是讓本人代繞前導格式拒絕；本人接管未交還前不改頁。MCP維持封閉。
+
 ## 00:21 唯讀保存診斷／明早核對包
 
 本輪Save 0次、正式變更0、未重跑測試。現有官方頁可用且無登入牆，off/Save disabled，沒有可見等待或錯誤。正式15:55–16:16Z project logs無configuration回應，只見Auth discovery404 feature_disabled；無紀錄不代表管理後端沒收到。health complete且無告警，不等於保存正常。現有console的enableScopedOAuthPublish缺org-slug警告屬Organization OAuth發布功能，沒有證據是本案權限不足；不改旗標。

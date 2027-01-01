@@ -1,3 +1,5 @@
+> **已被本人實際後端錯誤取代：勿照下文相對path重送。** Sentinel_fc6a816fe3c88191a86a254fc516837b明示 `OAUTH_SERVER_AUTHORIZATION_PATH must be a valid URL path starting with "/"`。目前正以PR14修同意頁固定模組根路徑，待單／雙slash正式驗過後，才走正常平台審核保存 `/oauth/consent/`。原SiteURL／員工不動，MCP封閉。下文保留為此前診斷歷史，不是現行操作指示。
+
 # OAuth路徑正常平台審核證據｜2027-01-02
 
 ## 結論與安全設定
