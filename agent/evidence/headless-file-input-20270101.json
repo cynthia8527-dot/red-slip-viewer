@@ -1,0 +1,141 @@
+{
+  "source_commit": "b38989050946f5ca6aa3d3cd3ffb1ff452f05acf",
+  "ci_run": 53152514877,
+  "ci_job": 164594680129,
+  "artifact_id": 18406683017,
+  "artifact_sha256": "70e60f6bea13c35fd61a4530072bd24dc826f9333a1decc5c77882c009b16616",
+  "report": {
+    "suite": "headless dedicated expiry, pending prices, original pages and private Storage",
+    "remote_connections": 0,
+    "desktop_used": false,
+    "production_changes": false,
+    "credentials_written_to_files": false,
+    "actual_new_Dot_chat_tested": false,
+    "pgTAP": {
+      "passed": 9,
+      "output": "/tmp/factory-headless-aH9JAO/supabase/tests/headless.test.sql .. ok\nAll tests successful.\nFiles=1, Tests=9,  0 wallclock secs ( 0.02 usr +  0.00 sys =  0.02 CPU)\nResult: PASS\n"
+    },
+    "actual_normal_dedicated_auth_created": true,
+    "edge_adapter_compiles_and_defaults_disabled": true,
+    "employee_ui": [
+      {
+        "stage": "pending",
+        "candidate_original_product_page": true,
+        "candidate_original_month_filter": true,
+        "width": 360,
+        "product_price": "待補價",
+        "history": [
+          {
+            "amount": "待補價",
+            "range": "最早 ～ 現在"
+          }
+        ],
+        "month_pending_not_zero": true,
+        "photo_decoded": true,
+        "ui_business_writes": 0,
+        "api_response_mocks": 0,
+        "isolated_photo_bucket_alias_only": true,
+        "source_hashes": {
+          "calculator/index.html": "338ed1bc0c85678d1b82824f01cfadc1300a7f4ef7b4fb1cd4c90e85a907a150",
+          "board/index.html": "d21a51fbc404bae072e14c8fab89b93340d701df47f2fb7131a635c61d4c515d"
+        }
+      },
+      {
+        "stage": "priced",
+        "candidate_original_product_page": true,
+        "candidate_original_month_filter": true,
+        "width": 360,
+        "product_price": "NT$ 45.5 / kg",
+        "history": [
+          {
+            "amount": "NT$ 46 / kg",
+            "range": "2027-01-02 ～ 現在"
+          },
+          {
+            "amount": "NT$ 45.5 / kg",
+            "range": "2027-01-01 ～ 2027-01-01"
+          },
+          {
+            "amount": "待補價",
+            "range": "最早 ～ 2026-12-31"
+          }
+        ],
+        "month_pending_not_zero": true,
+        "photo_decoded": true,
+        "ui_business_writes": 0,
+        "api_response_mocks": 0,
+        "isolated_photo_bucket_alias_only": true,
+        "source_hashes": {
+          "calculator/index.html": "338ed1bc0c85678d1b82824f01cfadc1300a7f4ef7b4fb1cd4c90e85a907a150",
+          "board/index.html": "d21a51fbc404bae072e14c8fab89b93340d701df47f2fb7131a635c61d4c515d"
+        }
+      }
+    ],
+    "business": {
+      "fixtures": {
+        "vendor_id": "c7d5a4a0-9504-4a8e-9834-1df9e617cf24",
+        "product_id": "bd3bf237-8e8f-4e56-bc29-61b940c63c5d",
+        "shipment_id": "5e8ae1b1-8023-4745-92d3-1d34cd4c2c3a",
+        "date": "2027-01-01"
+      },
+      "unknown_price_is_null": true,
+      "unknown_amount_is_null": true,
+      "monthly_unknown_excluded": true,
+      "price_dates_and_unit_matched": true,
+      "metadata_and_photo_preserve_prices": true,
+      "product_original_photo_preserved": true,
+      "both_photo_replays_no_duplicates": true,
+      "both_same_entry_download_hashes_match": true
+    },
+    "file_inputs": {
+      "official_file_params_schema": true,
+      "source": "local synthetic host file, not actual ChatGPT attachment",
+      "download_without_factory_authorization": true,
+      "original_bytes_preserved": true,
+      "read_result_is_mcp_image_content": true
+    },
+    "actual_refresh": {
+      "original_iat": 1798814178,
+      "original_exp": 1798814358,
+      "old_token_rejected": {
+        "observed_at": "2027-01-01T14:39:19.427Z",
+        "epoch": 1798814359,
+        "http_status": 401
+      },
+      "renewed_iat": 1798814359,
+      "renewed_exp": 1798814539,
+      "same_dedicated_subject": true,
+      "refresh_rotated": true,
+      "new_process_read_and_write_pass": true,
+      "password_reentered": false,
+      "credentials_only_in_memory": true,
+      "oauth_client_registration_flow_tested": false
+    },
+    "oauth": {
+      "real_registered_local_client": true,
+      "public_client_no_secret": true,
+      "pkce_and_state_validated": true,
+      "normal_token_rejected_on_bound_resource": true,
+      "original_iat": 1798814360,
+      "original_exp": 1798814540,
+      "old_token_rejected": {
+        "observed_at": "2027-01-01T14:42:21.852Z",
+        "epoch": 1798814541,
+        "http_status": 401
+      },
+      "renewed_iat": 1798814542,
+      "renewed_exp": 1798814722,
+      "same_dedicated_subject_and_client": true,
+      "fresh_process_read_and_write_after_expiry": true,
+      "refresh_token_rotated": true,
+      "revoked_grant_refresh_denied": true,
+      "revoked_refresh_http_status": 400,
+      "platform_managed_store_or_real_Dot_chat_tested": false,
+      "credentials_only_in_memory": true
+    },
+    "revocation_rejects_replay": true,
+    "nonemployee_dedicated_writer": true,
+    "completed_at": "2027-01-01T14:42:23.155Z",
+    "cleanup": "fresh disposable stack and volumes removed in finally"
+  }
+}

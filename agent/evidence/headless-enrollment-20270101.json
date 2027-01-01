@@ -1,0 +1,11 @@
+{
+  "database": "isolated in-process PostgreSQL, not hosted Auth",
+  "unedited_template_rejected": true,
+  "exact_alias_uuid_only": true,
+  "twelve_scopes_enrolled": true,
+  "existing_enrollment_not_overwritten": true,
+  "independent_revocation": true,
+  "employee_profile_unchanged": true,
+  "production_connections": 0,
+  "receipt_saved_at": "2027-01-01T14:40:09.608637+00:00"
+}
