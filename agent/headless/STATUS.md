@@ -1,3 +1,15 @@
+## OAuth新設定被平台擋住（未執行）
+
+平台 Add custom MCP server 的原草稿已給出精確 callback `https://chatgpt.com/connector/oauth/P8M_jDTQxKRs`；原ChatGPT本人session可用，不需重登。草稿URL固定原專案 `https://icqdmzndjmxffnlciijs.supabase.co/functions/v1/factory-agent-mcp`，OAuth模式，未勾風險確認、未建立plugin。分頁1347404137須保留，不重建以免callback變動。
+
+嘗試儲存正式OAuth Server（enabled=true、authorization path=`oauth/consent/`、dynamic=false）被自動安全審核拒絕，理由：此新增OAuth設定／入口未獲明確核准，且同意頁尚未上線。沒有重試或改用API。Cancel後實際讀回enabled=false、Save disabled。讀取主對話截至Sentinel_013cf294952c8191b09034a88a5b914d（本人建帳好了）未見新增OAuth明確批准。須由主線取得精確新增設定批准後，先部署並核實同意頁，再重試同一Save一次，不跳過平台。
+
+新增同意頁草稿在 `agent/headless/consent/`，目前client/redirect空值會關閉表單；固定專用UUID／email，官方SDK session只在記憶體，不讀管理登入，不做業務寫入。3筆控制器測試通過；新320／360／390手機渲染測試本機缺瀏覽器，官方下載CDN403，待原CI補驗，不冒充已過。既有MCP到期／原圖success證據維持b3898905。
+
+## 23:08 最新狀態（覆蓋以下較早盤點）
+
+本人已在官方UI建立唯一專用身分，email confirmed，UUID `a6d5c633-501a-4e5d-9852-32098949997a`。依12/30既定批准已啟用該一列12scopes；必要唯讀驗證員工profile／allowlist0、請求及照片暫存0，原政策及員工指紋與啟用前一致。回條 `agent/evidence/headless-formal-enrollment-20270101.json`。這是正式帳號／權限設定證據，不是專用帳號業務登入成功。尚未部署MCP、啟用OAuth或建立平台連線，真Dot附件／新對話未驗。管理登入已完成，不要求重登。
+
 # 2027-01-01 第一階段交接
 
 本輪範圍只有原公司程式長期後台。PR #10 保持 draft，未合併、未部署，未使用公司機或家機，未寫正式業務資料或更改正式權限。
