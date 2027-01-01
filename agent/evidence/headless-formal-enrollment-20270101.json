@@ -40,6 +40,23 @@
   "consent_ci_run": 53157899755,
   "consent_ci_job": 164611574589,
   "consent_ci_focused_checks": "success",
-  "full_current_platform_run": "in_progress",
-  "actual_Dot_attachment_tested": false
+  "full_current_platform_run": "success",
+  "actual_Dot_attachment_tested": false,
+  "auth_role_verified_at": "2027-01-01T15:25:30.166749Z",
+  "auth_role": "authenticated",
+  "public_jwks_algorithms": [
+    "ES256"
+  ],
+  "public_jwks_key_count": 1,
+  "offline_ci_first_attempt": {
+    "run": 53157899668,
+    "job": 164611657816,
+    "passed": 174,
+    "failed": 1,
+    "skipped": 0,
+    "failure": "existing vendor-visibility test waitForResponse timeout at line168; no application change made"
+  },
+  "offline_ci_single_diagnostic_rerun_job": 164613211225,
+  "full_current_platform_receipt": "headless-consent-platform-20270101.json",
+  "offline_ci_single_diagnostic_rerun_conclusion": "failure, same case and line; no further retry"
 }

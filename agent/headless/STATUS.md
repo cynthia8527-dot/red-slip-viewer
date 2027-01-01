@@ -4,7 +4,7 @@
 
 嘗試儲存正式OAuth Server（enabled=true、authorization path=`oauth/consent/`、dynamic=false）被自動安全審核拒絕，理由：此新增OAuth設定／入口未獲明確核准，且同意頁尚未上線。沒有重試或改用API。Cancel後實際讀回enabled=false、Save disabled。讀取主對話截至Sentinel_013cf294952c8191b09034a88a5b914d（本人建帳好了）未見新增OAuth明確批准。須由主線取得精確新增設定批准後，先部署並核實同意頁，再重試同一Save一次，不跳過平台。
 
-新增同意頁草稿在 `agent/headless/consent/`，目前client/redirect空值會關閉表單；固定專用UUID／email，官方SDK session只在記憶體，不讀管理登入，不做業務寫入。3筆控制器測試通過；本機因測試瀏覽器缺失與官方下載CDN403未能渲染。原CI 53157899755／job164611574589的Focused checks已success，補驗320／360／390手機尺寸完成；整組真Auth平台工作仍在執行。既有MCP到期／原圖success證據維持b3898905。
+新增同意頁草稿在 `agent/headless/consent/`，目前client/redirect空值會關閉表單；固定專用UUID／email，官方SDK session只在記憶體，不讀管理登入，不做業務寫入。3筆控制器測試通過；本機因測試瀏覽器缺失與官方下載CDN403未能渲染。原CI 53157899755／job164611574589的Focused checks已success，補驗320／360／390手機尺寸完成；整組真Auth平台工作53157899755已success，回條 ../evidence/headless-consent-platform-20270101.json。既有MCP到期／原圖success證據維持b3898905。
 
 ## 23:08 最新狀態（覆蓋以下較早盤點）
 
@@ -52,3 +52,5 @@
 ## 可回復與保留
 
 本輪正式無變更，可直接停候選。未來如啟用，只停該UUID grant、撤該client consent／平台連線、停MCP；保留全部業務、request/photo audit、舊價與歷史原圖。若已出現真實NULL待補價，不可填0或硬回NOT NULL。不得整庫覆蓋，也不改原備份排程。
+
+本輪離線回歸174／175過、1筆失敗，單次診斷重跑在同一tests/vendor-visibility.test.mjs:168等待貨件POST回應超時；未拉長時間、略過斷言或再重跑。此整套離線檢查尚未過，不可整份合併PR10。完整平台重建四模式success；同意頁／headless真Auth工作success。

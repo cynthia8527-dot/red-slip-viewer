@@ -18,7 +18,7 @@
 ## 變更前證據與驗收界線
 
 - 回條 `../evidence/headless-formal-enrollment-20270101.json`，2027-01-01 23:08台北：員工／allowlist0、requests/photos0，原政策 `cd5988aebf69c53667b48f2026310239`、員工 `3cbd9d3d9af85856fefacdbc4352ff20`。
-- MCP原圖／實際到期／原頁讀回CI成功來源b3898905。新同意頁的3筆控制器拒絕測試已過；CI 53157899755／job164611574589的Focused checks已success，320／360／390手機渲染已過。整組真Auth平台工作仍在執行，不混稱真Dot成功。
+- MCP原圖／實際到期／原頁讀回CI成功來源b3898905。新同意頁的3筆控制器拒絕測試已過；CI 53157899755／job164611574589的Focused checks已success，320／360／390手機渲染已過。整組真Auth平台工作53157899755已success，回條 ../evidence/headless-consent-platform-20270101.json，不混稱真Dot成功。
 - 尚無正式專用OAuth session、可呼叫私人factory工具或新Dot附件端到端證據。管理SQL只盤點設定，不算日常讀回成功。
 
 ## 回復
@@ -28,3 +28,5 @@
 ## 平台拒絕紀錄
 
 儲存第2項被自動安全審核拒絕：認定新增OAuth設定／回呼／入口未獲明確核准，同意頁尚未上線可能影響認證流程。動作未執行；Cancel後已讀回OAuth關閉。未改走API或其他工具執行同一動作。取得針對上列新設定的明確批准並先核實同意頁後，才可依正常平台流程重試一次；若仍拒絕，停止受影響動作並保留原錯誤。
+
+本輪離線回歸174／175過、1筆失敗，單次診斷重跑在同一tests/vendor-visibility.test.mjs:168等待貨件POST回應超時；未拉長時間、略過斷言或再重跑。此整套離線檢查尚未過，不可整份合併PR10。完整平台重建四模式success；同意頁／headless真Auth工作success。
