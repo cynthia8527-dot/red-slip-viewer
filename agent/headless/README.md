@@ -37,7 +37,7 @@ OAuth 的 openid/email/profile scope 不是資料庫操作權限。資料庫權�
 - server不保存登入原憑證；OAuth刷新由受保護平台連線層負責，不把token傳給模型、存操作檔或回條。
 - 照片沿原標準小圖上傳，immutable path、no-upsert、同request回條、失敗未掛暫存補償清理。這輪沒有大檔／斷線需求，不新增TUS。
 
-`supabase/functions/factory-agent-mcp/index.ts` 是未部署的原專案Edge轉接檔；只讀公開key及非秘密UUID/client/approval設定，預設503。啟用必須同時具備明確 enabled、唯一專用UUID及唯一OAuth client。CI先驗可編譯且預設關閉；功能測試經同一handler，正式Edge閘道／OAuth完整連接仍須後續實驗，不冒充已驗。
+`agent/headless/edge/index.ts` 是未部署的原專案Edge轉接稿，放在候選目錄，不自動加入現有函式清單；只在拋棄式驗收複製至該平台的functions目錄。轉接稿；只讀公開key及非秘密UUID/client/approval設定，預設503。啟用必須同時具備明確 enabled、唯一專用UUID及唯一OAuth client。CI先驗可編譯且預設關閉；功能測試經同一handler，正式Edge閘道／OAuth完整連接仍須後續實驗，不冒充已驗。
 
 候選測試建構器只接受 HTTP loopback，無遠端URL。它不是正式任意換站開關。
 
