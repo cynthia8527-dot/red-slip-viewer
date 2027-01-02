@@ -1,0 +1,32 @@
+name: Connector original bytes isolation
+on:
+  push:
+    paths: ['agent/headless/original-bytes.mjs','agent/headless/forward-drive-original.mjs','agent/headless/handler.mjs','agent/headless/schema.mjs','tests/headless/original-bytes.test.mjs','tests/headless/bytes-platform.test.mjs','.github/workflows/connector-original-bytes.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  byte-transport:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24.19.0'
+          package-manager-cache: false
+      - uses: pnpm/action-setup@v6
+        with:
+          version: 11.19.0
+          run_install: false
+      - run: pnpm install --frozen-lockfile
+      - name: New transport, original denials and existing RLS/staging only
+        run: node --test tests/headless/original-bytes.test.mjs tests/headless/bytes-platform.test.mjs tests/headless/files.test.mjs tests/headless/security.test.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: connector-original-byte-receipt
+          path: tests/tmp/connector-originals/isolation-receipt.json
+          retention-days: 14

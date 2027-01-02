@@ -3,6 +3,7 @@
 import {createHash} from 'node:crypto';
 import {selectedFileBytes,imageMime} from './files.mjs';
 import {toolDescriptors} from './schema.mjs';
+import {verifyOriginal} from './original-bytes.mjs';
 import {createScopedExecutor} from '../scoped/client.mjs';
 import {validateOperationEnvelope,ApiError,MAIN_PROJECT,MAIN_URL} from '../test-client.mjs';
 const entities=new Set(['vendors','products','vendor_prices','shipments','shipment_photos']);
@@ -16,7 +17,8 @@ export function createIsolatedFactoryMcpHandler(options){
  const u=new URL(options.base);if(u.protocol!=='http:'||!['localhost','127.0.0.1'].includes(u.hostname))throw Error('Disposable loopback only');
  return construct({...options,base:u.origin,project:'isolated'});
 }
-function construct({base,project,expectedUserId,publishableKey,approvalReference,enabled=false,oauthClientId,fetchImpl=fetch,resourceUrl,fileDownloadOrigins=[],fileFetchImpl=fetch}){
+function construct({base,project,expectedUserId,publishableKey,approvalReference,enabled=false,oauthClientId,fetchImpl=fetch,resourceUrl,fileDownloadOrigins=[],fileFetchImpl=fetch,connectorBytesMode='off'}){
+ if(!['off','inspect','upload'].includes(connectorBytesMode))throw Error('Explicit original-byte mode required');
  if(!uuid.test(expectedUserId||'')||!approvalReference?.trim()||typeof publishableKey!=='string'||/^(sb_secret_|service_role)/i.test(publishableKey))throw Error('Exact approved dedicated identity and publishable key required');
  if(!publishableKey.startsWith('sb_publishable_')){
   let claims;try{claims=JSON.parse(Buffer.from(publishableKey.split('.')[1],'base64url'))}catch{}
@@ -85,7 +87,7 @@ function construct({base,project,expectedUserId,publishableKey,approvalReference
    const actor=await authorized(match[1]);
    if(message.method==='notifications/initialized')return new Response(null,{status:202});
    if(message.method==='initialize')return json({jsonrpc:'2.0',id,result:{protocolVersion:'2025-03-26',capabilities:{tools:{}},serverInfo:{name:'factory-dedicated-candidate',version:'0.1.0'},instructions:'Verify factory_profile first. Keep mutation request_id unchanged after an uncertain outcome. Use selected original files for photos; never reconstruct image bytes. Monthly page_known_amount excludes pending records.'}});
-   if(message.method==='tools/list')return json({jsonrpc:'2.0',id,result:{tools:toolDescriptors}});
+   if(message.method==='tools/list')return json({jsonrpc:'2.0',id,result:{tools:toolDescriptors.filter(t=>t.name==='factory_photo_original_check'?connectorBytesMode!=='off':t.name==='factory_photo_upload_bytes'?connectorBytesMode==='upload':true)}});
    if(message.method!=='tools/call')throw Error('Unsupported method');
    const args=message.params?.arguments;let result;
    if(message.params?.name==='factory_operation'){if(!args||Object.keys(args).join(',')!=='operation')throw Error('Only operation accepted');result=await execute(args.operation,actor);}
@@ -95,6 +97,21 @@ function construct({base,project,expectedUserId,publishableKey,approvalReference
     if(!actor.scopes.includes('photo.'+op.kind+'.upload'))throw Object.assign(Error(),{status:403});
     const file=await selectedFileBytes(args.photo,{origins:fileDownloadOrigins,isolated:project==='isolated',fetchImpl:fileFetchImpl});
     if(op.content_type&&op.content_type!==file.mime)throw Error('Photo MIME changed');result=await execute({...op,content_type:file.mime,image_base64:file.bytes.toString('base64')},actor);
+   }
+   else if(['factory_photo_original_check','factory_photo_upload_bytes'].includes(message.params?.name)){
+    const inspecting=message.params.name==='factory_photo_original_check';
+    if(connectorBytesMode==='off'||(!inspecting&&connectorBytesMode!=='upload'))throw Object.assign(Error(),{status:403});
+    if(!args||Object.keys(args).some(k=>!(inspecting?['original']:['operation','original']).includes(k))||!args.original||(!inspecting&&!args.operation))throw Error('Exact original-byte arguments required');
+    if(inspecting){
+     if(!actor.scopes.includes('photo.read'))throw Object.assign(Error(),{status:403});
+     result=verifyOriginal(args.original).receipt;
+    }else{
+     const op=args.operation;validateOperationEnvelope(op);if(op.action!=='photo.upload'||Object.hasOwn(op,'image_base64')||!['product','shipment'].includes(op.kind)||!uuid.test(op.id||'')||!uuid.test(op.request_id||''))throw Error('Explicit photo operation required');
+     if(!actor.scopes.includes('photo.'+op.kind+'.upload'))throw Object.assign(Error(),{status:403});
+     const original=verifyOriginal(args.original,{requireHash:true});
+     if(op.content_type&&op.content_type!==original.receipt.mime_type)throw Error('Photo MIME changed');
+     result={...await execute({...op,content_type:original.receipt.mime_type,image_base64:args.original.bytes_base64},actor),original_receipt:original.receipt};
+    }
    }
    else if(message.params?.name==='factory_profile'){if(!args||Object.keys(args).length)throw Error('No profile arguments accepted');result=actor.profile;}
    else if(message.params?.name==='factory_month')result=await monthly(args,actor);else throw Error('Unsupported tool');

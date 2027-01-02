@@ -1,0 +1,40 @@
+{
+  "actual_drive_connector_source_bytes": true,
+  "auth": "synthetic Auth adapter, not real Auth",
+  "database": "real PostgreSQL RLS in PGlite",
+  "storage": "SQL RLS plus exact in-memory byte adapter, not hosted Storage",
+  "receipts": [
+    {
+      "kind": "product",
+      "source_id": "1Kz1NgiDkkbwwsUSR3A_cHfHvPQf4bqaD",
+      "mime_type": "image/png",
+      "size": 88,
+      "sha256": "161d0bdb3c113d3dc9cb934ae740a1fa3bc4058f70694b3878d832671a94d90f",
+      "replayed": true,
+      "downloaded_original_equal": true,
+      "old_original_preserved": true,
+      "prices_and_history_unchanged": true
+    },
+    {
+      "kind": "shipment",
+      "source_id": "1J3clqVmL-iGbu28FnLZICJMsRqeNRrZR",
+      "mime_type": "image/jpeg",
+      "size": 94357,
+      "sha256": "247815768d4f1f44dda92d543a6b60374518947bbd603587cfccf3d5db6c0538",
+      "replayed": true,
+      "downloaded_original_equal": true,
+      "old_original_preserved": true,
+      "prices_and_history_unchanged": true
+    }
+  ],
+  "failed_stage_retired_without_half_update": true,
+  "hash_error_before_storage": true,
+  "revoked_scope_denied": true,
+  "original_url_allowlist_unchanged": true,
+  "request_id_reused": true,
+  "source_urls_used": false,
+  "max_isolated_json_rpc_body_bytes": 126216,
+  "base64_in_report": false,
+  "production_writes": 0,
+  "remote_connections": 0
+}
