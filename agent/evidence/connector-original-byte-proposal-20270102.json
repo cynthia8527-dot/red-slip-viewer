@@ -1,0 +1,98 @@
+{
+  "candidate_source": "4cae705db47025b503de8519605f2086cf0b9fab",
+  "branch": "feat/connector-original-bytes-20270102",
+  "formal_deployed": false,
+  "formal_changes_this_run": {
+    "business_writes": 0,
+    "storage_writes": 0,
+    "permissions": 0,
+    "oauth": 0,
+    "drive_authorizations": 0,
+    "line_pairing_or_claims": 0
+  },
+  "server_file_hashes": {
+    "agent/headless/edge/index.ts": "54bda5d7e35e80f90faec6e2a5bb58a508f40e2e296e9699e996c8f8f2199b42",
+    "agent/headless/handler.mjs": "691b2bb4d01010e337b66cd077cd6808f2a3b3d048685e89401ced0cae46caeb",
+    "agent/headless/schema.mjs": "732a4f9bfec3f9eea19b35d9f383294bb912cbc51c81f20b1596d566b399a8c5",
+    "agent/headless/files.mjs": "bb1ccc2914739486563ec17bcaf487d95790ee44992490c6bf6cde2cb0651216",
+    "agent/headless/original-bytes.mjs": "c45d32ad172048f265bb6c4ef001d7687f57f06cd08abc37a6d51a5e3af3cee5",
+    "agent/scoped/client.mjs": "97531d4258ab106d05e7fc3aebcf926734ad40b74985e6882c5d0b98b0223508",
+    "agent/test-client.mjs": "7c042815ced8b821dc523054f0483a98b1fdb29dc0f95c47447ffddbe219af53"
+  },
+  "ci": {
+    "run": 53227317802,
+    "job": 164831913924,
+    "conclusion": "success",
+    "passed": 10,
+    "failed": 0,
+    "skipped": 0,
+    "artifact": 18435384998,
+    "artifact_sha256": "2ca067c8b607d55e382cab8e623f67760858be08e02fe218654f4c965f279fff",
+    "ci_source": "repository synthetic original only, not actual Drive or hosted Auth/Storage"
+  },
+  "real_source_isolation_receipt": "connector-original-byte-isolation-20270102.json",
+  "real_drive_source_formats_verified": {
+    "PNG": {
+      "size": [
+        24,
+        24
+      ],
+      "bytes": 88
+    },
+    "JPEG": {
+      "size": [
+        1199,
+        1365
+      ],
+      "bytes": 94357
+    }
+  },
+  "functions_v8_orchestration": {
+    "actual_drive_value_used": true,
+    "original_field_forwarded_unchanged": true,
+    "node_or_filesystem_needed_by_helper": false,
+    "callbacks": "explicit isolated stubs; not registered MCP tool calls",
+    "base64_emitted_to_model": false
+  },
+  "payload_limits": {
+    "image_max_bytes": 10485760,
+    "server_body_max_bytes": 15728640,
+    "actual_isolated_json_rpc_bytes": 126216,
+    "actual_new_tool_host_limit": "unknown until approved native MCP check",
+    "chunked_backend_implemented": false,
+    "development_terminal_large_input": "rejected as too large to review; smaller no-echo writes explicitly suggested and completed; not an MCP rejection"
+  },
+  "line_original_part": {
+    "tool_discovered": "line_group_original_part",
+    "arguments": [
+      "claimId",
+      "eventRef",
+      "ordinal"
+    ],
+    "read_only_and_no_presentation_claim": true,
+    "tested": false,
+    "reason": "No exact existing saved-image receipt refs selected for this run; did not create or claim a message just for testing"
+  },
+  "native_chat_attachment": {
+    "existing_codex_file_input": "still absolute local path",
+    "library_rendered_image_not_accepted_as_original": true,
+    "this_prototype_does_not_change_native_host": true
+  },
+  "proposed_minimum_approval": {
+    "existing_function": "factory-agent-mcp",
+    "only_config": "FACTORY_AGENT_CONNECTOR_BYTES_MODE=inspect",
+    "new_tool_available": "factory_photo_original_check",
+    "new_bytes_upload_tool": "not listed and 403 in inspect mode",
+    "database_migration": false,
+    "existing_12_business_scopes_changed": false,
+    "real_business_test_records_needed": false,
+    "new_login_needed": false,
+    "rollback": "MODE=off; restore original function version if needed"
+  },
+  "still_unverified": [
+    "New tool through actual native MCP argument adapter with no computer",
+    "Real host request-size/approval limits",
+    "Actual hosted Storage write/readback for the new transport on an authorized target",
+    "Real refresh proof handled separately by parent"
+  ]
+}

@@ -1,6 +1,6 @@
 ## 09:05 新原始bytes候選隔離通過，正式未部署
 
-依本輪新委派另做受支援來源的原圖JSON傳輸，原fileParams/URL拒絕及allowlist不變、不自動fallback。實際原Drive授權資料夾PNG88bytes/JPEG94357bytes，工具直接取完整b64_string且不輸出到模型/對話；候選同MCP/同專用身份與12scope，新增只讀check及受原照片scope限制的bytes upload。原圖byte/SHA、重送、舊圖與價格歷史、失敗staging還原及撤權在隔離RLS全過。10個聚焦測試0fail/skip；Auth/Storage為明確adapter，非正式新工具驗收。
+依本輪新委派另做受支援來源的原圖JSON傳輸，原fileParams/URL拒絕及allowlist不變、不自動fallback。實際原Drive授權資料夾PNG88bytes/JPEG94357bytes，工具直接取完整b64_string且不輸出到模型/對話；候選同MCP/同專用身份與12scope，新增只讀check及受原照片scope限制的bytes upload。原圖byte/SHA、重送、舊圖與價格歷史、失敗staging還原及撤權在隔離RLS全過。10個聚焦測試本機與CI53227317802均0fail/skip；Auth/Storage為明確adapter，非正式新工具驗收。
 
 新mode off/inspect/upload預設off，後續可先只核可inspect做無正式寫入的真正平台容量試驗；這輪未部署、未改正式env/權限/資料/Storage、未建正式合成試件。ChatGPT直接附件仍現有Codex本機path限制；此候選只解原群已落存Drive等合法原始bytes，不硬套Library渲染圖。完整方案CONNECTOR_BYTES_PROPOSAL.md，實際原圖隔離回條../evidence/connector-original-byte-isolation-20270102.json。原到期驗收仍由主線追，第2–4階段不先開。
 

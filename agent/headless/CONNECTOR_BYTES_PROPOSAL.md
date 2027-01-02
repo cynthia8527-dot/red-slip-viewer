@@ -4,7 +4,7 @@
 
 ## 兩條路徑分清
 
-- 本輪實際來源是原私人熱處理記錄區的既有合成測試PNG/JPEG，經Cynthia原Drive connector `fetch(download_raw_file=true, include_base64=true)`取得完整b64_string；未新增任何Drive授權、未改分享或原檔。本輪可用LINE工具只有維護/接續狀態，沒有原圖讀取工具，沒有宣稱直接LINE讀取或新群自動存圖通過。
+- 本輪實際來源是原私人熱處理記錄區的既有合成測試PNG/JPEG，經Cynthia原Drive connector `fetch(download_raw_file=true, include_base64=true)`取得完整b64_string；未新增任何Drive授權、未改分享或原檔。另外已確認已配對群有line_group_original_part(claimId,eventRef,ordinal)唯讀原圖分片工具，不會claim/ack；但缺本輪已知圖片的既有回條refs，因此不猜、不為測試take新claim、不動配對。這輪真正取回與驗過的來源只列Drive，不宣稱直接LINE原圖或新群自動存圖通過。
 - 原生ChatGPT官方fileParams/Library selector支援附件，但此Dot的Codex介面仍轉成本機路徑；Library image_file渲染圖不保證原bytes。新bytes工具不是讓這條原路突然免電腦；它只讓已由合法connector取得的原始bytes經普通JSON參數傳送，無fileParams標記/本機path/下載URL。
 
 ## 候選介面
@@ -22,7 +22,7 @@ original只有bytes_base64、size、mime_type及sha256四欄；檢查時sha可�
 - inspect：只列出新check工具；新bytes upload不列出且403。原已批准4工具及其12scope不變，不能稱整個帳號唯讀。
 - upload：列出check/upload兩工具；仍逐次原Auth、固定UUID/client、非員工及scope驗證。
 
-這輪沒有設定任何正式env或部署。後續最小核可可只包含：用候選7個server檔正常更新既有factory-agent-mcp，加MODE=inspect；不動OAuth/client/員工/DB/Storage或原file-origin名單。先以無電腦新對話、同一正式專用身份跑PNG88bytes與JPEG94357bytes的check，核下面SHA及真正平台參數容量；check不寫資料。既有原圖取回已證明可由官方Drive工具完成，但正式新MCP工具呼叫因尚未部署，不能先稱已通。
+這輪沒有設定任何正式env或部署。後續最小核可可只包含：用候選7個server檔正常更新既有factory-agent-mcp，加MODE=inspect（不部署PR10的其他頁面、consent候選或pending-prices.sql）；不動OAuth/client/員工/DB/Storage或原file-origin名單。先以無電腦新對話、同一正式專用身份跑PNG88bytes與JPEG94357bytes的check，核下面SHA及真正平台參數容量；check不寫資料。既有原圖取回已證明可由官方Drive工具完成，但正式新MCP工具呼叫因尚未部署，不能先稱已通。
 
 核可範圍確定後才可轉upload，且只對實際交辦的合法目標/照片，或另外明確核准可留存的合成試件；本輪不建立任何正式廠商/商品/貨件。
 
@@ -32,7 +32,7 @@ original只有bytes_base64、size、mime_type及sha256四欄；檢查時sha可�
 實際原JPEG1199×1365：94357bytes，SHA247815768d4f1f44dda92d543a6b60374518947bbd603587cfccf3d5db6c0538。
 兩者以原圖decode驗格式後，在隔離candidate MCP→真PostgreSQL RLS/PGlite→既有staging→Storage byte adapter→同入口photo.read逐byte與SHA相同。商品/貨件重送不重掛，舊照片及價格/歷史不變，失敗stage retired且無半套reference，撤scope拒寫。Auth與Storage HTTP是明確adapter，不能冒充真hosted Auth/Storage。原12scope及fixed client錯誤拒絕另有聚焦回歸。
 
-新增聚焦測試10/10，0fail/skip；未重跑舊15價格日期全集或到期全集。純工具間helper另在functions V8以實際Drive原字串和隔離callbacks驗過，沒有Node/crypto/atob/TextEncoder或本機path依賴；callbacks不是已正式註冊工具，不稱正式成功。
+新增聚焦測試本機及CI53227317802/job164831913924均10/10，0fail/skip；未手動重跑舊15價格日期全集或到期全集；原倉庫既定push CI若自動觸發另記，不把它當成新bytes通路證據。純工具間helper另在functions V8以實際Drive原字串和隔離callbacks驗過，沒有Node/crypto/atob/TextEncoder或本機path依賴；callbacks不是已正式註冊工具，不稱正式成功。
 
 ## 容量及平台界線
 
