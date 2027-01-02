@@ -1,3 +1,11 @@
+## 08:19 最新：已找到並修正第二次專用登入被同意頁誤拒的根因
+
+本輪不是重演舊請求404。00:09後官方Auth只讀核：2次password token200、getUser200、authorization details200，然後local signout204，沒有approve請求。固定唯一client的該授權pending、approved_at空、UUID/callback/resource全對；實際scope是 `openid email offline_access`。同意頁allowlist遺漏offline_access，load階段便拒絕並登出，不能把這誤報成密碼錯誤或本人未按。本人原08:14說重新輸入／讓代理按時，原雲端恢復後tab已換ID且回登入畫面，沒有可直接按的有效同意狀態；未讀任何密碼、沒有盲按。
+
+只修新同意controller允許已批准持續登入所需offline_access；固定身分/唯一client/精確回呼/明示同意不動，admin、phone、factory.write仍拒絕，不新增十二項業務權限。PR15 main7935c76；精確測試先red後green，本機5/5。CI53221863703/job164814170191成功，實際HTML/同controller以正式同scope跑單雙路×320/360/390共6組、approval前零自動同意及員工storage不變皆過。artifact18435035441，hash036e02f32717a2ebd8ee851010ad58e0d50854e9c85284e7299d67f159d8371a。必要OIDC公開JWKS1筆ES256已核，未讀私鑰。
+
+Pages53221986398已success，正式公開controller HTTP200/hash2aecb668623ffe553625b066edfa3c43a74165e80ee3872d8ad5fc65da32cd2f，offline_access及原固定身分/client/回呼與明示同意保護皆實際讀回；新OAuth實際同意仍未驗，不可提前說完成。上一筆授權expires_at台北08:21:05，不能重送已過期頁；正式發布後需由既有私人plugin產生新請求，用專用身分完成正常同意。第1階段仍缺平台連線/正式讀取/續期/新Dot與實際附件，不讀token、不改營業資料，02–04仍停。精確去敏證據 `../evidence/oauth-refresh-scope-fix-20270102.json`。回退只回復此controller的一項allowlist；需停入口先關FACTORY_AGENT_ENABLED，不撤員工或業務權限。
+
 ## 08:08 最新：專用密碼登入成功，舊OAuth授權請求失效，平台尚未接通
 
 2027-01-02 00:04:41.117482Z（台北08:04）固定專用UUID的Auth last_sign_in_at已更新；同時段必要Auth日誌只讀核到 password token POST200、getUser200、authorization details GET404／`oauth_authorization_not_found`、local signout204。這證明本次安全輸入的專用密碼登入成功，不能叫本人更改密碼或說密碼錯誤；後續失敗是舊授權請求已找不到。安全輸入等候約7小時，過期很可能但未另證明確切失效原因，不編造過期時間。

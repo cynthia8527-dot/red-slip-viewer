@@ -1,0 +1,70 @@
+{
+  "checked_at": "2027-01-02T00:16:04Z",
+  "project": "icqdmzndjmxffnlciijs",
+  "source": "Official read-only Auth logs and restricted OAuth authorization metadata; no codes, state, nonce, PKCE material or credentials read",
+  "window": {
+    "start": "2027-01-02T00:09:00Z",
+    "end": "2027-01-02T00:19:00Z"
+  },
+  "auth_logs": {
+    "password_token_200": 2,
+    "get_user_200": 2,
+    "authorization_details_200": 2,
+    "local_signout_204": 2,
+    "approval_request_seen": false
+  },
+  "latest_authorization": {
+    "scope": "openid email offline_access",
+    "status": "pending",
+    "created_at": "2027-01-02T00:11:05.931900Z",
+    "expires_at": "2027-01-02T00:21:05.931900Z",
+    "approved_at": null,
+    "dedicated_user_matches": true,
+    "callback_matches": true,
+    "resource_matches": true
+  },
+  "root_cause": "Consent controller allowlist omitted offline_access, which the actual platform requests for sustained login. It rejects load and signs out locally before any explicit approval can run. This is distinct from the earlier old authorization 404.",
+  "fix": {
+    "pr": 15,
+    "source": "8e16fdcdbc9896478cfef635909b834c39931251",
+    "main_merge": "7935c76cd0c161f7bd193f1003a4297a341be43c",
+    "production_change": "Only allow offline_access in existing fixed dedicated OAuth consent; no business grant changed",
+    "red_before_fix": true,
+    "local_focused": {
+      "pass": 5,
+      "fail": 0,
+      "skip": 0
+    },
+    "focused_ci_run": 53221863703,
+    "focused_ci_job": 164814170191,
+    "focused_ci_conclusion": "success",
+    "browser_cases": 6,
+    "browser_scopes": "openid email offline_access",
+    "artifact": 18435035441,
+    "artifact_sha256": "036e02f32717a2ebd8ee851010ad58e0d50854e9c85284e7299d67f159d8371a",
+    "still_denied_scopes": [
+      "admin",
+      "phone",
+      "factory.write"
+    ],
+    "fixed_uuid_client_callback_preserved": true,
+    "explicit_consent_required": true,
+    "pages_run": 53221986398,
+    "pages_conclusion": "success",
+    "production_controller_http": 200,
+    "production_controller_sha256": "2aecb668623ffe553625b066edfa3c43a74165e80ee3872d8ad5fc65da32cd2f",
+    "production_scope_and_fixed_guards_readback": true
+  },
+  "public_oidc_requirement": {
+    "jwks_http": 200,
+    "key_count": 1,
+    "algorithms": [
+      "ES256"
+    ]
+  },
+  "actual_platform_connected": false,
+  "formal_business_writes": 0,
+  "employee_changes": 0,
+  "business_scope_changes": 0,
+  "stages_2_to_4": "paused"
+}
