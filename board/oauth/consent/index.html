@@ -7,7 +7,7 @@
 </main><script type="module">
 import {createClient} from 'https://esm.sh/@supabase/supabase-js@2.117.2';
 import {resolveConfig} from '/red-slip-viewer/config.js';
-import connections from '/red-slip-viewer/agent/headless/consent/connections.mjs';
+import connections from '/red-slip-viewer/agent/headless/consent/connections.mjs?v=g3-48f0231';
 import {createConsentController,selectConsentConfig} from '/red-slip-viewer/agent/headless/consent/controller.mjs';
 const $=id=>document.getElementById(id),authorizationId=new URL(location.href).searchParams.get('authorization_id');let busy=false;
 function message(s){$('message').textContent=s}function view(d){if(!d)return;$('login').hidden=true;$('consent').hidden=false;$('clientName').textContent='連接 '+d.clientName;$('rights').textContent=d.mode==='g3-read'?'只供原測群查詢可信有效研磨品項及一致版本的做法與價格；不能新增、修改、刪除業務資料、管理員工或讀取原圖。':'連接後可依交辦讀取、新增或修改廠商、商品、價格、進出貨及相關照片。不能刪除業務資料、已掛照片或歷史原圖，也不能管理員工帳號。';$('scopes').textContent='登入資料範圍：'+d.scopes.join('、');message('請確認後選擇是否連接。')}
