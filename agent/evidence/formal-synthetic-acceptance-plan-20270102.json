@@ -1,0 +1,113 @@
+{
+  "kind": "approved-formal-synthetic-acceptance-handoff",
+  "approval_reference": "Sentinel_110c4bbfce1c8191860da878d562336f",
+  "execution_owner": "Existing no-computer acceptance conversation only; engineering task does not create fixtures.",
+  "project": "icqdmzndjmxffnlciijs",
+  "marker": "ZZ-AGENT-E2E-SYNTHETIC-20270102",
+  "mode": {
+    "name": "FACTORY_AGENT_CONNECTOR_BYTES_MODE",
+    "value": "upload",
+    "digest": "ff4085ad157354dc8ea67a848e7c2270b4a19282713cf3a7ecf8e0ffbb159ed1",
+    "saved_at": "2027-01-02T02:06:50Z",
+    "previous": "inspect",
+    "only_setting_changed": true
+  },
+  "deployed": {
+    "version": 5,
+    "bundle_sha256": "fd78cecf5fca7fd6a6e2f2d31be33bc5cb22607e907a2246fe07fdb077a66531",
+    "seven_files_unchanged": true
+  },
+  "request_ids": {
+    "vendor_create": "da92d4fb-da78-45a4-83bd-be9c65ba6474",
+    "product_create": "86fc68ff-c16b-4787-aafb-fe527c7069a5",
+    "vendor_note": "832d38dc-a9fb-41e8-883b-0f3e283b42c1",
+    "photo_png": "1a5f7234-0e69-4e00-8613-572576e7971f",
+    "photo_jpeg": "3d2f587b-b6f4-40b4-9294-f647e0fdbb68",
+    "product_text": "81f74048-835a-492b-af5f-6db804f7ce25",
+    "product_disable": "e6eeeb78-6f62-42b9-a68e-65babecfeae9",
+    "vendor_hide": "c5dc64ed-d070-4927-adb5-f29bccfd5963"
+  },
+  "preflight": {
+    "marker_rows": 0,
+    "vendor_uuid_rows": 0,
+    "product_uuid_rows": 0,
+    "own_reserved_request_rows": 0,
+    "own_reserved_photo_rows": 0,
+    "source": "Necessary read-only management preflight; daily execution must use dedicated connector."
+  },
+  "vendor_create": {
+    "action": "vendor.create",
+    "request_id": "da92d4fb-da78-45a4-83bd-be9c65ba6474",
+    "data": {
+      "short_name": "ZZ-AGENT-E2E-SYNTHETIC-20270102｜測試非營業",
+      "note": "ZZ-AGENT-E2E-SYNTHETIC-20270102；純合成驗收，禁止報價、進出貨及帳務；驗完停用隱藏。",
+      "is_active": true,
+      "is_hidden": false
+    }
+  },
+  "product_create": {
+    "action": "product.create",
+    "request_id": "86fc68ff-c16b-4787-aafb-fe527c7069a5",
+    "data": {
+      "name": "ZZ-AGENT-E2E-SYNTHETIC-20270102｜合成工件（非營業）",
+      "vendor_id": "da92d4fb-da78-45a4-83bd-be9c65ba6474",
+      "material": "SYNTHETIC",
+      "standard_process": "測試／非營業",
+      "process_notes": "ZZ-AGENT-E2E-SYNTHETIC-20270102；純合成圖片傳輸驗收，未出貨、不得計帳。",
+      "unit_price": 1.23,
+      "minimum_charge": null,
+      "unit": "kg",
+      "effective_date": "2027-01-02",
+      "price_note": "ZZ-AGENT-E2E-SYNTHETIC-20270102；1.23/kg 是合成驗收價，不供營業使用。"
+    }
+  },
+  "sources": [
+    {
+      "label": "previously-verified-private-drive-synthetic-png",
+      "size": 88,
+      "mime_type": "image/png",
+      "sha256": "161d0bdb3c113d3dc9cb934ae740a1fa3bc4058f70694b3878d832671a94d90f",
+      "request_id": "1a5f7234-0e69-4e00-8613-572576e7971f"
+    },
+    {
+      "label": "previously-verified-private-drive-synthetic-jpeg",
+      "size": 94357,
+      "mime_type": "image/jpeg",
+      "sha256": "247815768d4f1f44dda92d543a6b60374518947bbd603587cfccf3d5db6c0538",
+      "request_id": "3d2f587b-b6f4-40b4-9294-f647e0fdbb68"
+    }
+  ],
+  "photo_operation_template": {
+    "action": "photo.upload",
+    "kind": "product",
+    "id": "86fc68ff-c16b-4787-aafb-fe527c7069a5",
+    "request_id": "Use photo_png then photo_jpeg exact reserved IDs",
+    "content_type": "Use the selected exact MIME",
+    "previous_storage_path": "Read exact current product.reference_photo_path; first must be null"
+  },
+  "ordered_checks": [
+    "Read profile; exact dedicated UUID, dedicated-scoped, original12 scopes. Recheck the two reserved record IDs via dedicated read before any create.",
+    "Create vendor once, retain full synthetic returned record, verify record.id equals vendor_create ID; replay exact operation and verify same ID/replayed.",
+    "Create product once, retain returned product and initial price (including exact price UUID, price/date/unit/history); verify product.id equals product_create ID; replay exact operation and verify same IDs, no second price.",
+    "Update vendor note using vendor_note request ID, exact vendor UUID and latest expected_updated_at. Keep marker/nonbusiness restrictions.",
+    "Fetch raw PNG via already-authorized Drive connector; do not print base64/signed download URL. Call new bytes-upload tool using exact source size/MIME/SHA, current previous path and photo_png ID. Replay immediately with the identical original operation/bytes, before any different photo. Read current linked photo through photo.read and verify raw size/SHA.",
+    "Repeat for JPEG using photo_jpeg ID and the PNG path read back as previous_storage_path. Replay immediately, then photo.read size/SHA. Retain both original object paths; no deletion.",
+    "Update product process_notes using product_text ID and latest expected_updated_at; omit every price and photo field. Re-read product and exact initial price/history; they must remain unchanged except intended text/timestamp/photo path.",
+    "Engineering task may do read-only original employee-page verification of exact synthetic UUID, label, price/unit/date, photo. Do not sign in as recipient or extract credentials.",
+    "Disable product with product_disable ID, latest expected_updated_at, data {is_active:false}; then hide/disable exact vendor with vendor_hide ID, latest expected_updated_at, data {is_active:false,is_hidden:true}. Keep identifying notes and all legal history/images.",
+    "Read exact IDs back, count only one marked vendor/product and one initial-price row; no shipments/accounting records for either UUID. The acceptance conversation returns actual result/receipts for engineering verification."
+  ],
+  "idempotency": "Never change a request_id or any original body field after an uncertain outcome. Read back the exact reserved ID first; inspect receipts before retry. All replay calls use exactly the same body, including original expected_updated_at and previous_storage_path. Take a fresh read only when beginning the next distinct operation.",
+  "backup_and_rollback": "Before each update retain the exact synthetic record, latest updated_at, current photo path, initial price UUID/full price row. Existing marker/UUIDs were absent, so no preexisting business row is overwritten. Retain new fixtures inactive/hidden, preserve both image objects and price history. Transport rollback is MODE=inspect or off through the normal reviewed flow. No DELETE, shipments, role changes or other records.",
+  "security_evidence": {
+    "actual_production_anonymous_bytes_call": 401,
+    "actual_tool_list_count": 6,
+    "actual_bytes_upload_listed": true,
+    "live_formal_permission_revocation_test": false,
+    "revocation_basis": "Existing focused isolated PostgreSQL/RLS/handler test returned403 after scope removal/disable. No formal grant was changed merely to test it."
+  },
+  "not_yet_complete": [
+    "Actual formal write/photo/replay/hash/disable receipts belong to no-computer execution and are pending.",
+    "Employee-page readback pending the exact created record; login availability is not yet verified."
+  ]
+}
