@@ -1,0 +1,76 @@
+{
+  "kind": "isolated_vendor_test_request_synchronization",
+  "production_app_changed": false,
+  "production_business_writes": 0,
+  "original_ci": {
+    "run": 53221863740,
+    "job": 164814170264,
+    "passed": 152,
+    "total": 153,
+    "failure": "tests/vendor-visibility.test.mjs:168 Cannot read properties of undefined (reading body)"
+  },
+  "observation": "Waiting only for button.enabled can succeed before input handler starts; it is not evidence of a submitted or completed request.",
+  "ordinary_original_target_local_passes": 6,
+  "cpu_4x_original_target_passes": 1,
+  "deterministic_test_only_fault": {
+    "defer_submit_ms": 100,
+    "original_failed": true,
+    "original_failure": "same undefined.body class at first request assertion",
+    "original_observed": {
+      "alerts": [],
+      "writes": 0,
+      "item": "未歸屬舊價格商品",
+      "button_disabled": false,
+      "picker_open": false
+    },
+    "not_claiming_exact_original_ci_millisecond_trace": true
+  },
+  "fix": {
+    "pr": 16,
+    "source": "6200a5873e3e08fe4e5c16ce3c898f74cab068fa",
+    "changed": [
+      "tests/vendor-visibility.test.mjs",
+      ".github/workflows/offline-tests.yml"
+    ],
+    "added": "await exact shipment POST response HTTP200, then enabled state and exact 1/2 request counts before unchanged body assertions",
+    "original_assertions_retained": true,
+    "timeouts_not_increased": true,
+    "no_wait_sleep_in_app": true,
+    "synthetic_scheduler_default_off": true,
+    "same_fault_fixed_local_passes": 4,
+    "ci_run": 53223522051,
+    "ci_job": 164819596446,
+    "ci_deferred_target_step": "success",
+    "ci_full_job": "success",
+    "ci_full_offline": {
+      "passed": 153,
+      "failed": 0,
+      "skipped": 0
+    },
+    "ci_real_auth_mail_postgrest_import": "success",
+    "pr_ci_run": 53223544607,
+    "pr_ci_conclusion": "success",
+    "pr_rebuild_run": 53223544508,
+    "pr_rebuild_modes": {
+      "fresh": "success",
+      "upgrade": "success",
+      "recovery": "success",
+      "volume": "success"
+    },
+    "main_merge": "9ebfe4675e4c39c155f88d1e3d45cb67d45b4a0c"
+  },
+  "separate_rebuild_infrastructure": {
+    "run": 53221987354,
+    "fresh_job": 164814592757,
+    "failure_before_tests": [
+      "image registry rate exceeded",
+      "host port 54322 already in use"
+    ],
+    "other_3_modes": "success",
+    "not_same_as_oauth_or_vendor_failure": true
+  },
+  "unverified": [
+    "Exact original CI event order cannot be reconstructed; deterministic red/green establishes the missing request barrier class"
+  ],
+  "no_retries_of_formal_auth": true
+}

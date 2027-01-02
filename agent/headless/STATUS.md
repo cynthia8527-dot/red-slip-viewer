@@ -1,3 +1,13 @@
+## 08:26 正式專用連線已接通，root已免桌面讀回；續期／附件仍待驗
+
+本人已完成同意。官方Auth授權POST200及OAuth token200，平台Primary已記openid/email/offline_access。root實際用正式factory_profile在無電腦主對話讀到固定專用UUID、dedicated-scoped、12scope、issue1798849554/expiry1798853154（台北09:25:54）；不是管理SQL。停止所有新授權及密碼要求。本輪重新附加原雲端，只讀恢復的原tab到ChatGPT Plugins，沒有按鈕、重建或導航打斷本人。
+
+原始合成彩條PNG已保存Library，22480bytes/SHA76bbb937891e3fa08b97d1c75d963b9c50ee28a70a428694c0ad252b49ce0723，非登入截圖。精確ID、續期後免桌面核對時間、最小自有試件與不可刪歷史的回退、file-origin空名單待核，均在FORMAL_ACCEPTANCE_NEXT.md／../evidence/formal-connected-fixture-20270102.json。本輪正式業務寫入0、員工/權限改動0；實際跨expiry、新Dot／原圖上傳讀回仍未驗，不宣稱整個第1階段完成。
+
+同時已定位vendor測試的等待條件不足：舊CI152/153於讀空writes[1].body失敗；本機原案例6次及CPU4倍1次皆過，不能假裝舊CI完整時序已還原。純合成延後按鈕事件100ms，舊等待enabled會提前過關，重現同類undefined.body、零請求／無alert／貨品正確。只改測試先等指定shipment POST200、再等按鈕及精確請求1/2筆；原所有斷言、timeout保留，正式HTML不改。相同fault修後4次pass；PR16/source6200a58，CI53223522051/job164819596446新增聚焦步驟、153/153離線0fail/0skip及真隔離Auth/mail/PostgREST/import皆success；PR CI53223544607亦success，rebuild53223544508四模式全success後才合併。正式main9ebfe467只改測試/CI，沒有員工HTML或資料改動。去敏回條../evidence/vendor-request-sync-20270102.json。
+
+另main的Full rebuild53221987354 fresh失敗在映像registry rate limit及54322埠被占、尚未跑到測試，其餘3模式成功；不是OAuth或vendor失敗，沒有盲重跑全套。後續正常PR16 CI四模式皆過，保留兩次結果差異。
+
 ## 08:19 最新：已找到並修正第二次專用登入被同意頁誤拒的根因
 
 本輪不是重演舊請求404。00:09後官方Auth只讀核：2次password token200、getUser200、authorization details200，然後local signout204，沒有approve請求。固定唯一client的該授權pending、approved_at空、UUID/callback/resource全對；實際scope是 `openid email offline_access`。同意頁allowlist遺漏offline_access，load階段便拒絕並登出，不能把這誤報成密碼錯誤或本人未按。本人原08:14說重新輸入／讓代理按時，原雲端恢復後tab已換ID且回登入畫面，沒有可直接按的有效同意狀態；未讀任何密碼、沒有盲按。

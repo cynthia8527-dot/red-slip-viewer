@@ -1,0 +1,57 @@
+{
+  "phase_complete": false,
+  "formal_oauth_connected": true,
+  "observed_on": "2027-01-02",
+  "owner_completed_at_taipei": "08:26:14",
+  "official_auth_log_window": {
+    "start": "2027-01-02T00:21:00Z",
+    "end": "2027-01-02T00:26:15Z",
+    "authorization_post_200": 1,
+    "oauth_token_post_200": 1
+  },
+  "platform_connection": {
+    "plugin_id": "plugin_asdk_app_6b37d8d319fc81918253e80ec6081e46",
+    "link_name": "Primary",
+    "recorded_scopes": [
+      "openid",
+      "email",
+      "offline_access"
+    ],
+    "read_only_permissions_tool_confirmed": true
+  },
+  "root_real_connector_profile": {
+    "source": "Parent supplied actual no-computer factory_profile result; not a management SQL result",
+    "user_id": "a6d5c633-501a-4e5d-9852-32098949997a",
+    "identity_mode": "dedicated-scoped",
+    "business_scope_count": 12,
+    "access_issued_at": 1798849554,
+    "access_expires_at": 1798853154,
+    "expires_at_taipei": "2027-01-02T09:25:54+08:00",
+    "real_refresh_not_yet_proved": true
+  },
+  "fixture": {
+    "library_file_id": "libfile_fde3_f-201a4c454188819192f0e826ee277b78_7dce1dee57948191932291191ef52e0b",
+    "file_id": "file_00000000b78492129cf49fb9924d2954",
+    "version": 0,
+    "file_name": "FACTORY-AGENT-SYNTHETIC-ONLY-640x480.png",
+    "mime_type": "image/png",
+    "width": 640,
+    "height": 480,
+    "size": 22480,
+    "sha256": "76bbb937891e3fa08b97d1c75d963b9c50ee28a70a428694c0ad252b49ce0723",
+    "source": "Byte-identical original scoped-normal-640x480.png, prior synthetic fixture; inspected colored bands only",
+    "contains_real_business_or_login_screenshot": false,
+    "save_receipt_success": true
+  },
+  "photo_precondition": {
+    "formal_file_origin_allowlist": "empty in last verified deployment",
+    "do_not_guess_or_record_signed_urls": true,
+    "must_use_platform_selected_original_file": true,
+    "actual_photo_upload_not_yet_verified": true
+  },
+  "business_writes_this_turn": 0,
+  "employee_changes": 0,
+  "permission_changes": 0,
+  "new_oauth_authorizations_this_turn": 0,
+  "stages_2_to_4": "paused"
+}

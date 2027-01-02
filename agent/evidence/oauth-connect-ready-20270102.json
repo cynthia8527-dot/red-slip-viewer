@@ -86,16 +86,16 @@
     "base_scopes": [
       "openid"
     ],
-    "actual_dedicated_login_complete": false,
-    "current_stage": "Dedicated password authentication succeeded; old OAuth authorization returned oauth_authorization_not_found. Existing private plugin retained at Continue connecting app, no repeated credential request.",
-    "management_login_required_again": false
+    "actual_dedicated_login_complete": true,
+    "current_stage": "Connected Primary; official OAuth authorization/token success and root no-desktop factory_profile verified fixed dedicated UUID and 12 scopes",
+    "management_login_required_again": false,
+    "actual_profile_source": "Parent actual formal connector result; see formal-connected-fixture-20270102.json"
   },
   "not_verified": [
-    "actual dedicated OAuth consent/token issuance",
-    "platform protected refresh persistence",
-    "formal OAuth expiry/refresh",
-    "new Dot without desktop",
-    "actual Dot attachment upload/readback"
+    "formal OAuth expiry/refresh after actual expiry",
+    "additional fresh Dot conversation profile receipt",
+    "actual Dot attachment upload/readback",
+    "formal original employee page readback for newly uploaded attachment"
   ],
   "business_writes": 0,
   "employee_changes": 0,
