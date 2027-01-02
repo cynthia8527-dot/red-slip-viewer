@@ -1,0 +1,113 @@
+{
+  "checked_at": "2027-01-02T00:40:09.896Z",
+  "phase_complete": false,
+  "computer_attached_this_turn": false,
+  "browser_used": false,
+  "actual_profile": {
+    "user_id": "a6d5c633-501a-4e5d-9852-32098949997a",
+    "identity_mode": "dedicated-scoped",
+    "scope_count": 12,
+    "access_issued_at": 1798849554,
+    "access_expires_at": 1798853154,
+    "source": "actual formal connector factory_profile, no computer attached"
+  },
+  "model_facing_upload_schema": {
+    "photo": "string: absolute local file path",
+    "direct_library_id_supported": false,
+    "provided_file_object_accepted_as_model_argument": false
+  },
+  "server_file_descriptor": {
+    "meta": "openai/fileParams",
+    "top_level_field": "photo",
+    "properties": [
+      "download_url",
+      "file_id",
+      "mime_type",
+      "file_name"
+    ],
+    "required": [
+      "download_url",
+      "file_id"
+    ],
+    "matches_official_schema": true
+  },
+  "official_evidence": [
+    {
+      "url": "https://developers.openai.com/plugins/reference",
+      "finding": "Native ChatGPT supports chat file params and optional window.openai.selectFiles; real host passes provided-file object. This is not evidence that current Codex tools accept Library IDs."
+    },
+    {
+      "url": "https://github.com/openai/codex/blob/main/codex-rs/codex-mcp/src/codex_apps/file_params.rs",
+      "finding": "Public Codex implementation presents declared file params as local paths. Guidance text exactly matches current actual tool description."
+    },
+    {
+      "url": "https://github.com/openai/codex/blob/main/codex-rs/core/src/mcp_openai_file.rs",
+      "finding": "Public Codex bridge resolves one selected environment, reads original file bytes, uploads to OpenAI file storage and rewrites declared fields; there is no direct Library-ID branch in described path."
+    },
+    {
+      "resource": "skill://plugin_connector_1p_1b8ff8edfc1481918b252c8277e23125/library/references/materialization.md",
+      "finding": "Real task attachment handoff uses libraryFileIds; plain IDs do not grant attachment access. Library materialization produces workspace bytes, not an upload-tool file-ID argument."
+    }
+  ],
+  "available_tools": {
+    "factory_tools": [
+      "factory_profile",
+      "factory_operation",
+      "factory_photo_upload",
+      "factory_month"
+    ],
+    "library_read_and_materialize": true,
+    "direct_thread_attachment_or_mount_tool_available": false
+  },
+  "selected_fixture": {
+    "library_file_id": "libfile_fde3_f-201a4c454188819192f0e826ee277b78_7dce1dee57948191932291191ef52e0b",
+    "file_id": "file_00000000b78492129cf49fb9924d2954",
+    "name": "FACTORY-AGENT-SYNTHETIC-ONLY-640x480.png",
+    "size": 22480,
+    "sha256": "76bbb937891e3fa08b97d1c75d963b9c50ee28a70a428694c0ad252b49ce0723"
+  },
+  "origin": {
+    "actual_upload_origin_observed": false,
+    "exact_origin": null,
+    "allowlist_changed": false,
+    "not_inferred_from_library_or_docs": true,
+    "signed_urls_not_collected_or_passed": true
+  },
+  "verification_limits": [
+    "No valid direct Library/chat file-handle invocation is exposed by current Codex photo:string interface",
+    "No computer-free upload was attempted by faking an ID, URL, local path or reconstructed image",
+    "Native ChatGPT direct-file route documented but not end-to-end verified in this Dot runtime",
+    "No actual source origin captured; cannot safely add an origin yet"
+  ],
+  "supported_next_routes": [
+    {
+      "route": "Existing Codex/background file worker",
+      "steps": [
+        "Select original authorized chat/Library image",
+        "Use official Library materialization into one selected cloud execution environment and verify original SHA",
+        "Invoke existing factory_photo_upload with returned absolute workspace path"
+      ],
+      "desktop_ui_needed": false,
+      "computer_environment_still_needed": true,
+      "not_a_verified_computer_free_solution": true
+    },
+    {
+      "route": "Native ChatGPT file-param conversation",
+      "steps": [
+        "Use already connected same private app in native ChatGPT",
+        "Supply the original image by native chat attachment or supported Library selector",
+        "Test first with an authenticated read-only file inspection returning only origin/size/MIME/SHA, not business writes"
+      ],
+      "current_native_route_proven": false,
+      "existing_mcp_file_inspection_tool": false,
+      "not_deployed": true
+    }
+  ],
+  "formal_business_writes": 0,
+  "formal_fixture_records_created": 0,
+  "storage_writes": 0,
+  "permission_changes": 0,
+  "new_oauth_requests": 0,
+  "credential_prompts": 0,
+  "stage_2": "not started; stage 1 not complete"
+}
