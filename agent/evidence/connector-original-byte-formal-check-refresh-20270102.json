@@ -1,0 +1,88 @@
+{
+  "kind": "production-inspect-and-oauth-refresh-readonly-followup",
+  "project_id": "icqdmzndjmxffnlciijs",
+  "source_of_original_checks": "Parent delegated verified result from the actual no-computer main conversation; not rerun here.",
+  "checks": [
+    {
+      "fixture": "authorized-private-drive-synthetic-png",
+      "size": 88,
+      "mime_type": "image/png",
+      "sha256": "161d0bdb3c113d3dc9cb934ae740a1fa3bc4058f70694b3878d832671a94d90f",
+      "actual_checker_matches": true
+    },
+    {
+      "fixture": "authorized-private-drive-synthetic-jpeg",
+      "size": 94357,
+      "mime_type": "image/jpeg",
+      "sha256": "247815768d4f1f44dda92d543a6b60374518947bbd603587cfccf3d5db6c0538",
+      "actual_checker_matches": true
+    }
+  ],
+  "transport": {
+    "raw_drive_base64_forwarded_by_tools": true,
+    "rendered_or_reencoded_image_used": false,
+    "largest_verified_original_bytes": 94357,
+    "full_10MiB_platform_limit_proven": false,
+    "business_or_storage_write_performed": false
+  },
+  "oauth": {
+    "official_log_window_start": "2027-01-02T01:18:30Z",
+    "official_log_window_end": "2027-01-02T01:20:00Z",
+    "event_time": "2027-01-02T01:19:29Z",
+    "grant_type": "refresh_token",
+    "method": "POST",
+    "path": "/oauth/token",
+    "status": 200,
+    "audit_action": "token_refreshed",
+    "dedicated_uuid_matches": true,
+    "dedicated_oauth_client_matches": true,
+    "authorization_code_grant_in_window": 0,
+    "classification": "automatic-refresh-confirmed",
+    "not_a_new_consent": true,
+    "no_token_values_read": true
+  },
+  "profile": {
+    "checked_at": "2027-01-02T01:25:08.469Z",
+    "identity_mode": "dedicated-scoped",
+    "scope_count": 12,
+    "access_issued_at": 1798852769,
+    "access_expires_at": 1798856369
+  },
+  "production": {
+    "current_function_version": 4,
+    "current_bundle_sha256": "fd78cecf5fca7fd6a6e2f2d31be33bc5cb22607e907a2246fe07fdb077a66531",
+    "all_seven_files_still_match": true,
+    "original_four_descriptors_unchanged": {
+      "factory_profile": true,
+      "factory_operation": true,
+      "factory_month": true,
+      "factory_photo_upload": true
+    },
+    "legacy_file_handling_module_unchanged": true,
+    "other_functions_bundle_hash_and_updated_at_unchanged": true,
+    "version_counter_note": "Following the new environment-setting save, all function version counters are one greater than the immediate post-code-deploy snapshot. Other functions' source bundle hashes and updated_at are unchanged; the agent MCP bundle also exactly matches the approved seven files."
+  },
+  "original_tools": {
+    "factory_profile": "actual dedicated read passed",
+    "factory_operation": "actual product read(limit1) passed",
+    "factory_month": "actual 2027-01 page read passed",
+    "factory_photo_upload": "descriptor and legacy file-origin handling verified unchanged; not invoked to cause any business write"
+  },
+  "inspect_write_denial": {
+    "bytes_upload_listed": false,
+    "source_of_tools_list": "Previous turn actual refreshed ChatGPT app dialog",
+    "guard403": "present in exact current deployed source and covered by prior focused CI",
+    "actual_authenticated_production_denial_exercised": false,
+    "blocker": "This task registry still exposes only the original four methods; it provides no authenticated raw tools/call capability for the hidden bytes-upload method. No tokens were extracted or alternate route used."
+  },
+  "constraints": {
+    "mode_remains_inspect": true,
+    "bytes_upload_not_enabled": true,
+    "new_formal_fixture_created": false,
+    "changed_grants": false,
+    "changed_business_data": false,
+    "forced_expiry_or_logout": false
+  },
+  "next": "Await owner choice about a marked non-shipping formal fixture or next real instruction; no upload or formal records until that decision. The parent no-computer conversation can continue with its already-loaded check tool. Keep production denial gap explicit.",
+  "rollback": "Set only FACTORY_AGENT_CONNECTOR_BYTES_MODE=off through normal reviewed flow and refresh tools. Prior exact six-file bundle/source rollback remains available."
+}
