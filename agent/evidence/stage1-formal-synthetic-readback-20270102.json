@@ -1,0 +1,118 @@
+{
+  "kind": "stage1-formal-synthetic-acceptance-readonly-verification",
+  "project_id": "icqdmzndjmxffnlciijs",
+  "marker": "ZZ-AGENT-E2E-SYNTHETIC-20270102",
+  "approval_reference": "Sentinel_110c4bbfce1c8191860da878d562336f",
+  "execution_report": {
+    "source": "Trusted parent delegation of the actual no-computer acceptance conversation",
+    "turn_id": "01a2d42b-d034-7619-9227-1a6dee3aa24d",
+    "vendor_product_create_replays": true,
+    "same_initial_price_id": true,
+    "png_original_upload_read_sha": true,
+    "jpeg_original_upload_read_sha": true,
+    "identical_photo_body_replays": true,
+    "text_edit_preserved_price_and_photo_path": true,
+    "paginated_exact_marker_vendor_product_each": 1
+  },
+  "independent_dedicated_connector_readback": {
+    "profile": {
+      "user_id": "a6d5c633-501a-4e5d-9852-32098949997a",
+      "identity_mode": "dedicated-scoped",
+      "scope_count": 12,
+      "checked_at": "2027-01-02T02:18:09.676Z",
+      "access_issued_at": 1798855990,
+      "access_expires_at": 1798859590
+    },
+    "vendor": {
+      "id": "da92d4fb-da78-45a4-83bd-be9c65ba6474",
+      "short_name": "ZZ-AGENT-E2E-SYNTHETIC-20270102｜測試非營業",
+      "is_active": false,
+      "is_hidden": true,
+      "updated_at": "2027-01-02T02:16:11.148712+00:00"
+    },
+    "product": {
+      "id": "86fc68ff-c16b-4787-aafb-fe527c7069a5",
+      "name": "ZZ-AGENT-E2E-SYNTHETIC-20270102｜合成工件（非營業）",
+      "process_notes": "ZZ-AGENT-E2E-SYNTHETIC-20270102；純合成圖片傳輸驗收，未出貨、不得計帳。 兩張合成原圖已核對。",
+      "is_active": false,
+      "reference_photo_path": "products/86fc68ff-c16b-4787-aafb-fe527c7069a5/agent-3d2f587b-b6f4-40b4-9294-f647e0fdbb68-247815768d4f1f44dda92d543a6b60374518947bbd603587cfccf3d5db6c0538.jpg",
+      "updated_at": "2027-01-02T02:16:05.039024+00:00"
+    },
+    "price": {
+      "id": "edb3f691-e0f5-40f4-8163-d0dfae8488a0",
+      "vendor_name": "ZZ-AGENT-E2E-SYNTHETIC-20270102｜測試非營業",
+      "product_id": "86fc68ff-c16b-4787-aafb-fe527c7069a5",
+      "process_name": null,
+      "unit": "kg",
+      "unit_price": 1.23,
+      "effective_date": "2027-01-02",
+      "note": "ZZ-AGENT-E2E-SYNTHETIC-20270102；1.23/kg 是合成驗收價，不供營業使用。",
+      "created_at": "2027-01-02T02:14:13.142101+00:00",
+      "updated_at": "2027-01-02T02:14:13.142101+00:00",
+      "minimum_charge": null,
+      "vendor_id": "da92d4fb-da78-45a4-83bd-be9c65ba6474",
+      "end_date": null
+    },
+    "current_jpeg_raw_download": {
+      "storage_path": "products/86fc68ff-c16b-4787-aafb-fe527c7069a5/agent-3d2f587b-b6f4-40b4-9294-f647e0fdbb68-247815768d4f1f44dda92d543a6b60374518947bbd603587cfccf3d5db6c0538.jpg",
+      "sha256": "247815768d4f1f44dda92d543a6b60374518947bbd603587cfccf3d5db6c0538",
+      "size": 94357,
+      "isError": false
+    }
+  },
+  "independent_official_readonly_metadata": {
+    "marked_inactive_vendor_count": 1,
+    "marked_inactive_product_count": 1,
+    "exact_vendor_product_price_history_rows": 1,
+    "shipments_any_status": 0,
+    "shipped_accounting_source_rows": 0,
+    "objects": [
+      {
+        "request_id": "1a5f7234-0e69-4e00-8613-572576e7971f",
+        "state": "linked",
+        "object_exists": true,
+        "size": 88,
+        "mime_type": "image/png",
+        "sha256": "161d0bdb3c113d3dc9cb934ae740a1fa3bc4058f70694b3878d832671a94d90f"
+      },
+      {
+        "request_id": "3d2f587b-b6f4-40b4-9294-f647e0fdbb68",
+        "state": "linked",
+        "object_exists": true,
+        "size": 94357,
+        "mime_type": "image/jpeg",
+        "sha256": "247815768d4f1f44dda92d543a6b60374518947bbd603587cfccf3d5db6c0538"
+      }
+    ]
+  },
+  "employee_ui": {
+    "entry": "https://cynthia8527-dot.github.io/red-slip-viewer/board/",
+    "observed_state": "尚未登入",
+    "login_attempted": false,
+    "tab_closed": true,
+    "actual_employee_page_record_or_image_display_verified": false,
+    "substitute_is_explicit": "Exact inactive/hidden records read successfully through the original dedicated restricted connector; this is API readback, not employee UI visual proof."
+  },
+  "proof_boundaries": {
+    "engineering_task_business_writes": 0,
+    "engineering_task_reactivation": 0,
+    "engineering_task_permission_changes": 0,
+    "no_desktop_proof_belongs_to_acceptance_conversation": true,
+    "this_engineering_cloud_ui_is_not_no_desktop_proof": true,
+    "old_png_re_downloaded_in_this_followup": false,
+    "old_png_preservation_basis": "Parent real raw readback before replacement, plus current exact linked object existence/MIME/size/hash receipt; this followup independently re-downloaded only the currently linked JPEG.",
+    "external_accounting_files_or_other_systems_checked": false,
+    "formal_shipments_or_shipment_photo_test": false,
+    "shipment_and_shipment_photo_evidence": "Earlier isolated RLS/staging/replay tests only; no formal shipment created.",
+    "actual_formal_grant_revocation_test": false,
+    "revocation_basis": "Earlier isolated permission/RLS403 proof; current normal grant left unchanged.",
+    "native_chatgpt_attachment_without_computer_verified": false,
+    "proven_original_source": "Existing authorized private Drive raw connector bytes; platform maximum size not proven beyond selected94357-byte JPEG."
+  },
+  "status": "No-computer dedicated identity, automatic refresh, exact raw connector-byte transfer and approved single formal vendor/product/price/photo acceptance passed, with the explicit UI/source/formal-shipment limits above.",
+  "next_stage_handoff": [
+    "Use the existing original program and pending-price candidate: permit unpriced product save, show pending rather than zero on employee/month views, later add dated unit-specific price, and keep omitted price fields unchanged. Current formal scoped RPC still requires a dated initial price; synthetic1.23 was explicit acceptance data, not a substitute for missing real price.",
+    "Connect the existing paired test-group original receipt to the same authorized raw source and dedicated upload path, preserving event/source identity, once-only request IDs and SHA/size/MIME checks. Do not create another LINE service or widen Drive access.",
+    "Use normal project/platform review for any required pending-price migration or ingestion switch. Keep original employees and existing business history untouched."
+  ]
+}
