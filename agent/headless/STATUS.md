@@ -1,3 +1,15 @@
+## 08:40 檔案入口實核：讀取可免電腦，上傳目前的Codex介面仍要求原檔路徑
+
+本輪未附加任何電腦、未開瀏覽器；正式factory_profile在00:40:09.896Z實際成功，固定UUID／dedicated-scoped／12scope與原到期時間不變。已完成的跨對話真價格／原圖讀取不重跑，沒有叫本人登入。
+
+實際factory_photo_upload的photo schema是string「absolute local file path」。官方原生ChatGPT fileParams與Library selector確實支援受授權附件，但公開Codex橋接實作會把這種欄位轉成本機路徑，執行時解析單一selected environment、讀原始bytes、由平台上傳並注入file object。原服務fileParams四欄schema符合官方契約；不能把模型端顯示string誤判為服務schema壞掉，也不能把Library ID或網頁URL塞成path。這輪可用工具沒有thread_management附件掛載操作；Library materialize是取回workspace原檔，不是把photo變成file-ID參數。
+
+因此不能承諾當前Dot工具完全無電腦即可收圖上傳。可用的既有方式是背景雲端工作環境materialize原圖／核SHA→交官方fileParams上傳，不用開Chrome或員工網頁、但仍有電腦依賴；原生ChatGPT app對話直接選聊天附件是官方支援的另一宿主路徑，尚未在本案完成端到端實測，不拿文件當成成功。
+
+尚未觀測到本次實際host注入的upload origin，精確名單未改；沒有收集簽名URL或憑證，沒有用Library下載端點猜host。沒有合法file-ID直傳參數，故未用假path／重編碼圖硬試。要取得可信origin和原檔hash而不寫正式資料，可在原MCP準備受同一UUID/client與既有scope限制的唯讀檔案檢查（只回origin／允許狀態；核准origin後回MIME/bytes/SHA），再用真正native附件或既有背景worker測一次；目前此檢查工具尚未實作/部署，不宣稱可用。
+
+去敏schema、實際profile及官方來源見../evidence/file-ingress-capabilities-20270102.json。本輪正式試件/業務/Storage/權限/新授權均0，沒有需本人重新登入的步驟。第1階段附件與真續期仍未結案，第2階段不先啟動。
+
 ## 08:26 正式專用連線已接通，root已免桌面讀回；續期／附件仍待驗
 
 本人已完成同意。官方Auth授權POST200及OAuth token200，平台Primary已記openid/email/offline_access。root實際用正式factory_profile在無電腦主對話讀到固定專用UUID、dedicated-scoped、12scope、issue1798849554/expiry1798853154（台北09:25:54）；不是管理SQL。停止所有新授權及密碼要求。本輪重新附加原雲端，只讀恢復的原tab到ChatGPT Plugins，沒有按鈕、重建或導航打斷本人。
