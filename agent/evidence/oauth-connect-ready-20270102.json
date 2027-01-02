@@ -87,7 +87,7 @@
       "openid"
     ],
     "actual_dedicated_login_complete": false,
-    "current_stage": "Actual OAuth flow is at dedicated account masked password page, not management login",
+    "current_stage": "Dedicated password authentication succeeded; old OAuth authorization returned oauth_authorization_not_found. Existing private plugin retained at Continue connecting app, no repeated credential request.",
     "management_login_required_again": false
   },
   "not_verified": [
@@ -99,5 +99,22 @@
   ],
   "business_writes": 0,
   "employee_changes": 0,
-  "stages_2_to_4": "paused"
+  "stages_2_to_4": "paused",
+  "dedicated_login_followup": {
+    "checked_at": "2027-01-02T00:08:18Z",
+    "auth_log_window_start": "2027-01-01T23:40:00Z",
+    "auth_log_window_end": "2027-01-02T00:08:18Z",
+    "password_token_http": 200,
+    "get_user_http": 200,
+    "authorization_details_http": 404,
+    "authorization_details_error_code": "oauth_authorization_not_found",
+    "local_signout_http": 204,
+    "dedicated_last_sign_in_at": "2027-01-02T00:04:41.117482Z",
+    "credential_capture": "secure browserAuth; no secret read or persisted",
+    "password_retried": false,
+    "specific_cause": "Old OAuth authorization request unavailable after delayed secure input; expiry versus another invalidation not independently distinguished",
+    "not_bad_password_evidence": true,
+    "oauth_consent_or_token_issuance_verified": false,
+    "plugin_ui": "Continue connecting app; not connected"
+  }
 }

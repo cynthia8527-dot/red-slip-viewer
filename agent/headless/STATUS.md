@@ -1,3 +1,9 @@
+## 08:08 最新：專用密碼登入成功，舊OAuth授權請求失效，平台尚未接通
+
+2027-01-02 00:04:41.117482Z（台北08:04）固定專用UUID的Auth last_sign_in_at已更新；同時段必要Auth日誌只讀核到 password token POST200、getUser200、authorization details GET404／`oauth_authorization_not_found`、local signout204。這證明本次安全輸入的專用密碼登入成功，不能叫本人更改密碼或說密碼錯誤；後續失敗是舊授權請求已找不到。安全輸入等候約7小時，過期很可能但未另證明確切失效原因，不編造過期時間。
+
+原私人plugin仍在且實際顯示 **Continue connecting app**，不是已連線。已回到該既有入口，不重建client/plugin，不重試憑證、不取token/密碼。需要本人可當下完成時，由此按Continue發起新授權並一次安全登入／同意，避免再讓短期授權頁等候數小時。原管理登入、OAuth儲存、唯一client、12scope與匿名401結果保持；尚未取得平台token，正式免桌面讀取、續期、新對話與實際附件仍未驗，第1階段不宣稱完成。日誌回條已附在 `../evidence/oauth-connect-ready-20270102.json`，未保存authorization_id、request ID、cookie或秘密。其他階段不動。
+
 ## 最新：OAuth已正常保存，單一client／平台入口已建，待專用登入
 
 本人畫面揭示相對path被後端拒絕，不再未知。PR14僅修已發布同意頁3個import至固定 `/red-slip-viewer/` 根路徑；5項相關測試0fail/0skip、單／雙路×320/360/390共6組，authorization_id、無關next拒絕、固定approve/deny回呼及員工storage不變全過。正式兩路實際Chrome與HTTP已驗，hash `4ec1426893747d3b5478daadb93f9d6b2b83f6035943bb9667821e21f44ec310`、必要模組200，不再破圖。source02c4ab8、merge7f1868f、CI53167058416、artifact18412656337。
