@@ -1,0 +1,82 @@
+{
+  "kind": "production-original-bytes-inspect-only",
+  "project_id": "icqdmzndjmxffnlciijs",
+  "function": "factory-agent-mcp",
+  "before": {
+    "project": "icqdmzndjmxffnlciijs",
+    "function": "factory-agent-mcp",
+    "version": 2,
+    "ezbr_sha256": "0d0e6385bab05912726a68272160ae30d12a57dd7d757d834a214c8e5c2e1bce",
+    "verify_jwt": false,
+    "rollback_source": "8a2cf3d5b4cb2509a3a3bf52d70d205ffb0e3626",
+    "all_six_files_matched": true,
+    "scopes": 12
+  },
+  "after": {
+    "version": 3,
+    "ezbr_sha256": "fd78cecf5fca7fd6a6e2f2d31be33bc5cb22607e907a2246fe07fdb077a66531",
+    "verify_jwt": false,
+    "seven_files_readback_match": true,
+    "other_edge_functions_unchanged": true,
+    "source_commit": "4cae705db47025b503de8519605f2086cf0b9fab",
+    "source_sha256": {
+      "agent/headless/edge/index.ts": "54bda5d7e35e80f90faec6e2a5bb58a508f40e2e296e9699e996c8f8f2199b42",
+      "agent/headless/handler.mjs": "691b2bb4d01010e337b66cd077cd6808f2a3b3d048685e89401ced0cae46caeb",
+      "agent/headless/schema.mjs": "732a4f9bfec3f9eea19b35d9f383294bb912cbc51c81f20b1596d566b399a8c5",
+      "agent/headless/files.mjs": "bb1ccc2914739486563ec17bcaf487d95790ee44992490c6bf6cde2cb0651216",
+      "agent/headless/original-bytes.mjs": "c45d32ad172048f265bb6c4ef001d7687f57f06cd08abc37a6d51a5e3af3cee5",
+      "agent/scoped/client.mjs": "97531d4258ab106d05e7fc3aebcf926734ad40b74985e6882c5d0b98b0223508",
+      "agent/test-client.mjs": "7c042815ced8b821dc523054f0483a98b1fdb29dc0f95c47447ffddbe219af53"
+    }
+  },
+  "mode": {
+    "name": "FACTORY_AGENT_CONNECTOR_BYTES_MODE",
+    "value": "inspect",
+    "digest": "14a60637758cb026afd2fe447f3648a07965072eeefaa9ee57734959bce8ae2b",
+    "saved_at": "2027-01-02T01:19:16Z",
+    "project": "icqdmzndjmxffnlciijs",
+    "toast_confirmed": true
+  },
+  "platform_tool_list": {
+    "observed_via": "ChatGPT existing connected app dialog after Refresh tools",
+    "observed_tools": [
+      "factory_operation",
+      "factory_photo_upload",
+      "factory_month",
+      "factory_photo_original_check",
+      "factory_profile"
+    ],
+    "new_bytes_upload_listed": false,
+    "active_agent_registry_still_cached_four": true
+  },
+  "closed_boundary": {
+    "anonymous_metadata_status": 200,
+    "anonymous_tools_list_status": 401,
+    "authenticated_bytes_upload_403": "not yet exercised through production platform; exact deployed guard and prior 10/10 isolated CI only"
+  },
+  "identity_check": {
+    "checked_at": "2027-01-02T01:19:35.847Z",
+    "same_dedicated_uuid": true,
+    "identity_mode": "dedicated-scoped",
+    "scope_count": 12,
+    "access_issued_at": 1798852769,
+    "access_expires_at": 1798856369,
+    "no_token_recorded": true
+  },
+  "writes": {
+    "business_rows": 0,
+    "storage_objects": 0,
+    "db_or_storage_configuration_changes": 0,
+    "employee_pages": 0,
+    "oauth_client_or_grants": 0
+  },
+  "remaining": [
+    "Fresh normal tool-registry load in existing no-computer acceptance conversation.",
+    "Transfer each of two selected synthetic Drive originals directly to factory_photo_original_check; verify expected size/MIME/SHA and platform capacity without printing bytes.",
+    "Production authenticated denial probe remains unverified; do not claim isolated guard proof as production RPC proof."
+  ],
+  "rollback": {
+    "first": "Set only FACTORY_AGENT_CONNECTOR_BYTES_MODE=off through normal reviewed settings flow; refresh existing app tools.",
+    "full": "Restore the six pre-inspect server files from pinned 8a2cf3d5b4cb2509a3a3bf52d70d205ffb0e3626, keep original verify_jwt=false and all identity/client bindings. Before-change full bundle was read back and each of six files matched that commit."
+  }
+}
