@@ -23,3 +23,12 @@ export function priceHistory(prices, current) {
     .sort((a, b) => String(b.effective_date || '').localeCompare(String(a.effective_date || '')) ||
       String(b.created_at || '').localeCompare(String(a.created_at || '')));
 }
+
+// Unknown is distinct from a genuine zero quotation.
+export function hasKnownPrice(row) {
+  const value = row?.unit_price;
+  return value !== null && value !== undefined && String(value).trim() !== '' && Number.isFinite(Number(value)) && Number(value) >= 0;
+}
+export function priceLabel(row) {
+  return hasKnownPrice(row) ? `NT$ ${Number(row.unit_price).toLocaleString('zh-TW')} / ${row.unit || 'kg'}` : '待補價';
+}
